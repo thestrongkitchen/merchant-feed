@@ -69,14 +69,15 @@
   // picks a free gift (it replaces the Firecracker). After the package: "Build it for me" (we fill the week) or "Build my own"
   // (their real menu with a bar that counts meals). The quiz drops the good-week and pace questions. Preview only:
   // ?tskpack=1 turns it on in one browser, ?tskpack=0 off; PACK.ON = true = everyone.
-  // Rung minimums sit just under the cheapest 5 / 8 / 12 meals ($75.75 / $121.20 / $181.80). Luke sets them in the admin:
-  // MYWEEK $75 free delivery; NOCOOKING 15% with its minimum moved $175 -> $120; a NEW 20% code at $180 (code "" until it exists).
+  // Luke 11/29: minimums sit just under the cheapest FULL package, snacks included (8 x $15.15 + 2 x $3.95 = $129.10;
+  // 12 x $15.15 + 3 x $3.95 = $193.65). Existing codes reused: MYWEEK $75 free delivery; BESTPLAN 15% from $125 (was 10%);
+  // NOCOOKING 20% from $190 (was 15% from $175). Recheck if the cheapest meal or snack price drops.
   var PACK = {
     ON: false,
     rungs: [
       { min: 75, pct: 0, code: "MYWEEK", label: "Free delivery" },
-      { min: 120, pct: 15, code: "NOCOOKING", label: "Free delivery + 15% off" },
-      { min: 180, pct: 20, code: "", label: "Free delivery + 20% off" }
+      { min: 125, pct: 15, code: "BESTPLAN", label: "Free delivery + 15% off" },
+      { min: 190, pct: 20, code: "NOCOOKING", label: "Free delivery + 20% off" }
     ],
     keys: ["lunch", "best", "full"],   // level order (matches rungs + levels)
     order: ["full", "best", "lunch"],   // priciest on top (Luke 11/19), so it reads more affordable going down
@@ -173,7 +174,9 @@
             (known ? "Plan your week in 30 seconds" : "New here? Let us build your first week") + "</div>" +
           '<div style="font-size:1rem;line-height:1.5;margin:0 0 14px">' +
             (known ? "Tell us your goal and we'll build a week of this menu around it. Change anything, then check out."
-                   : "Answer a few quick questions and we'll build your perfect week of meals, priced, with your first-order savings counted: <b>free delivery from $75, 10% off from $125, 15% off from $175</b>.") + "</div>" +
+                   : "Answer a few quick questions and we'll build your perfect week of meals, priced, with your first-order savings counted: " + (pack()
+                       ? "<b>5 meals: free delivery. 8 meals + 2 snacks: 15% off. 12 meals + 3 snacks: 20% off.</b> Plus a free gift."
+                       : "<b>free delivery from $75, 10% off from $125, 15% off from $175</b>.")) + "</div>" +
           '<a href="' + url + '" style="display:block;text-align:center;padding:16px 20px;font-size:1.15rem;font-weight:800;color:#fff;background:#73933c;border-radius:10px;text-decoration:none">Build my week \u2192</a>' +
           '<div style="font-size:.85rem;line-height:1.4;color:#646b58;margin:8px 0 0;text-align:center">' +
             (known ? "Always fresh · Calorie controlled · Delicious" : "Plus your first month of membership free · No subscription") + "</div>";
