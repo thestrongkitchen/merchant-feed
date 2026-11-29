@@ -73,7 +73,7 @@
   // 12 x $15.15 + 3 x $3.95 = $193.65). Existing codes reused: MYWEEK $75 free delivery; BESTPLAN 15% from $125 (was 10%);
   // NOCOOKING 20% from $190 (was 15% from $175). Recheck if the cheapest meal or snack price drops.
   var PACK = {
-    ON: false,
+    ON: true,   // Luke 11/29: packages on for everyone (codes set in the admin the same minute)
     rungs: [
       { min: 75, pct: 0, code: "MYWEEK", label: "Free delivery" },
       { min: 125, pct: 15, code: "BESTPLAN", label: "Free delivery + 15% off" },
