@@ -384,7 +384,9 @@
   // Luke 11/22: open the quiz on its own for NEW visitors on the menu page, once per device, same trigger as the old code
   // popup (8 s on the page or a third of it scrolled). Never for signed-in accounts, re-order links, browsers Klaviyo knows,
   // anyone who already locked in or used the planner. AUTO_OPEN = false switches it off.
-  var AUTO_OPEN = true, AUTO_KEY = "tskpAutoSeen";
+  // Luke 11/29: OFF. The old code popup only asked email + zip; the quiz is a bigger ask, and ~75% of auto-opens
+  // (11/27-28) were closed without a tap. The quiz still opens from the button, top card and ?tskopen=1 links.
+  var AUTO_OPEN = false, AUTO_KEY = "tskpAutoSeen";
   // Luke 11/26 ("there's a chance it becomes annoying"): how many auto-opened popups get closed, or the page left,
   // without a single tap inside. GA4 events skf_planner_auto_close_untouched / auto_leave_untouched vs auto_open.
   var AUTO = { on: false, touched: false, done: false };
