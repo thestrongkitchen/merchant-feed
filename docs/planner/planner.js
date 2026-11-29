@@ -1144,8 +1144,9 @@
     var line = qa.meals === "both" ? "Lunch and dinner are both hard, so I&rsquo;d start you with both, Monday to Friday." : "You said " + (qa.meals || "lunch") + " is the hard part, so I&rsquo;d start you with " + (qa.meals || "lunch") + ", Monday to Friday.";
     if (qa.people === "2") line += " I doubled it for the two of you.";
     return '<span class="qkick">Your plan</span>' + lukeSays(line) + "<h3>Pick your plan</h3>" + PACK_CSS +
-      '<div class="pkrow">' + cols.map(function (c, i) {
-        var rr = first && c.tier >= 0 ? PACK.rungs[c.tier] : null, star = i === rec;
+      // Luke 11/29: two options only, theirs first, the second always the bigger plan (it always costs more)
+      '<div class="pkrow" style="grid-template-columns:repeat(2,minmax(0,1fr))">' + [rec, rec + 1].map(function (i) {
+        var c = cols[i], rr = first && c.tier >= 0 ? PACK.rungs[c.tier] : null, star = i === rec;
         return '<button class="pcol' + (star ? " best" : "") + '" data-q="pcol" data-v="' + i + '">' +
           (star ? '<span class="rec">Recommended</span>' : "") +
           '<span class="nm">' + c.n + " meals</span>" +
