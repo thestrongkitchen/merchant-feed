@@ -748,7 +748,7 @@
     qa = st.quiz ? JSON.parse(JSON.stringify(st.quiz)) : { goal: null, block: null, want: null, avoid: [], perDay: null, days: null, weight: "", own: false, cal: "", pro: "" };
     if (!qa.good) qa.good = [];
     qa.picks = null; V2.picks = {}; V2.picksFor = null;
-    qa.handleDone = false; qa.handle = null; V2.at = persona() ? "who" : "goal"; V2.email = null;
+    qa.handleDone = false; qa.handle = null; qa.pcol = null; V2.at = persona() ? "who" : "goal"; V2.email = null;
     qstep = 0; plansOpen = false;
     $(R, ".in").classList.add("quizzing"); $(R, "#quiz").hidden = false; $(R, "#built").hidden = true;
     drawQuiz();
@@ -1096,15 +1096,27 @@
   }
   // the code a plan earns: persona plans by their meal-count tier, packages by what the package costs on this menu
   function codeRung(k) { if (persona()) return PACK.rungs[Math.max(0, PACK.keys.indexOf(k))]; return rungFor(previewPlan(k).total); }
+  // Luke 11/29 ("I still like the look of the vertical side by side plan"): three columns built from their answers, their own plan
+  // raised as Recommended. Just me: 5 (lunch or dinner, Mon-Fri) | 10 (both, Mon-Fri) | 14 (both, every day). Two of us: x2.
+  function personaCols() {
+    var two = qa.people === "2", m = two ? 2 : 1, one = qa.meals === "dinner" ? "Dinner" : "Lunch", f = two ? " for two" : "";
+    var cols = [
+      { perDay: m, days: "wk", n: 5 * m, what: one + f + ", Mon–Fri", long: one + f + ", Monday to Friday" },
+      { perDay: 2 * m, days: "wk", n: 10 * m, what: "Lunch + dinner" + f + ", Mon–Fri", long: "Lunch + dinner" + f + ", Monday to Friday" },
+      { perDay: 2 * m, days: "all", n: 14 * m, what: "Lunch + dinner" + f + ", every day", long: "Lunch + dinner" + f + ", every day" }
+    ];
+    cols.forEach(function (c) { c.tier = tierFor(c.n); });
+    return cols;
+  }
+  function personaRec() { return qa.meals === "both" ? 1 : 0; }
   function personaPlan() {
-    var per = (qa.meals === "both" ? 2 : 1) * (qa.people === "2" ? 2 : 1), n = per * 5;
-    var what = (qa.meals === "both" ? "Lunch + dinner" : qa.meals === "dinner" ? "Dinner" : "Lunch") + (qa.people === "2" ? " for two" : "") + ", Monday to Friday";
-    return { perDay: per, n: n, tier: tierFor(n), what: what };
+    var c = personaCols()[qa.pcol != null ? qa.pcol : personaRec()];
+    return { perDay: c.perDay, days: c.days, n: c.n, tier: c.tier, what: c.long };
   }
   // Luke 11/29 ("keep the time saved, average protein etc"): the What-to-expect lines, from THEIR plan, per person
   function personaPreview() {
     var keepSt = JSON.stringify(st), keepQa = JSON.stringify(qa), p = personaPlan();
-    qa.perDay = p.perDay; qa.days = "wk"; planCore();
+    qa.perDay = p.perDay; qa.days = p.days; planCore();
     var mp = st.pieces.filter(function (x) { return x.day >= 0 && ITEMS[x.id].kind === "meal"; });
     var out = { meals: mp.length, proWeek: mp.reduce(function (t, x) { return t + info(x).sz.protein; }, 0),
       mealCal: mp.length ? Math.round(mp.reduce(function (t, x) { return t + info(x).sz.cal; }, 0) / mp.length) : 0 };
@@ -1128,18 +1140,21 @@
   }
   function personaLabel() { var p = personaPlan(); return p.what + " (" + p.n + " meals)"; }
   function personaScreen() {
-    var p = personaPlan(), first = offerShown(), rr = first && p.tier >= 0 ? PACK.rungs[p.tier] : null, nx = first ? PACK.levels[p.tier + 1] : null;
-    var need = nx ? nx.n - p.n : 0, gift = PACK.gifts.filter(function (x) { return x[0] === V2.gift; })[0];
-    var line = qa.meals === "both" ? "Lunch and dinner are both hard, so I covered both, Monday to Friday." : "You said " + (qa.meals || "lunch") + " is the hard part, so here&rsquo;s " + (qa.meals || "lunch") + " covered, Monday to Friday.";
+    var first = offerShown(), cols = personaCols(), rec = personaRec();
+    var line = qa.meals === "both" ? "Lunch and dinner are both hard, so I&rsquo;d start you with both, Monday to Friday." : "You said " + (qa.meals || "lunch") + " is the hard part, so I&rsquo;d start you with " + (qa.meals || "lunch") + ", Monday to Friday.";
     if (qa.people === "2") line += " I doubled it for the two of you.";
-    return '<span class="qkick">Your plan</span>' + lukeSays(line) + "<h3>Here&rsquo;s your week</h3>" +
-      '<div class="pcard"><span style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#4f6a24">' + esc(p.what) + '</span><b style="font-size:26px">' + p.n + " meals</b>" +
-      (rr ? '<b style="font-size:22px;color:#4f6a24">' + (rr.pct ? rr.pct + "% off" : "Free delivery") + "</b>" +
-        '<ul class="prom">' + (rr.pct ? "<li>Free delivery</li>" : "") + "<li>Free gift" + (gift ? ": " + esc(gift[1]) : "") + "</li></ul>" +
-        (need > 0 && need <= 5 ? '<em style="margin-top:4px">Add ' + need + " more meal" + (need > 1 ? "s" : "") + " and it&rsquo;s " + nx.label.replace("free delivery + ", "") + ".</em>" : "") : "") +
-      "</div>" +
-      '<div class="opts"><button class="opt" data-q="hmine">Build it for me<small>I&rsquo;ll fill it with meals that fit your goal. Swap anything after.</small></button>' +
-      '<button class="opt" data-q="hown">Build my own<small>Pick from the full menu. The bar at the bottom shows what you&rsquo;ve unlocked.</small></button></div>';
+    return '<span class="qkick">Your plan</span>' + lukeSays(line) + "<h3>Pick your plan</h3>" + PACK_CSS +
+      '<div class="pkrow">' + cols.map(function (c, i) {
+        var rr = first && c.tier >= 0 ? PACK.rungs[c.tier] : null, star = i === rec;
+        return '<button class="pcol' + (star ? " best" : "") + '" data-q="pcol" data-v="' + i + '">' +
+          (star ? '<span class="rec">Recommended</span>' : "") +
+          '<span class="nm">' + c.n + " meals</span>" +
+          '<span class="dy">' + esc(c.what) + "</span>" +
+          (rr ? '<span class="pr">' + (rr.pct ? rr.pct + "% off" : "Free delivery") + "</span>" +
+            "<ul>" + (rr.pct ? "<li>Free delivery</li>" : "") + "<li>Free gift</li></ul>" : "") +
+          '<span class="go">Choose</span></button>';
+      }).join("") + "</div>" +
+      (first ? '<p class="qnote">' + esc(v2Deadline().replace(/ and you get:$/, "")) + " for these first-order savings. Swap any meal after.</p>" : '<p class="qnote">Swap any meal after.</p>');
   }
   function packScreen() {
     var first = offerShown();
@@ -1162,8 +1177,8 @@
       reviewCard();
   }
   function howScreen() {
-    var P = PLAN_INFO[V2.codeFor], e = previewPlan(V2.codeFor);
-    return '<span class="qkick">' + esc(P.name) + " · " + e.meals + " meals" + (e.snacks ? " + " + e.snacks + " snacks" : "") + "</span>" +
+    var P = PLAN_INFO[V2.codeFor], e = persona() ? null : previewPlan(V2.codeFor), pp = persona() ? personaPlan() : null;
+    return '<span class="qkick">' + (pp ? esc(pp.n + " meals · " + pp.what) : esc(P.name) + " · " + e.meals + " meals" + (e.snacks ? " + " + e.snacks + " snacks" : "")) + "</span>" +
       lukeSays(esc("Want me to fill in your week, or would you rather pick every meal yourself? The savings are the same either way.")) +
       "<h3>How do you want to build it?</h3>" +
       '<div class="opts"><button class="opt" data-q="hmine">Build it for me<small>I&rsquo;ll fill it with meals that fit your goal. Swap anything after.</small></button>' +
@@ -1207,7 +1222,7 @@
     AUTO.touched = true;
     if (a === "back") {
       readQuizInputs();
-      if (V2.at === "code") { qa.picks = null; V2.at = persona() ? "plan" : pack() ? "how" : guided() ? "pick" : "plan"; return drawQuizV2(); }
+      if (V2.at === "code") { qa.picks = null; V2.at = pack() ? "how" : guided() ? "pick" : "plan"; return drawQuizV2(); }
       if (V2.at === "how") { V2.at = "plan"; return drawQuizV2(); }
       if (V2.at === "pick") { qa.picks = null; V2.at = "plan"; return drawQuizV2(); }
       return v2Go(-1);
@@ -1276,9 +1291,14 @@
     }
     if (a === "v2code") return codeClick(b);
     if (a === "copycode") return copyClick(b);
+    if (a === "pcol") {
+      qa.pcol = +b.dataset.v; var pc = personaPlan(); track("pcol_" + pc.n);
+      V2.codeFor = PACK.keys[Math.max(0, pc.tier)]; V2.at = "how"; drawQuizV2();
+      var qh2 = $(R, "#quiz"); if (qh2) qh2.scrollIntoView({ block: "start" }); return;
+    }
     if (a === "hmine" || a === "hown") {
       V2.own = a === "hown"; track(V2.own ? "build_own" : "build_mine");
-      if (persona()) { var pp0 = personaPlan(); qa.perDay = pp0.perDay; qa.days = "wk"; V2.codeFor = PACK.keys[Math.max(0, pp0.tier)]; }
+      if (persona()) { var pp0 = personaPlan(); qa.perDay = pp0.perDay; qa.days = pp0.days; V2.codeFor = PACK.keys[Math.max(0, pp0.tier)]; }
       return afterPlan(V2.codeFor);
     }
     if (a === "gift") {
