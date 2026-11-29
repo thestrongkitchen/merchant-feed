@@ -985,6 +985,7 @@
       '<div style="padding:16px 18px;border:2px solid #d9b46f;background:#fbf5e8;border-radius:14px">' +
       '<b style="display:block;font-size:20px;margin-bottom:4px">My guarantee</b>' +
       '<span style="font-size:16px">Don&rsquo;t love a meal? I&rsquo;ll replace it free. No contract, no subscription.</span></div>' +
+      personaExpect() +
       "<p>Need it gluten-free? Tap below and every meal in your week will be.</p>" +
       '<div class="daychips">' + [["gluten", "Gluten-free"]].map(function (o) {   // Luke 11/29: gluten only (dairy-free would cut the menu too far)
         return '<button data-q="toggle" data-k="avoid" data-v="' + o[0] + '" aria-pressed="' + (qa.avoid.indexOf(o[0]) >= 0) + '">' + o[1] + "</button>"; }).join("") + "</div>" +
@@ -1099,6 +1100,31 @@
     var per = (qa.meals === "both" ? 2 : 1) * (qa.people === "2" ? 2 : 1), n = per * 5;
     var what = (qa.meals === "both" ? "Lunch + dinner" : qa.meals === "dinner" ? "Dinner" : "Lunch") + (qa.people === "2" ? " for two" : "") + ", Monday to Friday";
     return { perDay: per, n: n, tier: tierFor(n), what: what };
+  }
+  // Luke 11/29 ("keep the time saved, average protein etc"): the What-to-expect lines, from THEIR plan, per person
+  function personaPreview() {
+    var keepSt = JSON.stringify(st), keepQa = JSON.stringify(qa), p = personaPlan();
+    qa.perDay = p.perDay; qa.days = "wk"; planCore();
+    var mp = st.pieces.filter(function (x) { return x.day >= 0 && ITEMS[x.id].kind === "meal"; });
+    var out = { meals: mp.length, proWeek: mp.reduce(function (t, x) { return t + info(x).sz.protein; }, 0),
+      mealCal: mp.length ? Math.round(mp.reduce(function (t, x) { return t + info(x).sz.cal; }, 0) / mp.length) : 0 };
+    try { out.hours = weekStats().hours; } catch (e) { out.hours = Math.round(out.meals * Q2.MIN_PER_MEAL / 60); }
+    st = JSON.parse(keepSt); qa = JSON.parse(keepQa);
+    return out;
+  }
+  function personaExpect() {
+    var e = personaPreview(), ppl = qa.people === "2" ? 2 : 1;
+    if (!e.meals) return "";
+    var pro = Math.round(e.proWeek / 5 / ppl / 5) * 5, mine = e.meals / ppl;
+    var cal = e.mealCal && e.mealCal < Q2.REST_CAL ? Math.round(mine * (Q2.REST_CAL - e.mealCal) / 100) * 100 : 0;
+    var L = [
+      "<b>About " + e.hours + " hours back</b> a week" + (ppl > 1 ? " for the two of you" : ""),
+      "<b>About " + pro + "g of protein</b> a day from us" + (ppl > 1 ? ", each" : ""),
+      cal ? "<b>About " + fmt(cal) + " fewer calories</b> a week" + (ppl > 1 ? " each" : "") + " vs takeout" : "<b>Fewer takeout nights</b>"
+    ];
+    if (qa.goal === "build") L = [L[1], L[0], "<b>Better recovery</b> between workouts"];
+    if (qa.goal === "lean") L = [L[2], L[1], L[0]];
+    return '<span class="qkick" style="margin-top:4px">What to expect</span><ul class="prom" style="margin:0">' + L.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>";
   }
   function personaLabel() { var p = personaPlan(); return p.what + " (" + p.n + " meals)"; }
   function personaScreen() {
