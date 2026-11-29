@@ -201,11 +201,12 @@
       var draw = function (known) {
         card.innerHTML =
           '<div style="font-size:1.4rem;line-height:1.25;font-weight:800;color:#2e3a18;margin:0 0 6px">' +
-            (known ? "Plan your week in 30 seconds" : "New here? Let us build your first week") + "</div>" +
+            (known ? "Plan your week in 30 seconds" : "New here? Build your first week.") + "</div>" +
           '<div style="font-size:1rem;line-height:1.5;margin:0 0 14px">' +
             (known ? "Tell us your goal and we'll build a week of this menu around it. Change anything, then check out."
+                   : persona() ? "Answer a few quick questions, pick your plan, then choose your meals or let us fill them in. Your first order comes with <b>free delivery, a free gift and up to 20% off</b>."
                    : "Answer a few quick questions and we'll build your perfect week of meals, priced, with your first-order savings counted: " + (pack()
-                       ? (persona() ? "<b>5 meals: free delivery. 10 meals: 15% off. 13 or more: 20% off.</b> Plus a free gift." : "<b>5 meals: free delivery. 8 meals + 2 snacks: 15% off. 12 meals + 3 snacks: 20% off.</b> Plus a free gift.")
+                       ? (persona() ? "Answer a few quick questions, pick your plan, then choose your meals or let us fill them in. Your first order comes with <b>free delivery, a free gift and up to 20% off</b>." : "<b>5 meals: free delivery. 8 meals + 2 snacks: 15% off. 12 meals + 3 snacks: 20% off.</b> Plus a free gift.")
                        : "<b>free delivery from $75, 10% off from $125, 15% off from $175</b>.")) + "</div>" +
           '<a href="' + url + '" style="display:block;text-align:center;padding:16px 20px;font-size:1.15rem;font-weight:800;color:#fff;background:#73933c;border-radius:10px;text-decoration:none">Build my week \u2192</a>' +
           '<div style="font-size:.85rem;line-height:1.4;color:#646b58;margin:8px 0 0;text-align:center">' +
