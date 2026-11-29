@@ -99,6 +99,29 @@
   })();
   function pack() { if (PACK.ON) return true; try { return localStorage.getItem("tskpPack") === "1"; } catch (e) { return false; } }
   if (pack()) OFFER.rungs = PACK.rungs;
+  // ------------------------------------------------------------------ PERSONA QUIZ (Luke 11/29). Who they are -> (couples/parents: just me or
+  // two of us) -> hardest meals (lunch / dinner / both) -> goal -> gift -> ONE plan built from those answers, Mon-Fri. Savings follow the
+  // meal count, no snacks needed: 5-9 meals free delivery (MYWEEK $75), 10-12 meals 15% (BESTPLAN $125), 13+ meals 20% (NOCOOKING $190).
+  // The cheapest meal ($15.15) x 5 / 10 / 13 clears each code's minimum. Preview: ?tskpersona=1 (one browser), ?tskpersona=0 off.
+  var PERSONA = { ON: false,
+    who: [["pro", "Busy professional", "Long days. Lunch at my desk, dinner whenever I get home."],
+          ["household", "Couple or parents", "Feeding more than just me."],
+          ["solo", "On my own", "I don't want to cook for one."]],
+    welcome: "Hey, I'm Luke. I own The Strong Kitchen. A few quick taps and I'll build a week of meals that fits your life.",
+    mealsIntro: { pro: "Most of the professionals I feed say the day falls apart at lunch, or right after work.",
+                  household: "Most couples and parents I feed say dinner is the hard one.",
+                  solo: "Cooking a whole meal for one plate is a lot of work." },
+    meals: [["lunch", "Lunch", "No time, or nothing good nearby."], ["dinner", "Dinner", "Too tired to cook by the time I'm home."], ["both", "Both", "Lunch and dinner."]],
+    goals: [["lean", "Lose weight", "Fewer calories, still full."], ["build", "Build muscle", "More protein for training and recovery."], ["maintain", "Just eat better", "Good food without the cooking."]],
+    levels: [{ n: 5, name: "5 meals", label: "free delivery" }, { n: 10, name: "10 meals", label: "free delivery + 15% off" }, { n: 13, name: "13 meals", label: "free delivery + 20% off" }]
+  };
+  (function () {
+    var m = /[?&]tskpersona=([01])/.exec(location.search);
+    if (m) try { if (m[1] === "1") localStorage.setItem("tskpPersona", "1"); else localStorage.removeItem("tskpPersona"); } catch (e) { /* fine */ }
+  })();
+  function persona() { if (!pack()) return false; if (PERSONA.ON) return true; try { return localStorage.getItem("tskpPersona") === "1"; } catch (e) { return false; } }
+  if (persona()) { PACK.levels = PERSONA.levels; PACK.snacks = { lunch: 0, best: 0, full: 0 }; }
+  function tierFor(n) { var t = -1; PACK.levels.forEach(function (l, j) { if (n >= l.n) t = j; }); return t; }
   // signed in on the menu = an existing customer: they keep the membership line and get no first-order ladder
   function signedIn() { return !!document.querySelector('form[action$="/logout"]'); }
   // Same test the first-order popup uses (Luke 11/18: "popup didn't show to current customers"): a browser Klaviyo already
@@ -493,7 +516,10 @@
       planner_paid: r && r.pct ? (total * (1 - r.pct / 100)).toFixed(2) : "",
       planner_rung: r ? r.label.toLowerCase() : "", planner_offer_code: r ? r.code : "",   // Luke 11/22: the code the planner showed them
       planner_items: items, planner_more: Math.max(0, order.length - 6),
-      planner_gift: (getOffer() || {}).gift || "", planner_pack: (getOffer() || {}).pack && PLAN_INFO[(getOffer() || {}).pack] ? PLAN_INFO[(getOffer() || {}).pack].name : ""
+      planner_gift: (getOffer() || {}).gift || "",
+      planner_pack: persona() && st.quiz && st.quiz.who ? (function () { var k = qa; qa = st.quiz; var l = personaLabel(); qa = k; return l; })() : (getOffer() || {}).pack && PLAN_INFO[(getOffer() || {}).pack] ? PLAN_INFO[(getOffer() || {}).pack].name : "",
+      // Luke 11/29 persona quiz: who they are, who it's for, which meals are hardest (for persona emails later)
+      planner_persona: (st.quiz && st.quiz.who) || "", planner_for: st.quiz && st.quiz.who ? (st.quiz.people === "2" ? "two" : "me") : "", planner_hardest: (st.quiz && st.quiz.meals) || ""
     };
   }
   function fromLink() {
@@ -503,7 +529,7 @@
     if (p.length < 6 || !GOALS[p[0]]) return;
     var days = p[3] === "wk" || p[3] === "all" ? p[3] : p[3].split("-").map(Number).filter(function (n) { return n >= 0 && n < 7; });
     qa = { goal: p[0], avoid: p[1] === "none" ? [] : p[1].split("-").filter(function (a) { return a === "gluten" || a === "dairy"; }),
-      perDay: { b: "best", l: "lunch", f: "full" }[p[2]] || clamp(+p[2] || 2, 1, 3), days: days.length ? days : "wk", weight: "", own: true, cal: p[4], pro: p[5] };
+      perDay: { b: "best", l: "lunch", f: "full" }[p[2]] || clamp(+p[2] || 2, 1, 4), days: days.length ? days : "wk", weight: "", own: true, cal: p[4], pro: p[5] };
     // drop the code from the address bar so a refresh doesn't rebuild over their swaps
     try { history.replaceState(null, "", location.pathname + location.search.replace(/([?&])tskplan=[^&]*&?/, "$1").replace(/[?&]$/, "") + location.hash); } catch (e) { /* fine */ }
     buildWeek(); open();
@@ -722,7 +748,7 @@
     qa = st.quiz ? JSON.parse(JSON.stringify(st.quiz)) : { goal: null, block: null, want: null, avoid: [], perDay: null, days: null, weight: "", own: false, cal: "", pro: "" };
     if (!qa.good) qa.good = [];
     qa.picks = null; V2.picks = {}; V2.picksFor = null;
-    qa.handleDone = false; qa.handle = null; V2.at = "goal"; V2.email = null;
+    qa.handleDone = false; qa.handle = null; V2.at = persona() ? "who" : "goal"; V2.email = null;
     qstep = 0; plansOpen = false;
     $(R, ".in").classList.add("quizzing"); $(R, "#quiz").hidden = false; $(R, "#built").hidden = true;
     drawQuiz();
@@ -898,6 +924,10 @@
   // Steps are named, not numbered, so screens can come and go (email only for new visitors, target weight only with a weight).
   var V2 = { at: "goal", email: null, pending: null };
   function v2Steps() {
+    if (persona()) {
+      var ps = ["who"]; if (qa && qa.who === "household") ps.push("people");
+      ps.push("meals", "goal"); if (offerShown()) ps.push("gift"); ps.push("plan"); return ps;
+    }
     var s = ["goal", "block", "good", "avoid", "weight"];   // Luke 11/29: name screen dropped ("leave the name out"); the recap moved to the weight screen
     // (the target-weight screen is off: Luke 11/20, we don't promise a weight)
     // Luke 11/29: new customers pick their free gift early, so there's something of theirs waiting at the end
@@ -945,7 +975,14 @@
       }).join("") + "</div>";
     }
     var body = "", at = V2.at, g = GOALS[qa.goal];
-    if (at === "goal") body = lukeSays(esc(Q2.welcome)) + "<h3>What are you working toward?</h3>" +
+    if (persona() && at === "who") body = lukeSays(esc(PERSONA.welcome)) + "<h3>Which sounds most like you?</h3>" + opts("who", PERSONA.who);
+    else if (persona() && at === "people") body = lukeSays("When you&rsquo;re feeding more than one person, your own meals are usually the first thing to slide.") +
+      "<h3>Who are the meals for?</h3>" + opts("people", [["1", "Just me"], ["2", "The two of us", "I'll double the meals in your plan."]]);
+    else if (persona() && at === "meals") body = lukeSays(esc(PERSONA.mealsIntro[qa.who] || "")) + "<h3>Which meals are hardest for you?</h3>" + opts("meals", PERSONA.meals);
+    else if (persona() && at === "goal") body = lukeSays("Got it, <mark>" + esc(qa.meals === "both" ? "lunch and dinner" : qa.meals || "the week") + "</mark> " + (qa.meals === "both" ? "are" : "is") + " the hard part. Last question about you: what should the food do for you?") +
+      "<h3>What matters most with your food?</h3>" + opts("goal", PERSONA.goals);
+    else if (persona() && at === "plan") body = personaScreen();
+    else if (at === "goal") body = lukeSays(esc(Q2.welcome)) + "<h3>What are you working toward?</h3>" +
       opts("goal", Object.keys(GOALS).map(function (k) { return [k, GOALS[k].label, Q2.goalNote[k]]; }));
     else if (at === "block") body = lukeSays(esc(Q2.affirm[qa.goal] || "")) + "<h3>" + esc(Q2.blockQ[qa.goal] || "What gets in the way the most?") + "</h3>" + opts("block", Q2.block);
     else if (at === "good") body = lukeSays(esc(Q2.goodIntro[qa.block] || "")) + "<h3>What would you like to solve?</h3><p>Pick any that matter to you.</p>" +
@@ -980,7 +1017,7 @@
         (Q2.promise[qa.goal] || []).map(function (x) { return "<li>" + esc(x.replace("{hrs}", previewPlan("best").hours)) + "</li>"; }).join("") + "</ul>") + v2Timeline() +
       '<button class="qnext" data-q="next">See my options</button>';
     else if (at === "code") {   // Luke 11/22: email only, the code shows right here (the popup's "shows right away" wording)
-      var cr = rungFor(previewPlan(V2.codeFor).total);
+      var cr = codeRung(V2.codeFor);
       body = V2.revealed
         ? '<span class="qkick">You&rsquo;re in</span><h3>Here&rsquo;s your code.</h3>' +
           '<div class="qcode"><b>' + esc(V2.revealed) + '</b><button data-q="copycode">Copy</button></div>' +
@@ -1048,6 +1085,35 @@
       '<p class="qnote">Based on the Weekday package.</p>' +
       '<button class="qnext" data-q="next">See my options</button>';
   }
+  // the code a plan earns: persona plans by their meal-count tier, packages by what the package costs on this menu
+  function codeRung(k) { if (persona()) return PACK.rungs[Math.max(0, PACK.keys.indexOf(k))]; return rungFor(previewPlan(k).total); }
+  function personaPlan() {
+    var per = (qa.meals === "both" ? 2 : 1) * (qa.people === "2" ? 2 : 1), n = per * 5;
+    var what = (qa.meals === "both" ? "Lunch + dinner" : qa.meals === "dinner" ? "Dinner" : "Lunch") + (qa.people === "2" ? " for two" : "") + ", Monday to Friday";
+    return { perDay: per, n: n, tier: tierFor(n), what: what };
+  }
+  function personaLabel() { var p = personaPlan(); return p.what + " (" + p.n + " meals)"; }
+  function personaScreen() {
+    var p = personaPlan(), first = offerShown(), rr = first && p.tier >= 0 ? PACK.rungs[p.tier] : null, nx = first ? PACK.levels[p.tier + 1] : null;
+    var need = nx ? nx.n - p.n : 0, gift = PACK.gifts.filter(function (x) { return x[0] === V2.gift; })[0];
+    var line = qa.meals === "both" ? "Lunch and dinner are both hard, so I covered both, Monday to Friday." : "You said " + (qa.meals || "lunch") + " is the hard part, so here&rsquo;s " + (qa.meals || "lunch") + " covered, Monday to Friday.";
+    if (qa.people === "2") line += " I doubled it for the two of you.";
+    var avoid = '<div class="daychips" style="margin-top:2px">' + [["gluten", "Gluten-free"], ["dairy", "Dairy-free"]].map(function (o) {
+      return '<button data-q="toggle" data-k="avoid" data-v="' + o[0] + '" aria-pressed="' + (qa.avoid.indexOf(o[0]) >= 0) + '">' + o[1] + "</button>"; }).join("") + "</div>";
+    return '<span class="qkick">Your plan</span>' + lukeSays(line) + "<h3>Here&rsquo;s your week</h3>" +
+      '<div class="pcard"><span style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#4f6a24">' + esc(p.what) + '</span><b style="font-size:26px">' + p.n + " meals</b>" +
+      (rr ? '<b style="font-size:22px;color:#4f6a24">' + (rr.pct ? rr.pct + "% off" : "Free delivery") + "</b>" +
+        '<ul class="prom">' + (rr.pct ? "<li>Free delivery</li>" : "") + "<li>Free gift" + (gift ? ": " + esc(gift[1]) : "") + "</li></ul>" +
+        (need > 0 && need <= 5 ? '<em style="margin-top:4px">Add ' + need + " more meal" + (need > 1 ? "s" : "") + " and it&rsquo;s " + nx.label.replace("free delivery + ", "") + ".</em>" : "") : "") +
+      "</div>" +
+      "<p>Avoid gluten or dairy? Tap to filter your meals.</p>" + avoid +
+      '<div class="opts"><button class="opt" data-q="hmine">Build it for me<small>I&rsquo;ll fill it with meals that fit your goal. Swap anything after.</small></button>' +
+      '<button class="opt" data-q="hown">Build my own<small>Pick from the full menu. The bar at the bottom shows what you&rsquo;ve unlocked.</small></button></div>' +
+      '<div style="margin:2px 0 0;padding:12px 16px;border:2px solid #d9b46f;background:#fbf5e8;border-radius:14px">' +
+      '<b style="display:block;font-size:16px">My guarantee</b>' +
+      "<span>Don&rsquo;t love a meal? I&rsquo;ll replace it free. No contract, no subscription.</span></div>" +
+      (first ? '<p class="qnote">' + esc(v2Deadline().replace(/ and you get:$/, "")) + " for these first-order savings. Swap any meal after.</p>" : "");
+  }
   function packScreen() {
     var first = offerShown();
     return '<span class="qkick">Last step</span>' + lukeSays(esc((qa.name ? qa.name + ", h" : "H") + "ere are your three options, built from this week's menu and your goal. Weekday is the one I'd start you on.")) +
@@ -1114,7 +1180,7 @@
     AUTO.touched = true;
     if (a === "back") {
       readQuizInputs();
-      if (V2.at === "code") { qa.picks = null; V2.at = pack() ? "how" : guided() ? "pick" : "plan"; return drawQuizV2(); }
+      if (V2.at === "code") { qa.picks = null; V2.at = persona() ? "plan" : pack() ? "how" : guided() ? "pick" : "plan"; return drawQuizV2(); }
       if (V2.at === "how") { V2.at = "plan"; return drawQuizV2(); }
       if (V2.at === "pick") { qa.picks = null; V2.at = "plan"; return drawQuizV2(); }
       return v2Go(-1);
@@ -1122,7 +1188,9 @@
     if (a === "pick") {
       var k = b.dataset.k, v = b.dataset.v;
       if (k === "block" && qa.block !== v) qa.good = [];
-      qa[k] = v; return v2Go(1);
+      qa[k] = v;
+      if (persona() && (k === "who" || k === "people" || k === "meals" || k === "goal")) track(k + "_" + v);
+      return v2Go(1);
     }
     if (a === "toggle") { var arr = qa[b.dataset.k] || (qa[b.dataset.k] = []), i = arr.indexOf(b.dataset.v); if (i >= 0) arr.splice(i, 1); else arr.push(b.dataset.v); return drawQuizV2(); }
     if (a === "next") {
@@ -1181,7 +1249,11 @@
     }
     if (a === "v2code") return codeClick(b);
     if (a === "copycode") return copyClick(b);
-    if (a === "hmine" || a === "hown") { V2.own = a === "hown"; track(V2.own ? "build_own" : "build_mine"); return afterPlan(V2.codeFor); }
+    if (a === "hmine" || a === "hown") {
+      V2.own = a === "hown"; track(V2.own ? "build_own" : "build_mine");
+      if (persona()) { var pp0 = personaPlan(); qa.perDay = pp0.perDay; qa.days = "wk"; V2.codeFor = PACK.keys[Math.max(0, pp0.tier)]; }
+      return afterPlan(V2.codeFor);
+    }
     if (a === "gift") {
       V2.gift = b.dataset.v; track("gift_" + V2.gift);
       var go = getOffer(); if (go) { go.gift = V2.gift; if (V2.codeFor) go.pack = V2.codeFor; setOffer(go); }
@@ -1197,7 +1269,7 @@
       // Signed in with no orders = the account is the lock-in, same as before.
       if (offerShown() && !getOffer()) {
         if (signedIn()) setOffer({ email: "", via: "account", at: Date.now() });
-        else if (rungFor(previewPlan(b.dataset.v).total)) {
+        else if (codeRung(b.dataset.v)) {
           V2.codeFor = b.dataset.v; V2.revealed = null; V2.at = "code"; drawQuizV2();
           var fe = $(R, "#qEmail"); if (fe) fe.focus({ preventScroll: true }); return;
         }
@@ -1206,7 +1278,7 @@
       // email typed on an earlier visit) never sees the email screen, so show the code + gift pick on its own
       var og = getOffer();
       if (pack() && offerShown() && og && !og.gift && !V2.gift) {
-        var rg = rungFor(previewPlan(k).total);
+        var rg = codeRung(k);
         V2.codeFor = k; V2.revealed = rg ? (rg.code || "(20% code not made yet)") : OFFER.rungs[0].code;
         og.pack = k; setOffer(og); track("code_shown");
         V2.at = "code"; drawQuizV2(); return;
@@ -1281,6 +1353,21 @@
       var meals = 0, snacks = 0;
       ((c && c.items) || []).forEach(function (i) { var m = ITEMS[i.product_id]; if (!m) return; if (m.kind === "meal") meals += +i.qty || 0; else if (m.kind === "snack") snacks += +i.qty || 0; });
       var first = offerShown(), ti = Math.max(0, PACK.keys.indexOf(st.own)), T = PACK.levels[ti];
+      if (persona()) {   // Luke 11/29: the bar walks up the tiers as they add meals (5 / 10 / 13)
+        var got = -1, sub0 = parseFloat(c && c.subtotal) || 0;
+        PACK.levels.forEach(function (l, j) { if (meals >= l.n && sub0 >= PACK.rungs[j].min - 0.005) got = j; });
+        var nx = PACK.levels[got + 1], hv = got >= 0 ? PACK.levels[got] : null, need = nx ? Math.max(1, nx.n - meals) : 0;
+        var pc = Math.min(100, Math.round(100 * meals / (nx ? nx.n : hv.n)));
+        var cap = function (t) { return t.charAt(0).toUpperCase() + t.slice(1); };
+        ownEl.innerHTML = "<div style='flex:1;min-width:0'><div style='margin-bottom:4px'>" + (hv ? "<b style='color:#d9b46f;font-size:16px'>✓ " + esc(first ? cap(hv.label) : hv.name) + " unlocked</b>" : "<b>Your first-order savings</b>") + "</div>" +
+          "<span style='font-size:13px'>Meals <b>" + Math.min(meals, 99) + (nx ? " of " + nx.n : "") + "</b></span>" +
+          "<span style='display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.2);margin-top:3px'><span style='display:block;height:6px;border-radius:3px;width:" + pc + "%;background:#d9b46f;transition:width .3s'></span></span>" +
+          "<div style='font-weight:500;font-size:13px;margin-top:5px'>" + (nx ? "Add <b style='color:#d9b46f'>" + need + " more meal" + (need > 1 ? "s" : "") + "</b> for " + esc(first ? nx.label : nx.name) : "Top savings unlocked. Head to your cart.") + "</div></div>" +
+          "<a class='tskp-go' href='/cart' style='background:#d9b46f;color:#2b230f;padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:800;white-space:nowrap;align-self:center'>Cart →</a>";
+        ownEl.classList.toggle("done", !!hv);
+        if (typeof ownDone === "number" && got > ownDone) { ownEl.classList.remove("pop"); void ownEl.offsetWidth; ownEl.classList.add("pop"); track("own_tier_" + got); }
+        ownDone = got; ownCartRing(!!hv); return;
+      }
       var wantS = PACK.snacks[st.own] || 0, needM = Math.max(0, T.n - meals), needS = Math.max(0, wantS - snacks), done = !needM && !needS;
       var plural = function (n, w) { return n + " " + w + (n === 1 ? "" : "s"); };
       var bar = function (have, want) { var pc = Math.min(100, Math.round(100 * have / want)); return "<span style='display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.2);margin-top:3px'><span style='display:block;height:6px;border-radius:3px;width:" + pc + "%;background:" + (have >= want ? "#d9b46f" : "#a9c07a") + ";transition:width .3s'></span></span>"; };
@@ -1302,7 +1389,7 @@
     {
       var ce = $(R, "#qEmail").value.trim();
       if (!validEmail(ce)) { $(R, "#qErr").hidden = false; $(R, "#qEmail").focus(); return; }
-      var rc = rungFor(previewPlan(V2.codeFor).total);
+      var rc = codeRung(V2.codeFor);
       track("email"); setOffer({ email: ce, at: Date.now() }); V2.pending = ce;   // sent to Klaviyo once the week exists (v2Flush)
       V2.revealed = rc ? (rc.code || "(20% code not made yet)") : OFFER.rungs[0].code; track("code_shown");
       var go2 = getOffer(); if (go2) { go2.pack = V2.codeFor; setOffer(go2); }
@@ -1452,6 +1539,7 @@
       return meals;
     }
     if (meals.length) days.forEach(function (d) { for (var j = 0; j < perDayFor(qa, d); j++) { var m = meals[k++ % meals.length]; takePiece(m.id, size(m).option_id, d); } });
+    if (persona()) return meals;   // Luke 11/29: meals only; snacks reach them as the free gift
     if (pack() && PACK.snacks[qa.perDay] != null) {   // Luke 11/25: the package sets the snacks (2 Weekday, 3 Full Week), no upsizing
       var sl = DATA.items.filter(function (m) { return m.kind === "snack" && fits(m) && /protein (oatmeal|bite)/i.test(m.name); }), ns = meals.length ? PACK.snacks[qa.perDay] : 0;
       for (var si = 0; si < ns && sl.length; si++) { var sm = sl[si % sl.length]; takePiece(sm.id, sm.sizes[0].option_id, days[Math.floor(si * days.length / ns)]); }
@@ -2120,7 +2208,8 @@
     lastFocus = document.activeElement; sheet.hidden = false; $(R, ".scrim").hidden = false; document.documentElement.style.overflow = "hidden";
     if (!st.quiz && !st.packs.length) showQuiz();   // first visit starts with the quiz
     if (EARLY.goal && qa && $(R, "#quiz") && !$(R, "#quiz").hidden) {   // they answered question 1 while the menu loaded
-      qa.goal = EARLY.goal; EARLY.goal = null;
+      if (persona()) { qa.who = EARLY.goal; track("who_" + qa.who); } else qa.goal = EARLY.goal;
+      EARLY.goal = null;
       if (quizV2()) v2Go(1); else { qstep = 1; drawQuiz(); }
     }
     $(R, ".x").focus({ preventScroll: true });
@@ -2526,8 +2615,8 @@
     var dots = quizV2() ? v2Steps().length : 6, i;
     var dh = ""; for (i = 0; i < dots; i++) dh += '<i style="flex:1;height:5px;border-radius:3px;background:' + (i ? "#e9ebe0" : "#d9b46f") + '"></i>';
     var opt = "display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;width:100%;border:2px solid #e2e3d8;background:#fff;border-radius:12px;padding:14px 16px;cursor:pointer;font:700 16px 'Plus Jakarta Sans',Arial,sans-serif;color:#1d2314";
-    var opts = Object.keys(GOALS).map(function (k) {
-      return '<button type="button" data-g="' + k + '" style="' + opt + '">' + esc(GOALS[k].label) + '<small style="font-size:13px;font-weight:500;color:#646b58">' + esc(quizV2() ? Q2.goalNote[k] : GOALS[k].note) + "</small></button>";
+    var opts = (persona() ? PERSONA.who : Object.keys(GOALS).map(function (k) { return [k, GOALS[k].label, quizV2() ? Q2.goalNote[k] : GOALS[k].note]; })).map(function (o) {
+      return '<button type="button" data-g="' + o[0] + '" style="' + opt + '">' + esc(o[1]) + '<small style="font-size:13px;font-weight:500;color:#646b58">' + esc(o[2]) + "</small></button>";
     }).join("");
     d = document.createElement("div"); d.id = "tskp-loading";
     d.style.cssText = "position:fixed;inset:0;z-index:2147483001;background:rgba(29,35,20,.55);display:flex;align-items:flex-end;justify-content:center;font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#1d2314";
@@ -2538,8 +2627,8 @@
       '<div style="display:flex;gap:6px">' + dh + "</div>" +
       (quizV2() ? '<div style="display:flex;gap:10px;align-items:flex-start;background:#fbf5e8;border:1px solid #ecdcb4;border-radius:14px;padding:10px 12px">' +
         '<img src="' + Q2.PHOTO + '" alt="Luke" width="44" height="44" style="width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 35%;flex:none;border:2px solid #d9b46f">' +
-        '<div><b style="display:block;font-size:12px;color:#646b58;margin-bottom:2px">Luke, owner &amp; chef</b><p style="margin:0;font-size:14.5px;line-height:1.45">' + esc(Q2.welcome) + "</p></div></div>" : "") +
-      '<h3 style="margin:0;font-size:24px;font-weight:800;line-height:1.2">What are you working toward?</h3>' +
+        '<div><b style="display:block;font-size:12px;color:#646b58;margin-bottom:2px">Luke, owner &amp; chef</b><p style="margin:0;font-size:14.5px;line-height:1.45">' + esc(persona() ? PERSONA.welcome : Q2.welcome) + "</p></div></div>" : "") +
+      '<h3 style="margin:0;font-size:24px;font-weight:800;line-height:1.2">' + (persona() ? "Which sounds most like you?" : "What are you working toward?") + "</h3>" +
       '<div id="tskp-ld-opts" style="display:flex;flex-direction:column;gap:10px">' + opts + "</div>" +
       '<div id="tskp-ld-wait" style="font-size:14px;color:#646b58;min-height:20px"></div></div></div>';
     d.addEventListener("click", function (e) {
