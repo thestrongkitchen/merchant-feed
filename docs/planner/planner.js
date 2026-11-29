@@ -519,7 +519,7 @@
       planner_gift: (getOffer() || {}).gift || "",
       planner_pack: persona() && st.quiz && st.quiz.who ? (function () { var k = qa; qa = st.quiz; var l = personaLabel(); qa = k; return l; })() : (getOffer() || {}).pack && PLAN_INFO[(getOffer() || {}).pack] ? PLAN_INFO[(getOffer() || {}).pack].name : "",
       // Luke 11/29 persona quiz: who they are, who it's for, which meals are hardest (for persona emails later)
-      planner_persona: (st.quiz && st.quiz.who) || "", planner_for: st.quiz && st.quiz.who ? (st.quiz.people === "2" ? "two" : "me") : "", planner_hardest: (st.quiz && st.quiz.meals) || ""
+      planner_persona: (st.quiz && st.quiz.who) || "", planner_for: st.quiz && st.quiz.who ? (st.quiz.people === "2" ? "two" : "me") : "", planner_hardest: (st.quiz && st.quiz.meals) || "", planner_choice: (st.quiz && st.quiz.choice) || ""
     };
   }
   function fromLink() {
@@ -1298,10 +1298,12 @@
     if (a === "copycode") return copyClick(b);
     if (a === "pcol") {
       qa.pcol = +b.dataset.v; var pc = personaPlan(); track("pcol_" + pc.n);
+      // Luke 11/29: which option people take (their recommended plan, the bigger one, or Build my own), to keep tailoring it
+      qa.choice = qa.pcol === personaRec() ? "rec" : "bigger"; track("choice_" + qa.choice);
       a = "hmine";   // a plan column = we build it (Luke 11/29: Build my own is its own column)
     }
     if (a === "hmine" || a === "hown") {
-      if (persona() && a === "hown") qa.pcol = null;   // their savings start from the recommended plan; the bar takes it from there
+      if (persona() && a === "hown") { qa.pcol = null; qa.choice = "own"; track("choice_own"); }   // their savings start from the recommended plan; the bar takes it from there
       V2.own = a === "hown"; track(V2.own ? "build_own" : "build_mine");
       if (persona()) { var pp0 = personaPlan(); qa.perDay = pp0.perDay; qa.days = pp0.days; V2.codeFor = PACK.keys[Math.max(0, pp0.tier)]; }
       return afterPlan(V2.codeFor);
