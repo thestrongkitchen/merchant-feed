@@ -1048,19 +1048,19 @@
   }
   function packScreen() {
     var first = offerShown();
-    return '<span class="qkick">Last step</span>' + lukeSays(esc((qa.name ? qa.name + ", h" : "H") + "ere are your three options, priced on this week's menu and built to your goal. Weekday is the one I'd start you on.")) +
+    return '<span class="qkick">Last step</span>' + lukeSays(esc((qa.name ? qa.name + ", h" : "H") + "ere are your three options, built from this week's menu and your goal. Weekday is the one I'd start you on.")) +
       "<h3>Pick your package</h3>" + PACK_CSS +
       '<div class="pkrow">' + PACK.keys.map(function (k) {
-        var P = PLAN_INFO[k], e = previewPlan(k), rr = first ? rungFor(e.total) : null, star = k === "best";
-        var off = rr && rr.pct ? Math.round(e.total * rr.pct) / 100 : 0;
+        // Luke 11/29: no dollar price on the cards (it only fits the week we'd build; picking your own meals changes it).
+        // The card leads with the savings, which hold whatever they pick. Their real total shows once the week exists.
+        var P = PLAN_INFO[k], e = previewPlan(k), rr = first ? PACK.rungs[PACK.keys.indexOf(k)] : null, star = k === "best";
         return '<button class="pcol' + (star ? " best" : "") + '" data-q="plan" data-v="' + k + '">' +
           (star ? '<span class="rec">Recommended</span>' : "") +
           '<span class="nm">' + esc(P.name) + "</span>" +
           '<span class="ct">' + e.meals + " meals" + (e.snacks ? " + " + e.snacks + " snacks" : "") + "</span>" +
           '<span class="dy">' + esc(PACK.info[k].short) + "</span>" +
-          (off ? '<span class="old">$' + e.total.toFixed(2) + "</span>" : "") +
-          '<span class="pr">$' + (e.total - off).toFixed(2) + "</span>" +
-          (rr ? "<ul><li>Free delivery</li>" + (rr.pct ? "<li>" + rr.pct + "% off</li>" : "") + "<li>Free gift</li></ul>" : "") +
+          (rr ? '<span class="pr">' + (rr.pct ? rr.pct + "% off" : "Free delivery") + "</span>" +
+            "<ul>" + (rr.pct ? "<li>Free delivery</li>" : "") + "<li>Free gift</li></ul>" : "") +
           '<span class="go">Choose</span></button>';
       }).join("") + "</div>" +
       (first ? '<p class="qnote">' + esc(v2Deadline().replace(/ and you get:$/, "")) + " for these first-order savings. Swap any meal after.</p>" : '<p class="qnote">Swap any meal after.</p>') +
