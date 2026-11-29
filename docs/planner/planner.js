@@ -122,7 +122,7 @@
   function persona() { if (!pack()) return false; if (PERSONA.ON) return true; try { return localStorage.getItem("tskpPersona") === "1"; } catch (e) { return false; } }
   if (persona()) { PACK.levels = PERSONA.levels; PACK.snacks = { lunch: 0, best: 0, full: 0 }; }
   // Luke 11/29 (from Google's quiz advice): email right before the plan with a quiet skip, then 3 plan columns. Preview: ?tskend=1
-  var ENDV = { ON: false };
+  var ENDV = { ON: true };   // Luke 11/29: "keep it, go live"
   (function () {
     var m = /[?&]tskend=([01])/.exec(location.search);
     if (m) try { if (m[1] === "1") localStorage.setItem("tskpEnd", "1"); else localStorage.removeItem("tskpEnd"); } catch (e) { /* fine */ }
