@@ -926,7 +926,7 @@
   function v2Steps() {
     if (persona()) {
       var ps = ["who"]; if (qa && qa.who === "household") ps.push("people");
-      ps.push("meals", "goal"); if (offerShown()) ps.push("gift"); ps.push("plan"); return ps;
+      ps.push("meals", "goal"); if (offerShown()) ps.push("gift"); ps.push("promise", "plan"); return ps;   // Luke 11/29: guarantee gets its own screen again
     }
     var s = ["goal", "block", "good", "avoid", "weight"];   // Luke 11/29: name screen dropped ("leave the name out"); the recap moved to the weight screen
     // (the target-weight screen is off: Luke 11/20, we don't promise a weight)
@@ -981,6 +981,14 @@
     else if (persona() && at === "meals") body = lukeSays(esc(PERSONA.mealsIntro[qa.who] || "")) + "<h3>Which meals are hardest for you?</h3>" + opts("meals", PERSONA.meals);
     else if (persona() && at === "goal") body = lukeSays("Got it, <mark>" + esc(qa.meals === "both" ? "lunch and dinner" : qa.meals || "the week") + "</mark> " + (qa.meals === "both" ? "are" : "is") + " the hard part. Last question about you: what should the food do for you?") +
       "<h3>What matters most with your food?</h3>" + opts("goal", PERSONA.goals);
+    else if (persona() && at === "promise") body = '<span class="qkick">Before your plan</span>' + lukeSays("One promise before I show you your week.") +
+      '<div style="padding:16px 18px;border:2px solid #d9b46f;background:#fbf5e8;border-radius:14px">' +
+      '<b style="display:block;font-size:20px;margin-bottom:4px">My guarantee</b>' +
+      '<span style="font-size:16px">Don&rsquo;t love a meal? I&rsquo;ll replace it free. No contract, no subscription.</span></div>' +
+      "<p>Need it gluten-free? Tap below and every meal in your week will be.</p>" +
+      '<div class="daychips">' + [["gluten", "Gluten-free"]].map(function (o) {   // Luke 11/29: gluten only (dairy-free would cut the menu too far)
+        return '<button data-q="toggle" data-k="avoid" data-v="' + o[0] + '" aria-pressed="' + (qa.avoid.indexOf(o[0]) >= 0) + '">' + o[1] + "</button>"; }).join("") + "</div>" +
+      '<button class="qnext" data-q="next">See my plan →</button>';
     else if (persona() && at === "plan") body = personaScreen();
     else if (at === "goal") body = lukeSays(esc(Q2.welcome)) + "<h3>What are you working toward?</h3>" +
       opts("goal", Object.keys(GOALS).map(function (k) { return [k, GOALS[k].label, Q2.goalNote[k]]; }));
@@ -1098,21 +1106,14 @@
     var need = nx ? nx.n - p.n : 0, gift = PACK.gifts.filter(function (x) { return x[0] === V2.gift; })[0];
     var line = qa.meals === "both" ? "Lunch and dinner are both hard, so I covered both, Monday to Friday." : "You said " + (qa.meals || "lunch") + " is the hard part, so here&rsquo;s " + (qa.meals || "lunch") + " covered, Monday to Friday.";
     if (qa.people === "2") line += " I doubled it for the two of you.";
-    var avoid = '<div class="daychips" style="margin-top:2px">' + [["gluten", "Gluten-free"], ["dairy", "Dairy-free"]].map(function (o) {
-      return '<button data-q="toggle" data-k="avoid" data-v="' + o[0] + '" aria-pressed="' + (qa.avoid.indexOf(o[0]) >= 0) + '">' + o[1] + "</button>"; }).join("") + "</div>";
     return '<span class="qkick">Your plan</span>' + lukeSays(line) + "<h3>Here&rsquo;s your week</h3>" +
       '<div class="pcard"><span style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#4f6a24">' + esc(p.what) + '</span><b style="font-size:26px">' + p.n + " meals</b>" +
       (rr ? '<b style="font-size:22px;color:#4f6a24">' + (rr.pct ? rr.pct + "% off" : "Free delivery") + "</b>" +
         '<ul class="prom">' + (rr.pct ? "<li>Free delivery</li>" : "") + "<li>Free gift" + (gift ? ": " + esc(gift[1]) : "") + "</li></ul>" +
         (need > 0 && need <= 5 ? '<em style="margin-top:4px">Add ' + need + " more meal" + (need > 1 ? "s" : "") + " and it&rsquo;s " + nx.label.replace("free delivery + ", "") + ".</em>" : "") : "") +
       "</div>" +
-      "<p>Avoid gluten or dairy? Tap to filter your meals.</p>" + avoid +
       '<div class="opts"><button class="opt" data-q="hmine">Build it for me<small>I&rsquo;ll fill it with meals that fit your goal. Swap anything after.</small></button>' +
-      '<button class="opt" data-q="hown">Build my own<small>Pick from the full menu. The bar at the bottom shows what you&rsquo;ve unlocked.</small></button></div>' +
-      '<div style="margin:2px 0 0;padding:12px 16px;border:2px solid #d9b46f;background:#fbf5e8;border-radius:14px">' +
-      '<b style="display:block;font-size:16px">My guarantee</b>' +
-      "<span>Don&rsquo;t love a meal? I&rsquo;ll replace it free. No contract, no subscription.</span></div>" +
-      (first ? '<p class="qnote">' + esc(v2Deadline().replace(/ and you get:$/, "")) + " for these first-order savings. Swap any meal after.</p>" : "");
+      '<button class="opt" data-q="hown">Build my own<small>Pick from the full menu. The bar at the bottom shows what you&rsquo;ve unlocked.</small></button></div>';
   }
   function packScreen() {
     var first = offerShown();
