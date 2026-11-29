@@ -892,9 +892,9 @@
   // Steps are named, not numbered, so screens can come and go (email only for new visitors, target weight only with a weight).
   var V2 = { at: "goal", email: null, pending: null };
   function v2Steps() {
-    var s = ["goal", "block", "good", "avoid", "name", "weight"];   // Luke 11/20: questions, then just their first name
+    var s = ["goal", "block", "good", "avoid", "weight"];   // Luke 11/29: name screen dropped ("leave the name out"); the recap moved to the weight screen
     // (the target-weight screen is off: Luke 11/20, we don't promise a weight)
-    if (pack()) return ["goal", "block", "avoid", "name", "weight", "timeline", "plan"];   // Luke 11/25: good-week cut; packages replace the pace screen
+    if (pack()) return ["goal", "block", "avoid", "weight", "timeline", "plan"];   // Luke 11/25: good-week cut; packages replace the pace screen
     return s.concat(["timeline", "handle", "plan"]);
   }
   function v2Go(dir) {
@@ -956,7 +956,7 @@
       (OFFER.KLAVIYO_LOCKIN ? '<p class="qnote">You&#39;ll get emails from The Strong Kitchen. Unsubscribe anytime.</p>' : "");
     else if (at === "avoid") body = "<h3>Anything you avoid?</h3><p>Pick any that apply.</p>" + opts("avoid", [["gluten", "Gluten"], ["dairy", "Dairy"]], true) +
       '<button class="qnext" data-q="next">' + (qa.avoid.length ? "Next" : "No restrictions, next") + "</button>";
-    else if (at === "weight") body = "<h3>What do you weigh today?</h3><p>We use it to estimate your daily calories and protein. It stays on this device.</p>" +
+    else if (at === "weight") body = '<span class="qkick">Your plan</span>' + lukeSays(v2Recap()) + "<h3>What do you weigh today?</h3><p>We use it to estimate your daily calories and protein. It stays on this device.</p>" +
       (qa.own
         ? '<div class="qrow"><input id="qCal" type="number" inputmode="numeric" placeholder="Calories" value="' + esc(qa.cal) + '"><input id="qPro" type="number" inputmode="numeric" placeholder="Protein (g)" value="' + esc(qa.pro) + '"></div>'
         : '<div class="qrow"><input id="qW" type="number" inputmode="numeric" placeholder="e.g. 180" value="' + esc(qa.weight) + '"><span>lbs</span></div>') +
