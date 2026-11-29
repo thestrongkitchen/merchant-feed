@@ -103,7 +103,7 @@
   // two of us) -> hardest meals (lunch / dinner / both) -> goal -> gift -> ONE plan built from those answers, Mon-Fri. Savings follow the
   // meal count, no snacks needed: 5-9 meals free delivery (MYWEEK $75), 10-12 meals 15% (BESTPLAN $125), 13+ meals 20% (NOCOOKING $190).
   // The cheapest meal ($15.15) x 5 / 10 / 13 clears each code's minimum. Preview: ?tskpersona=1 (one browser), ?tskpersona=0 off.
-  var PERSONA = { ON: false,
+  var PERSONA = { ON: true,   // Luke 11/29: "Looks good, go live"
     who: [["pro", "Busy professional", "Long days. Lunch at my desk, dinner whenever I get home."],
           ["household", "Couple or parents", "Feeding more than just me."],
           ["solo", "On my own", "I don't want to cook for one."]],
@@ -198,7 +198,7 @@
           '<div style="font-size:1rem;line-height:1.5;margin:0 0 14px">' +
             (known ? "Tell us your goal and we'll build a week of this menu around it. Change anything, then check out."
                    : "Answer a few quick questions and we'll build your perfect week of meals, priced, with your first-order savings counted: " + (pack()
-                       ? "<b>5 meals: free delivery. 8 meals + 2 snacks: 15% off. 12 meals + 3 snacks: 20% off.</b> Plus a free gift."
+                       ? (persona() ? "<b>5 meals: free delivery. 10 meals: 15% off. 13 or more: 20% off.</b> Plus a free gift." : "<b>5 meals: free delivery. 8 meals + 2 snacks: 15% off. 12 meals + 3 snacks: 20% off.</b> Plus a free gift.")
                        : "<b>free delivery from $75, 10% off from $125, 15% off from $175</b>.")) + "</div>" +
           '<a href="' + url + '" style="display:block;text-align:center;padding:16px 20px;font-size:1.15rem;font-weight:800;color:#fff;background:#73933c;border-radius:10px;text-decoration:none">Build my week \u2192</a>' +
           '<div style="font-size:.85rem;line-height:1.4;color:#646b58;margin:8px 0 0;text-align:center">' +
