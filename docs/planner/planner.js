@@ -62,7 +62,8 @@
   function getOffer() {
     try { var o = JSON.parse(localStorage.getItem(OFFER_KEY)); return o && (o.email || o.via) && Date.now() - o.at < OFFER.DAYS_VALID * 864e5 ? o : null; } catch (e) { return null; }
   }
-  function setOffer(o) { try { localStorage.setItem(OFFER_KEY, JSON.stringify(o)); } catch (e) { /* private mode: no lock-in */ } }
+  function setOffer(o) { if (o && !o.gift && typeof V2 !== "undefined" && V2 && V2.gift) o.gift = V2.gift;   // a gift picked early sticks to the lock-in
+    try { localStorage.setItem(OFFER_KEY, JSON.stringify(o)); } catch (e) { /* private mode: no lock-in */ } }
   // ------------------------------------------------------------------ PACKAGES (Luke 11/25). Sell the meal number, not the price:
   // Starter 5 meals = free delivery, Weekday 8 meals + 2 snacks = + 15%, Full Week 12 meals + 3 snacks = + 20%. Every first order
   // picks a free gift (it replaces the Firecracker). After the package: "Build it for me" (we fill the week) or "Build my own"
@@ -894,7 +895,8 @@
   function v2Steps() {
     var s = ["goal", "block", "good", "avoid", "weight"];   // Luke 11/29: name screen dropped ("leave the name out"); the recap moved to the weight screen
     // (the target-weight screen is off: Luke 11/20, we don't promise a weight)
-    if (pack()) return ["goal", "block", "avoid", "weight", "timeline", "plan"];   // Luke 11/25: good-week cut; packages replace the pace screen
+    // Luke 11/29: new customers pick their free gift early, so there's something of theirs waiting at the end
+    if (pack()) return offerShown() ? ["goal", "block", "gift", "avoid", "weight", "timeline", "plan"] : ["goal", "block", "avoid", "weight", "timeline", "plan"];   // Luke 11/25: good-week cut; packages replace the pace screen
     return s.concat(["timeline", "handle", "plan"]);
   }
   function v2Go(dir) {
@@ -978,7 +980,7 @@
         ? '<span class="qkick">You&rsquo;re in</span><h3>Here&rsquo;s your code.</h3>' +
           '<div class="qcode"><b>' + esc(V2.revealed) + '</b><button data-q="copycode">Copy</button></div>' +
           "<p><b>" + esc(cr ? cr.label : "Free delivery") + "</b> on your first order. It goes on by itself at checkout. We&rsquo;re also emailing it to you with your week, so you can order anytime.</p>" +
-          (pack() ? giftPick() : "") +
+          (pack() && !V2.giftEarly ? giftPick() : "") +
           '<button class="qnext" data-q="seeweek"' + (pack() && !V2.gift ? " disabled" : "") + ">" + (V2.own ? "Go pick my meals →" : "See my week →") + "</button>"
         : '<span class="qkick">Your week is ready</span><h3>Here&rsquo;s your code.</h3>' +
           "<p>Enter your email and your code shows right here. We&rsquo;ll email it to you too.</p>" +
@@ -987,6 +989,8 @@
           '<button class="qnext" data-q="v2code">Show me the code →</button>' +
           '<p class="qnote">New customers only. You&#39;ll get emails from The Strong Kitchen. Unsubscribe anytime.</p>';
     }
+    else if (at === "gift") body = '<span class="qkick">Your first order</span>' + lukeSays("Your first order comes with a free gift from me. Pick yours now and I&rsquo;ll pack it in your bag.") +
+      giftPick().replace(' style="margin-top:18px"', "").replace("<p>It comes in your bag with your first order.</p>", "");
     else if (at === "pick") body = pickScreen();
     else if (at === "handle") body = handleScreen();
     else if (at === "how") body = howScreen();
@@ -1170,7 +1174,8 @@
     if (a === "hmine" || a === "hown") { V2.own = a === "hown"; track(V2.own ? "build_own" : "build_mine"); return afterPlan(V2.codeFor); }
     if (a === "gift") {
       V2.gift = b.dataset.v; track("gift_" + V2.gift);
-      var go = getOffer(); if (go) { go.gift = V2.gift; go.pack = V2.codeFor; setOffer(go); }
+      var go = getOffer(); if (go) { go.gift = V2.gift; if (V2.codeFor) go.pack = V2.codeFor; setOffer(go); }
+      if (V2.at === "gift") { V2.giftEarly = true; return v2Go(1); }
       return drawQuizV2();
     }
     if (a === "seeweek") { if (V2.own) goOwn(); else buildWeek(); v2Flush(); return; }
