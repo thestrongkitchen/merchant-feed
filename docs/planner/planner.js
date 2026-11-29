@@ -1144,9 +1144,9 @@
     var line = qa.meals === "both" ? "Lunch and dinner are both hard, so I&rsquo;d start you with both, Monday to Friday." : "You said " + (qa.meals || "lunch") + " is the hard part, so I&rsquo;d start you with " + (qa.meals || "lunch") + ", Monday to Friday.";
     if (qa.people === "2") line += " I doubled it for the two of you.";
     return '<span class="qkick">Your plan</span>' + lukeSays(line) + "<h3>Pick your plan</h3>" + PACK_CSS +
-      // Luke 11/29: theirs first, then always the bigger plan (it always costs more), then "Build my own" as option 3.
-      // Tapping a plan builds it for them straight away; Build my own opens the menu with the savings bar.
-      '<div class="pkrow">' + [rec, rec + 1].map(function (i) {
+      // Luke 11/29: two options, theirs first, then always the bigger plan (it always costs more). The meal count comes first;
+      // "Build it for me / Build my own" is then asked for that count (not a separate option: Luke 11/29).
+      '<div class="pkrow" style="grid-template-columns:repeat(2,minmax(0,1fr))">' + [rec, rec + 1].map(function (i) {
         var c = cols[i], rr = first && c.tier >= 0 ? PACK.rungs[c.tier] : null, star = i === rec;
         return '<button class="pcol' + (star ? " best" : "") + '" data-q="pcol" data-v="' + i + '">' +
           (star ? '<span class="rec">Recommended</span>' : "") +
@@ -1155,10 +1155,7 @@
           (rr ? '<span class="pr">' + (rr.pct ? rr.pct + "% off" : "Free delivery") + "</span>" +
             "<ul>" + (rr.pct ? "<li>Free delivery</li>" : "") + "<li>Free gift</li></ul>" : "") +
           '<span class="go">Choose</span></button>';
-      }).join("") +
-        '<button class="pcol" data-q="hown"><span class="nm">Your own</span><span class="dy">Pick every meal from the full menu</span>' +
-        (first ? '<span class="pr">Up to 20% off</span><ul><li>Savings bar as you add</li><li>Free gift</li></ul>' : "") +
-        '<span class="go">Build it</span></button>' + "</div>" +
+      }).join("") + "</div>" +
       (first ? '<p class="qnote">' + esc(v2Deadline().replace(/ and you get:$/, "")) + " for these first-order savings. Swap any meal after.</p>" : '<p class="qnote">Swap any meal after.</p>');
   }
   function packScreen() {
@@ -1227,7 +1224,7 @@
     AUTO.touched = true;
     if (a === "back") {
       readQuizInputs();
-      if (V2.at === "code") { qa.picks = null; V2.at = persona() ? "plan" : pack() ? "how" : guided() ? "pick" : "plan"; return drawQuizV2(); }
+      if (V2.at === "code") { qa.picks = null; V2.at = pack() ? "how" : guided() ? "pick" : "plan"; return drawQuizV2(); }
       if (V2.at === "how") { V2.at = "plan"; return drawQuizV2(); }
       if (V2.at === "pick") { qa.picks = null; V2.at = "plan"; return drawQuizV2(); }
       return v2Go(-1);
@@ -1300,10 +1297,10 @@
       qa.pcol = +b.dataset.v; var pc = personaPlan(); track("pcol_" + pc.n);
       // Luke 11/29: which option people take (their recommended plan, the bigger one, or Build my own), to keep tailoring it
       qa.choice = qa.pcol === personaRec() ? "rec" : "bigger"; track("choice_" + qa.choice);
-      a = "hmine";   // a plan column = we build it (Luke 11/29: Build my own is its own column)
+      V2.codeFor = PACK.keys[Math.max(0, pc.tier)]; V2.at = "how"; drawQuizV2();
+      var qh2 = $(R, "#quiz"); if (qh2) qh2.scrollIntoView({ block: "start" }); return;
     }
     if (a === "hmine" || a === "hown") {
-      if (persona() && a === "hown") { qa.pcol = null; qa.choice = "own"; track("choice_own"); }   // their savings start from the recommended plan; the bar takes it from there
       V2.own = a === "hown"; track(V2.own ? "build_own" : "build_mine");
       if (persona()) { var pp0 = personaPlan(); qa.perDay = pp0.perDay; qa.days = pp0.days; V2.codeFor = PACK.keys[Math.max(0, pp0.tier)]; }
       return afterPlan(V2.codeFor);
