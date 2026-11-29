@@ -1120,7 +1120,12 @@
       qa[k] = v; return v2Go(1);
     }
     if (a === "toggle") { var arr = qa[b.dataset.k] || (qa[b.dataset.k] = []), i = arr.indexOf(b.dataset.v); if (i >= 0) arr.splice(i, 1); else arr.push(b.dataset.v); return drawQuizV2(); }
-    if (a === "next") { if (V2.at === "email") track("email_skip"); return v2Go(1); }
+    if (a === "next") {
+      if (V2.at === "email") track("email_skip");
+      // Luke 11/29 ("are people selecting multiple things?"): how many they picked, and which ones
+      if (V2.at === "good") { var gd = qa.good || []; track("good_count_" + gd.length); gd.forEach(function (v) { track("good_" + qa.block + "_" + v); }); }
+      return v2Go(1);
+    }
     if (a === "v2name") {
       qa.name = ($(R, "#qName").value || "").trim().replace(/[<>"]/g, "").slice(0, 40);
       if (qa.name) { track("name"); SU.f.first = SU.f.first || qa.name; }
