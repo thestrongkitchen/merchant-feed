@@ -105,11 +105,11 @@
   // The cheapest meal ($15.15) x 5 / 10 / 13 clears each code's minimum. Preview: ?tskpersona=1 (one browser), ?tskpersona=0 off.
   var PERSONA = { ON: true,   // Luke 11/29: "Looks good, go live"
     who: [["pro", "Busy professional", "Long days. Lunch at my desk, dinner whenever I get home."],
-          ["household", "Couple or parents", "Feeding more than just me."],
-          ["solo", "On my own", "I don't want to cook for one."]],
+          ["household", "Parent", "The family eats first. My meals come last."],   // Luke 11/30: "Parent", not "Couple or parents" (couples without kids didn't see themselves)
+          ["solo", "Single", "I don't want to cook for one."]],
     welcome: "Hey, I'm Luke. I own The Strong Kitchen. A few quick taps and I'll build a week of meals that fits your life.",
     mealsIntro: { pro: "Most of the professionals I feed say the day falls apart at lunch, or right after work.",
-                  household: "Most couples and parents I feed say dinner is the hard one.",
+                  household: "Most parents I feed say dinner is the hard one.",
                   solo: "Cooking a whole meal for one plate is a lot of work." },
     meals: [["lunch", "Lunch", "No time, or nothing good nearby."], ["dinner", "Dinner", "Too tired to cook by the time I'm home."], ["both", "Both", "Lunch and dinner."]],
     goals: [["lean", "Lose weight", "Fewer calories, still full."], ["build", "Build muscle", "More protein for training and recovery."], ["maintain", "Just eat better", "Good food without the cooking."]],
@@ -936,7 +936,7 @@
   var V2 = { at: "goal", email: null, pending: null };
   function v2Steps() {
     if (persona()) {
-      var ps = ["who"]; if (qa && qa.who === "household") ps.push("people");
+      var ps = ["who"]; if (qa && qa.who !== "solo") ps.push("people");   // Luke 11/30: one or two people for professionals and parents (couples pick here)
       ps.push("meals", "goal"); if (offerShown()) ps.push("gift"); ps.push("promise");
       if (endV() && offerShown() && (!getOffer() || V2.at === "lead") && !signedIn()) ps.push("lead");
       ps.push("plan"); return ps;   // Luke 11/29: guarantee gets its own screen again
@@ -989,7 +989,7 @@
     }
     var body = "", at = V2.at, g = GOALS[qa.goal];
     if (persona() && at === "who") body = lukeSays(esc(PERSONA.welcome)) + "<h3>Which sounds most like you?</h3>" + opts("who", PERSONA.who);
-    else if (persona() && at === "people") body = lukeSays("When you&rsquo;re feeding more than one person, your own meals are usually the first thing to slide.") +
+    else if (persona() && at === "people") body = lukeSays(qa.who === "household" ? "When you&rsquo;re feeding a family, your own meals are usually the first thing to slide." : "Just you, or are you feeding two?") +
       "<h3>Who are the meals for?</h3>" + opts("people", [["1", "Just me"], ["2", "The two of us", "I'll double the meals in your plan."]]);
     else if (persona() && at === "meals") body = lukeSays(esc(PERSONA.mealsIntro[qa.who] || "")) + "<h3>Which meals are hardest for you?</h3>" + opts("meals", PERSONA.meals);
     else if (persona() && at === "goal") body = lukeSays("Got it, <mark>" + esc(qa.meals === "both" ? "lunch and dinner" : qa.meals || "the week") + "</mark> " + (qa.meals === "both" ? "are" : "is") + " the hard part. Last question about you: what should the food do for you?") +
@@ -1271,6 +1271,7 @@
       var k = b.dataset.k, v = b.dataset.v;
       if (k === "block" && qa.block !== v) qa.good = [];
       qa[k] = v;
+      if (k === "who" && v === "solo") qa.people = "1";   // Single skips the one-or-two question
       if (persona() && (k === "who" || k === "people" || k === "meals" || k === "goal")) track(k + "_" + v);
       return v2Go(1);
     }
