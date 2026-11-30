@@ -755,6 +755,9 @@
   function showQuiz() {
     qa = st.quiz ? JSON.parse(JSON.stringify(st.quiz)) : { goal: null, block: null, want: null, avoid: [], perDay: null, days: null, weight: "", own: false, cal: "", pro: "" };
     if (!qa.good) qa.good = [];
+    // Luke 11/30 ("same 2 meals on every day"): a Dairy-free pick saved from the short-lived 11/29 button kept filtering the
+    // week (only 2 dairy-free meals that week) with no button left to undo it. The persona quiz only offers Gluten-free.
+    if (persona()) qa.avoid = (qa.avoid || []).filter(function (a) { return a === "gluten"; });
     qa.picks = null; V2.picks = {}; V2.picksFor = null;
     qa.handleDone = false; qa.handle = null; qa.pcol = null; V2.at = persona() ? "who" : "goal"; V2.email = null;
     qstep = 0; plansOpen = false;
@@ -1973,7 +1976,12 @@
     var planned = DAYS.filter(function (_, i) { return dayTotals(i).on.length; }).length;
     var html = '<div class="rhead"><span>Your week is ready</span><h3>' + esc(q.name ? q.name + "'s week" : "Your week") + "</h3>" +
       "<p>" + w.nM + " meal" + (w.nM === 1 ? "" : "s") + (w.snackPacks ? " + " + w.snackPacks + " snack" + (w.snackPacks > 1 ? "s" : "") : "") +
-      (planned ? " across " + planned + " day" + (planned > 1 ? "s" : "") : "") + (w.proDay ? ", about " + Math.round(w.proDay / 5) * 5 + "g of protein a day from us" : "") + ". Tap a day to see or swap.</p></div>";
+      (planned ? " across " + planned + " day" + (planned > 1 ? "s" : "") : "") + (w.proDay ? ", about " + Math.round(w.proDay / 5) * 5 + "g of protein a day from us" : "") + ". Tap a day to see or swap.</p>" +
+      (function () {   // Luke 11/30: never repeat a handful of dishes without saying why
+        var av = (q.avoid || []), dishes = {}; st.pieces.forEach(function (p) { if (p.day >= 0 && ITEMS[p.id] && ITEMS[p.id].kind === "meal") dishes[p.id] = 1; });
+        var n = Object.keys(dishes).length;
+        return av.length && n < Math.min(5, w.nM) ? '<p class="rwhy">Only ' + n + " meal" + (n === 1 ? "" : "s") + " on this week&rsquo;s menu " + (n === 1 ? "is" : "are") + " " + esc(av.map(function (a) { return a + "-free"; }).join(" and ")) + ", so they repeat. Tap a day to swap in anything else.</p>" : "";
+      })() + "</div>";
     html += '<div class="wk">' + DAYS.map(function (D, i) {
       var on = dayTotals(i).on, seen = {}, items = [];
       on.forEach(function (p) { var k = p.id + "|" + p.opt; if (!seen[k]) { seen[k] = 1; items.push(p); } });
