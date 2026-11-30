@@ -2047,6 +2047,7 @@
 
   function render() {
     if (!R) return;
+    syncWeekSoon();
     var simple = isSimple(), IN = $(R, ".in");
     IN.classList.toggle("simple", simple);
     $(R, "#reveal").hidden = !simple;
@@ -2355,6 +2356,27 @@
     try { sent = Promise.resolve(window.klaviyo.identify(props)); } catch (e) { return Promise.resolve(); }
     // never hold up checkout for more than a moment if Klaviyo is slow
     return Promise.race([sent.catch(function () {}), new Promise(function (ok) { setTimeout(ok, 1500); })]);
+  }
+  // Luke 11/30 (Maria): someone who gave their email on the landing card and THEN built a week got "Your week is saved"
+  // with 0 meals, because the week only reached Klaviyo at checkout. Now: a few seconds after the week changes, anyone
+  // whose email is saved on this device gets the week written to their profile (Klaviyo's public create-or-update call).
+  var syncTimer = null, syncedSig = "";
+  function syncWeekSoon() {
+    var o = getOffer();
+    if (!OFFER.KLAVIYO_LOCKIN || !o || !o.email || !st.quiz || !st.packs.length) return;
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(function () {
+      var props; try { props = emailProps(); } catch (e) { return; }
+      var sig = JSON.stringify([props.planner_items, props.planner_total, props.planner_persona, props.planner_gift]);
+      if (sig === syncedSig) return;
+      syncedSig = sig;
+      try {
+        fetch("https://a.klaviyo.com/client/profiles/?company_id=" + OFFER.COMPANY, {
+          method: "POST", keepalive: true, headers: { "Content-Type": "application/vnd.api+json", revision: "2024-10-15" },
+          body: JSON.stringify({ data: { type: "profile", attributes: { email: o.email, properties: props } } })
+        }).then(function (r) { if (r.ok) track("week_synced"); else syncedSig = ""; }, function () { syncedSig = ""; });
+      } catch (e) { syncedSig = ""; }
+    }, 3000);
   }
   var skipOffer = false;
   // Lock-in: subscribe the email to the Build Your Week list with the whole week on the profile (same public subscribe
