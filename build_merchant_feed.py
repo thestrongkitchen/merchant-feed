@@ -144,6 +144,9 @@ def parse_product(pid: int, page: str) -> dict:
     m2 = re.search(r'href="(https://thestrongkitchen\.com/uploads/media/products/%d/featured-image/[^"]+)"' % pid, page)
     if m2:
         image = m2.group(1)
+    # URLs scraped from HTML attributes arrive HTML-escaped ("&amp;"); browsers decode that, Klaviyo emails
+    # don't, so "Turkey-&amp;-Eggplant" 404'd in the 11/30 recap. Store the real URL.
+    image = html.unescape(image)
 
     options = []
     blocks = re.split(r'<div class="border border-gray-200 rounded-lg p-4">', page)[1:]
