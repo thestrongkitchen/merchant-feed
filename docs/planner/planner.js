@@ -1035,7 +1035,10 @@
       }).join("") + "</div>";
     }
     var body = "", at = V2.at, g = GOALS[qa.goal];
-    if (persona() && at === "who") body = lukeSays(esc(PERSONA.welcome)) + "<h3>Which sounds most like you?</h3>" + opts("who", PERSONA.who);
+    var t30 = $(R, "#sheetTitle"); if (t30 && q30() && offerShown()) t30.textContent = "30% off your first order";   // Luke 12/1: lead with the offer, like the old popup
+    if (persona() && at === "who") body = (q30() && offerShown()
+        ? lukeSays("Start eating better this week. Answer 4 quick questions and your <b>30% off code</b> shows right here.") + '<p class="qnote" style="margin:-4px 0 10px">New customers only · No subscription</p>'
+        : lukeSays(esc(PERSONA.welcome))) + "<h3>Which sounds most like you?</h3>" + opts("who", PERSONA.who);
     else if (persona() && at === "people") body = lukeSays(qa.who === "household" ? "When you&rsquo;re feeding a family, your own meals are usually the first thing to slide." : "Just you, or are you feeding two?") +
       "<h3>Who are the meals for?</h3>" + opts("people", [["1", "Just me"], ["2", "The two of us", "I'll double the meals in your plan."]]);
     else if (persona() && at === "meals") body = lukeSays(esc(PERSONA.mealsIntro[qa.who] || "")) + "<h3>Which meals are hardest for you?</h3>" + opts("meals", PERSONA.meals);
@@ -1060,6 +1063,7 @@
       '<p class="qnote">New customers only. You&#39;ll get emails from The Strong Kitchen. Unsubscribe anytime.</p>';
     else if (at === "lead30") body = q30Lead();
     else if (at === "code30") body = q30Screen();
+    else if (at === "outside30") body = q30Outside();
     else if (persona() && at === "plan") body = personaScreen();
     else if (at === "goal") body = lukeSays(esc(Q2.welcome)) + "<h3>What are you working toward?</h3>" +
       opts("goal", Object.keys(GOALS).map(function (k) { return [k, GOALS[k].label, Q2.goalNote[k]]; }));
@@ -1234,12 +1238,19 @@
   function q30Lead() {
     if (!V2.gift) V2.gift = "bites";
     return '<span class="qkick">Last step</span>' + lukeSays("Thanks, that tells me what to cook for you. Here&rsquo;s my thank-you: 30% off your first order.") +
-      "<h3>Where should I send your code?</h3><p>30% off your first order of $75 or more. Your code shows on the next screen.</p>" +
-      '<label class="sul"><input id="qEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" value="' + esc(V2.pending || "") + '"></label>' +
+      "<h3>Where should I send your code?</h3><p>Enter your zip and email and your code shows right here: 30% off your first order of $75 or more.</p>" +
+      '<label class="sul"><span>Zip code</span><input id="qZip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="5-digit zip" value="' + esc(V2.zip || "") + '"></label>' +
+      '<label class="sul"><span>Email</span><input id="qEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" value="' + esc(V2.pending || "") + '"></label>' +
       '<p class="qerr" id="qErr" hidden>That email doesn&#39;t look right.</p>' +
       giftPick() +
-      '<button class="qnext" data-q="v2lead30">Show my code →</button>' +
+      '<button class="qnext" data-q="v2lead30">Show me the code →</button>' +
       '<p class="qnote">New customers only. You&#39;ll get emails from The Strong Kitchen. Unsubscribe anytime.</p>';
+  }
+  // Luke 12/1: the zip filter from the old popup. Not a Connecticut zip = no sign-up, no code.
+  function q30Outside() {
+    return '<span class="qkick">Sorry</span><h3>We only deliver in Connecticut, for now.</h3>' +
+      "<p>We didn&rsquo;t sign you up for anything and no code was sent. Know someone in Connecticut who&rsquo;d like dinner handled? Send them to thestrongkitchen.com.</p>" +
+      '<button class="qlink" data-q="q30zipback">Typed the wrong zip? Go back</button>';
   }
   function q30Screen() {
     if (!getOffer() && signedIn()) setOffer({ email: "", via: "account", at: Date.now(), gift: V2.gift || "bites", who: qa.who });   // account with no orders = the lock-in
@@ -1410,9 +1421,14 @@
       track("email"); track("lead_email"); setOffer({ email: le, at: Date.now(), gift: V2.gift }); V2.pending = le; lockIn(le, V2.name);   // Luke 12/1: sign up NOW; the week follows once built
       V2.at = "plan"; drawQuizV2(); var ql = $(R, "#quiz"); if (ql) ql.scrollIntoView({ block: "start" }); return;
     }
+    if (a === "q30zipback") { V2.at = "lead30"; return drawQuizV2(); }
     if (a === "v2lead30") {
+      var zf = $(R, "#qZip"), z3 = (zf ? zf.value : "").replace(/[^0-9]/g, "").slice(0, 5);
+      V2.zip = z3; V2.pending = $(R, "#qEmail").value;
+      if (z3.length !== 5) { var ze = $(R, "#qErr"); ze.textContent = "Enter your 5-digit zip so we only send you what we actually deliver."; ze.hidden = false; zf.focus(); return; }
+      if (z3.indexOf("06") !== 0) { track("outside_ct"); V2.at = "outside30"; return drawQuizV2(); }
       var l3 = $(R, "#qEmail").value.trim();
-      if (!validEmail(l3)) { $(R, "#qErr").hidden = false; $(R, "#qEmail").focus(); return; }
+      if (!validEmail(l3)) { var ee = $(R, "#qErr"); ee.textContent = "That email doesn\u2019t look right."; ee.hidden = false; $(R, "#qEmail").focus(); return; }
       if (!V2.gift) V2.gift = "bites";
       track("email"); track("lead_email"); track("gift_" + V2.gift);
       setOffer({ email: l3, at: Date.now(), gift: V2.gift, who: qa.who }); V2.pending = l3; lockIn(l3, V2.name); track("code_shown");
@@ -1441,7 +1457,7 @@
       return afterPlan(V2.codeFor);
     }
     if (a === "gift") {
-      var qe0 = $(R, "#qEmail"); if (qe0) V2.pending = qe0.value;   // keep a half-typed email when the gift redraws the screen
+      var qe0 = $(R, "#qEmail"); if (qe0) V2.pending = qe0.value; var qz0 = $(R, "#qZip"); if (qz0) V2.zip = qz0.value;   // keep a half-typed email when the gift redraws the screen
       V2.gift = b.dataset.v; track("gift_" + V2.gift);
       var go = getOffer(); if (go) { go.gift = V2.gift; if (V2.codeFor) go.pack = V2.codeFor; setOffer(go); }
       if (V2.at === "gift") { V2.giftEarly = true; return v2Go(1); }
@@ -2155,7 +2171,7 @@
     IN.classList.toggle("full", !simple && !!st.quiz && !!st.packs.length);
     IN.classList.toggle("dayopen", simple && dayOpen);
     sheet.classList.toggle("tall", simple && dayOpen);
-    $(R, "#sheetTitle").textContent = simple ? "Your week" : "Build your week";
+    $(R, "#sheetTitle").textContent = simple ? "Your week" : (q30() && offerShown() && !st.packs.length ? "30% off your first order" : "Build your week");
     // Luke 11/21: no calorie/protein numbers here; they read as what the meals provide, not the customer's daily goal
     $(R, "#gline").innerHTML = st.quiz ? "<b>" + esc(goalsSummary().replace("Your plan: ", "")) + '</b> · <button data-a="quiz">Edit answers</button>' : "";
     $(R, "#modebar").hidden = !(st.quiz && st.packs.length);
@@ -2494,7 +2510,8 @@
       if (!props.planner_persona && qa && qa.who) props.planner_persona = qa.who;
     }
     var body = { data: { type: "subscription", attributes: { custom_source: "Build Your Week planner",
-      profile: { data: { type: "profile", attributes: first ? { email: email, first_name: first, properties: props } : { email: email, properties: props } } } },
+      profile: { data: { type: "profile", attributes: (function () { var at = first ? { email: email, first_name: first, properties: props } : { email: email, properties: props };
+        if (typeof V2 !== "undefined" && V2.zip) { props.zip_code = V2.zip; props.is_connecticut = true; at.location = { zip: V2.zip, country: "US" }; } return at; })() } } },
       relationships: { list: { data: { type: "list", id: OFFER.LIST } } } } };
     try {
       fetch("https://a.klaviyo.com/client/subscriptions/?company_id=" + OFFER.COMPANY, {
