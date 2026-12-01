@@ -133,7 +133,8 @@
   // buys) -> "Order now" (shop the menu with a $75 bar) or "Build my week for me". Delivery is charged as normal: code customers
   // whose first order had free delivery mostly didn't come back (12/1 data). Replaces the free delivery / 15% / 20% ladder.
   // Only people who answered the quiz get the code (the data is the trade). Preview: ?tsk30=1 (one browser), ?tsk30=0 off.
-  var Q30 = { ON: false, MIN: 75, PCT: 30, codes: { pro: "WORKWEEK", household: "FAMILYWEEK", solo: "SOLOWEEK" } };
+  var Q30 = { ON: true,   // LIVE 12/1 (Luke: "ok keep it, lets switch it on")
+              MIN: 75, PCT: 30, codes: { pro: "WORKWEEK", household: "FAMILYWEEK", solo: "SOLOWEEK" } };
   (function () {
     var m = /[?&]tsk30=([01])/.exec(location.search);
     if (m) try { if (m[1] === "1") localStorage.setItem("tskp30", "1"); else localStorage.removeItem("tskp30"); } catch (e) { /* fine */ }
