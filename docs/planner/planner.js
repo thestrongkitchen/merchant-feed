@@ -954,7 +954,7 @@
     drawQuizV2();
     var f = $(R, "#quiz input:not([type=checkbox])"); if (f && dir > 0) f.focus({ preventScroll: true });
   }
-  // the email is held until the week exists, so the first follow-up email can show it; leaving early still signs them up
+  // Luke 12/1: the email is signed up the moment it is entered; this flush re-sends it once the week exists so the profile has the week
   function v2Flush() { if (V2.pending) { var e = V2.pending; V2.pending = null; lockIn(e, V2.name); } }
   window.addEventListener("pagehide", v2Flush);
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") v2Flush(); });
@@ -1291,7 +1291,7 @@
       var ev = $(R, "#qEmail").value.trim();
       if (!validEmail(ev)) { $(R, "#qErr").hidden = false; $(R, "#qEmail").focus(); return; }
       V2.name = ($(R, "#qName").value || "").trim().slice(0, 40);
-      track("email"); setOffer({ email: ev, at: Date.now() }); V2.pending = ev;
+      track("email"); setOffer({ email: ev, at: Date.now() }); V2.pending = ev; lockIn(ev, V2.name);   // Luke 12/1: sign up NOW (closing the page used to lose it); the flush later re-sends with the week
       if (V2.name) SU.f.first = SU.f.first || V2.name;   // the sign-up at checkout starts with it filled in
       return v2Go(1);
     }
@@ -1335,7 +1335,7 @@
     if (a === "v2lead") {
       var le = $(R, "#qEmail").value.trim();
       if (!validEmail(le)) { $(R, "#qErr").hidden = false; $(R, "#qEmail").focus(); return; }
-      track("email"); track("lead_email"); setOffer({ email: le, at: Date.now(), gift: V2.gift }); V2.pending = le;   // sent to Klaviyo once the week exists
+      track("email"); track("lead_email"); setOffer({ email: le, at: Date.now(), gift: V2.gift }); V2.pending = le; lockIn(le, V2.name);   // Luke 12/1: sign up NOW; the week follows once built
       V2.at = "plan"; drawQuizV2(); var ql = $(R, "#quiz"); if (ql) ql.scrollIntoView({ block: "start" }); return;
     }
     if (a === "leadskip") { track("lead_skip"); V2.at = "plan"; drawQuizV2(); return; }
@@ -1489,7 +1489,7 @@
       var ce = $(R, "#qEmail").value.trim();
       if (!validEmail(ce)) { $(R, "#qErr").hidden = false; $(R, "#qEmail").focus(); return; }
       var rc = codeRung(V2.codeFor);
-      track("email"); setOffer({ email: ce, at: Date.now() }); V2.pending = ce;   // sent to Klaviyo once the week exists (v2Flush)
+      track("email"); setOffer({ email: ce, at: Date.now() }); V2.pending = ce; lockIn(ce, V2.name);   // Luke 12/1: sign up NOW; the week follows once built (v2Flush + syncWeekSoon)
       V2.revealed = rc ? (rc.code || "(20% code not made yet)") : OFFER.rungs[0].code; track("code_shown");
       var go2 = getOffer(); if (go2) { go2.pack = V2.codeFor; setOffer(go2); }
       return drawQuizV2();
