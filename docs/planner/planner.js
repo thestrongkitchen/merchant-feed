@@ -213,8 +213,19 @@
       var url = "https://thestrongkitchen.com/menus?tskopen=1&utm_source=site-lp&utm_medium=top-card&utm_campaign=build-your-week&utm_content=" + slug;
       var card = document.createElement("div");
       card.id = "tskp-topcard";
-      card.style.cssText = "margin:0 0 1.5rem;padding:22px 20px;border:2px solid #d9b46f;border-radius:12px;background:#f6f8f0;font-family:'Plus Jakarta Sans','Helvetica Neue',Arial,sans-serif;color:#1d2314";
+      card.style.cssText = q30() && !knownVisitor
+        ? "margin:0 0 1.5rem;padding:16px 16px 18px;border:1px solid #dfe5d0;border-top:3px solid #73933c;border-radius:.5rem;background:#f6f8f0;font-family:'Plus Jakarta Sans','Helvetica Neue',Arial,sans-serif;color:#1f2937"
+        : "margin:0 0 1.5rem;padding:22px 20px;border:2px solid #d9b46f;border-radius:12px;background:#f6f8f0;font-family:'Plus Jakarta Sans','Helvetica Neue',Arial,sans-serif;color:#1d2314";
       var draw = function (known) {
+        if (!known && q30()) {   // Luke 12/1: the old inline form's words; the button opens the 4 questions
+          card.style.cssText = "margin:0 0 1.5rem;padding:16px 16px 18px;border:1px solid #dfe5d0;border-top:3px solid #73933c;border-radius:.5rem;background:#f6f8f0;font-family:'Plus Jakarta Sans','Helvetica Neue',Arial,sans-serif;color:#1f2937";
+          card.innerHTML =
+            '<div style="margin:0 0 4px;font-size:1.125rem;line-height:1.3;font-weight:700;color:#2e3a18">30% off your first order</div>' +
+            '<div style="margin:0 0 12px;font-size:.9375rem;line-height:1.45">Answer 4 quick questions, then enter your zip and email and your code shows up right away. You can order today.</div>' +
+            '<a href="' + url + '" style="display:block;text-align:center;padding:.8rem 1.25rem;font-size:1rem;font-weight:600;color:#fff;background:#73933c;border-radius:.375rem;text-decoration:none">Show me the code \u2192</a>' +
+            '<div style="margin:6px 0 0;font-size:.75rem;line-height:1.4;color:#6b7280">New customers only. Orders of $75 or more.</div>';
+          return;
+        }
         card.innerHTML =
           '<div style="font-size:1.4rem;line-height:1.25;font-weight:800;color:#2e3a18;margin:0 0 6px">' +
             (known ? "Plan your week in 30 seconds" : q30() ? "New here? Get 30% off your first order." : "New here? Build your first week.") + "</div>" +
@@ -1235,12 +1246,13 @@
       (first ? '<p class="qnote">' + esc(v2Deadline().replace(/ and you get:$/, "")) + " for these first-order savings. Swap any meal after.</p>" : '<p class="qnote">Swap any meal after.</p>');
   }
   // Luke 12/1: one screen for the email and the free gift (Protein Bites picked unless they change it)
+  // Luke 12/1: one screen for zip, email and the free gift (Protein Bites picked unless they change it). Words = the old popup's
+  // (it converted), minus free delivery and the 72-hour limit; the only additions are the 4 questions before it and the gift.
   function q30Lead() {
     if (!V2.gift) V2.gift = "bites";
-    return '<span class="qkick">Last step</span>' + lukeSays("Thanks, that tells me what to cook for you. Here&rsquo;s my thank-you: 30% off your first order.") +
-      "<h3>Where should I send your code?</h3><p>Enter your zip and email and your code shows right here: 30% off your first order of $75 or more.</p>" +
+    return "<h3>30% off your first order</h3><p>Enter your zip and email and your code shows right here. You can order today.</p>" +
       '<label class="sul"><span>Zip code</span><input id="qZip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="5-digit zip" value="' + esc(V2.zip || "") + '"></label>' +
-      '<label class="sul"><span>Email</span><input id="qEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" value="' + esc(V2.pending || "") + '"></label>' +
+      '<label class="sul"><span>Email</span><input id="qEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" value="' + esc(V2.pending || "") + '"></label>' +
       '<p class="qerr" id="qErr" hidden>That email doesn&#39;t look right.</p>' +
       giftPick() +
       '<button class="qnext" data-q="v2lead30">Show me the code →</button>' +
@@ -1256,13 +1268,13 @@
     if (!getOffer() && signedIn()) setOffer({ email: "", via: "account", at: Date.now(), gift: V2.gift || "bites", who: qa.who });   // account with no orders = the lock-in
     var o = getOffer() || {}, gid = o.gift || V2.gift, g = PACK.gifts.filter(function (x) { return x[0] === gid; })[0];
     V2.revealed = q30Code();
-    return '<span class="qkick">You&rsquo;re in</span>' + lukeSays("Here&rsquo;s your code. It works on anything on the menu.") +
-      "<h3>30% off your first order</h3>" +
+    return "<h3>You&rsquo;re in. Here&rsquo;s your code.</h3>" +
       '<div class="qcode"><b>' + esc(V2.revealed) + '</b><button data-q="copycode">Copy</button></div>' +
-      "<p>On orders of $75 or more. It goes on by itself at checkout" + (o.email ? ", and it&rsquo;s in your email too" : "") + "." +
+      "<p>Enter it at checkout: 30% off your first order of $75 or more." + (o.email ? " We also emailed it to you." : "") +
       (g ? " Your free " + esc(g[1]) + " comes in your bag." : "") + "</p>" +
-      '<button class="qnext" data-q="q30shop">Order now →</button>' +
-      '<div class="opts" style="margin-top:10px"><button class="opt" data-q="q30build">Build my week for me<small>' + esc(personaLabel()) + ", picked for your goal. Swap anything after.</small></button></div>";
+      '<p class="qnote">Orders in by Wednesday midnight arrive Sunday or Monday.</p>' +
+      '<button class="qnext" data-q="q30shop">Pick my meals →</button>' +
+      '<div class="opts" style="margin-top:10px"><button class="opt" data-q="q30build">Or let me build your week<small>' + esc(personaLabel()) + ", picked from your answers. Swap anything after.</small></button></div>";
   }
   // the one-line "why" under the Recommended badge, from their answers
   function personaWhy() {
@@ -1847,7 +1859,7 @@
     btn = el("button", "sk-menus-filter tskp-plan-btn");
     btn.type = "button";
     btn.setAttribute("aria-haspopup", "dialog");
-    btn.innerHTML = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5 1v4M11 1v4"/></svg>New? Start Here';   // Luke 11/30
+    btn.innerHTML = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5 1v4M11 1v4"/></svg>' + (q30() && !signedIn() ? "30% off your first order" : "New? Start Here");   // Luke 11/30; 12/1: the old popup's words
     btn.style.cssText = "display:inline-flex;align-items:center;flex-direction:row;background:#d9b46f;color:#2b230f;border-color:#d9b46f;font-weight:800;cursor:pointer";
     btn.addEventListener("click", open);
     if (nav) nav.insertBefore(btn, nav.firstChild);   // first in the row so phones see it without scrolling sideways. Luke 11/30: button back in the All / Meals / Sides / Snacks row as "New? Start Here" (11/25 had removed it)
