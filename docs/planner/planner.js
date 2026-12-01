@@ -128,6 +128,21 @@
     if (m) try { if (m[1] === "1") localStorage.setItem("tskpEnd", "1"); else localStorage.removeItem("tskpEnd"); } catch (e) { /* fine */ }
   })();
   function endV() { if (!persona()) return false; if (ENDV.ON) return true; try { return localStorage.getItem("tskpEnd") === "1"; } catch (e) { return false; } }
+  // ------------------------------------------------------------------ 30% QUIZ OFFER (Luke 12/1: "yes build it, $75 minimum"; code names: "Use your suggestions")
+  // 4 questions -> email + free gift -> a 30% code on the spot (one code per persona, so the admin's Promo Code Usage shows who
+  // buys) -> "Order now" (shop the menu with a $75 bar) or "Build my week for me". Delivery is charged as normal: code customers
+  // whose first order had free delivery mostly didn't come back (12/1 data). Replaces the free delivery / 15% / 20% ladder.
+  // Only people who answered the quiz get the code (the data is the trade). Preview: ?tsk30=1 (one browser), ?tsk30=0 off.
+  var Q30 = { ON: false, MIN: 75, PCT: 30, codes: { pro: "WORKWEEK", household: "FAMILYWEEK", solo: "SOLOWEEK" } };
+  (function () {
+    var m = /[?&]tsk30=([01])/.exec(location.search);
+    if (m) try { if (m[1] === "1") localStorage.setItem("tskp30", "1"); else localStorage.removeItem("tskp30"); } catch (e) { /* fine */ }
+  })();
+  function q30() { if (!persona()) return false; if (Q30.ON) return true; try { return localStorage.getItem("tskp30") === "1"; } catch (e) { return false; } }
+  function q30Code() { var o = getOffer(), w = (o && o.who) || (typeof qa !== "undefined" && qa && qa.who) || ""; return Q30.codes[w] || Q30.codes.pro; }
+  var Q30R = { min: Q30.MIN, pct: Q30.PCT, label: "30% off" };
+  Object.defineProperty(Q30R, "code", { get: function () { return q30Code(); }, enumerable: true });
+  if (q30()) { OFFER.rungs = [Q30R]; PACK.rungs = [Q30R, Q30R, Q30R]; PACK.levels = [{ n: 1, name: "30% off", label: "30% off" }]; }
   function tierFor(n) { var t = -1; PACK.levels.forEach(function (l, j) { if (n >= l.n) t = j; }); return t; }
   // signed in on the menu = an existing customer: they keep the membership line and get no first-order ladder
   function signedIn() { return !!document.querySelector('form[action$="/logout"]'); }
@@ -201,16 +216,17 @@
       var draw = function (known) {
         card.innerHTML =
           '<div style="font-size:1.4rem;line-height:1.25;font-weight:800;color:#2e3a18;margin:0 0 6px">' +
-            (known ? "Plan your week in 30 seconds" : "New here? Build your first week.") + "</div>" +
+            (known ? "Plan your week in 30 seconds" : q30() ? "New here? Get 30% off your first order." : "New here? Build your first week.") + "</div>" +
           '<div style="font-size:1rem;line-height:1.5;margin:0 0 14px">' +
             (known ? "Tell us your goal and we'll build a week of this menu around it. Change anything, then check out."
+                   : q30() ? "Answer 4 quick questions about your week and get <b>30% off your first order</b> of $75 or more, plus a free gift."
                    : persona() ? "Answer a few quick questions, pick your plan, then choose your meals or let us fill them in. Your first order comes with <b>free delivery, a free gift and up to 20% off</b>."
                    : "Answer a few quick questions and we'll build your perfect week of meals, priced, with your first-order savings counted: " + (pack()
                        ? (persona() ? "Answer a few quick questions, pick your plan, then choose your meals or let us fill them in. Your first order comes with <b>free delivery, a free gift and up to 20% off</b>." : "<b>5 meals: free delivery. 8 meals + 2 snacks: 15% off. 12 meals + 3 snacks: 20% off.</b> Plus a free gift.")
                        : "<b>free delivery from $75, 10% off from $125, 15% off from $175</b>.")) + "</div>" +
-          '<a href="' + url + '" style="display:block;text-align:center;padding:16px 20px;font-size:1.15rem;font-weight:800;color:#fff;background:#73933c;border-radius:10px;text-decoration:none">Build my week \u2192</a>' +
+          '<a href="' + url + '" style="display:block;text-align:center;padding:16px 20px;font-size:1.15rem;font-weight:800;color:#fff;background:#73933c;border-radius:10px;text-decoration:none">' + (!known && q30() ? "Get my 30% off" : "Build my week") + ' \u2192</a>' +
           '<div style="font-size:.85rem;line-height:1.4;color:#646b58;margin:8px 0 0;text-align:center">' +
-            (known ? "Always fresh · Calorie controlled · Delicious" : "Plus your first month of membership free · No subscription") + "</div>";
+            (known ? "Always fresh · Calorie controlled · Delicious" : q30() ? "Takes about 30 seconds · No subscription" : "Plus your first month of membership free · No subscription") + "</div>";
       };
       draw(knownVisitor);
       content.insertBefore(card, content.firstChild);
@@ -268,6 +284,7 @@
   }
   // a line above "Proceed to Checkout": what they've earned, what the next rung needs, and that it carries through sign-up
   function cartLine() {
+    if (q30()) return q30CartLine();
     if (pack()) return packCartLine();
     cartSubtotal().then(function (sub) {
       var go = [].filter.call(document.querySelectorAll("a,button"), function (b) { return /proceed to checkout/i.test(b.textContent); })[0];
@@ -316,6 +333,31 @@
         (signedIn() ? "" : "<br>" + sm + "Next you'll make your account. Your cart and savings come with you.</span>");
     }).catch(function (e) { console.warn("[TSK planner] cart line:", e); });
   }
+  function q30CartLine() {
+    cartSubtotal().then(function (sub) {
+      var go = [].filter.call(document.querySelectorAll("a,button"), function (b) { return /proceed to checkout/i.test(b.textContent); })[0];
+      if (!go || !offerShown()) return;
+      var d = document.getElementById("tskp-offer");
+      if (!d) {
+        d = document.createElement("div"); d.id = "tskp-offer";
+        d.style.cssText = "margin:0 0 12px;padding:10px 12px;border:2px solid #d9b46f;background:#fbf5e8;border-radius:10px;font:600 14px/1.45 'Plus Jakarta Sans',Arial,sans-serif;color:#1d2314;text-align:left";
+        go.parentNode.insertBefore(d, go);
+      }
+      if (!signedIn() && !go.__tskpReg) {
+        go.__tskpReg = true;
+        go.addEventListener("click", function (ev) {   // Luke 11/26: new customers make an account, they don't log in
+          ev.preventDefault(); ev.stopPropagation(); track("cart_to_register");
+          fetch("/checkout", { credentials: "same-origin", redirect: "manual" }).catch(function () {}).then(function () { location.href = "/register"; });
+        }, true);
+      }
+      var sm = "<span style='font-weight:500;color:#4d5340'>", ok = sub >= Q30.MIN - 0.005;
+      d.innerHTML = (ok
+        ? "<b>✓ 30% off your first order</b>, code <b>" + esc(q30Code()) + "</b> (saves $" + (sub * Q30.PCT / 100).toFixed(2) + "). We'll apply it at checkout."
+        : "<b>Add $" + (Q30.MIN - sub).toFixed(2) + " more</b> for 30% off your first order (code " + esc(q30Code()) + ", $75 minimum).") +
+        ((getOffer() || {}).gift ? "<br>" + sm + "Plus your free gift.</span>" : "") +
+        (signedIn() ? "" : "<br>" + sm + "Next you'll make your account. Your cart and savings come with you.</span>");
+    }).catch(function () {});
+  }
   // On checkout: type the right code into "Have a code?" and press Apply, once per visit, before they fill anything in.
   // If they take it off, it stays off.
   function applyAtCheckout() {
@@ -327,8 +369,8 @@
     if (m && parseFloat(m[1].replace(/,/g, "")) > 0) return;   // a code is already on the order
     var pastOrders = fetch("/account/orders", { credentials: "same-origin" }).then(function (r) { return r.text(); })
       .then(function (t) { return /Order\s*#\s*\d{3,}/i.test(t); }, function () { return true; });   // can't tell = don't apply
-    Promise.all([pack() ? cartPack() : cartSubtotal(), pastOrders]).then(function (a) {
-      var sub = pack() ? a[0].sub : a[0], r = pack() ? (a[0].i >= 0 ? OFFER.rungs[a[0].i] : null) : rungFor(sub);
+    Promise.all([!q30() && pack() ? cartPack() : cartSubtotal(), pastOrders]).then(function (a) {
+      var sub = !q30() && pack() ? a[0].sub : a[0], r = q30() ? (sub >= Q30.MIN - 0.005 ? Q30R : null) : pack() ? (a[0].i >= 0 ? OFFER.rungs[a[0].i] : null) : rungFor(sub);
       if (a[1]) { note("Preview: this account has past orders, so no first-order code goes on.", 8000); return; }
       if (!r || !r.code) return;
       if (!OFFER.CODES_READY) { note("Preview: checkout would apply " + r.code + " now ($" + sub.toFixed(2) + " order). Codes aren't switched on yet, so nothing was typed.", 10000); return; }
@@ -937,6 +979,10 @@
   function v2Steps() {
     if (persona()) {
       var ps = ["who"]; if (qa && qa.who !== "solo") ps.push("people");   // Luke 11/30: one or two people for professionals and parents (couples pick here)
+      if (q30() && offerShown()) {   // Luke 12/1: 4 questions -> email + gift -> code
+        ps.push("meals", "goal"); if ((!getOffer() && !signedIn()) || V2.at === "lead30") ps.push("lead30");
+        ps.push("code30"); return ps;
+      }
       ps.push("meals", "goal"); if (offerShown()) ps.push("gift"); ps.push("promise");
       if (endV() && offerShown() && (!getOffer() || V2.at === "lead") && !signedIn()) ps.push("lead");
       ps.push("plan"); return ps;   // Luke 11/29: guarantee gets its own screen again
@@ -980,7 +1026,7 @@
     if (V2.at !== lastStep) { lastStep = V2.at; track("step_" + V2.at); }
     var q = $(R, "#quiz"), s = v2Steps(), i = V2.at === "code" || V2.at === "pick" || V2.at === "how" ? s.length - 1 : Math.max(0, s.indexOf(V2.at));
     var head = '<div class="qdots">' + s.map(function (_, j) { return '<i class="' + (j <= i ? "on" : "") + '"></i>'; }).join("") + "</div>";
-    var back = i && !(V2.at === "code" && V2.revealed) ? '<button class="qback" data-q="back">← Back</button>' : "";
+    var back = i && !(V2.at === "code" && V2.revealed) && V2.at !== "code30" ? '<button class="qback" data-q="back">← Back</button>' : "";
     function opts(key, list, multi) {
       return '<div class="opts">' + list.map(function (o) {
         var on = multi ? (qa[key] || []).indexOf(o[0]) >= 0 : qa[key] === o[0];
@@ -1011,6 +1057,8 @@
       '<button class="qnext" data-q="v2lead">Show my plan →</button>' +
       '<button class="qlink" data-q="leadskip" style="color:var(--muted);font-size:13px">No thanks, show my plan</button>' +
       '<p class="qnote">New customers only. You&#39;ll get emails from The Strong Kitchen. Unsubscribe anytime.</p>';
+    else if (at === "lead30") body = q30Lead();
+    else if (at === "code30") body = q30Screen();
     else if (persona() && at === "plan") body = personaScreen();
     else if (at === "goal") body = lukeSays(esc(Q2.welcome)) + "<h3>What are you working toward?</h3>" +
       opts("goal", Object.keys(GOALS).map(function (k) { return [k, GOALS[k].label, Q2.goalNote[k]]; }));
@@ -1181,6 +1229,29 @@
       (endV() ? '<p style="margin:2px 0 0;font-weight:700;color:#2e3a18!important">✓ Don&rsquo;t love a meal? I&rsquo;ll replace it free.</p>' : "") +
       (first ? '<p class="qnote">' + esc(v2Deadline().replace(/ and you get:$/, "")) + " for these first-order savings. Swap any meal after.</p>" : '<p class="qnote">Swap any meal after.</p>');
   }
+  // Luke 12/1: one screen for the email and the free gift (Protein Bites picked unless they change it)
+  function q30Lead() {
+    if (!V2.gift) V2.gift = "bites";
+    return '<span class="qkick">Last step</span>' + lukeSays("Thanks, that tells me what to cook for you. Here&rsquo;s my thank-you: 30% off your first order.") +
+      "<h3>Where should I send your code?</h3><p>30% off your first order of $75 or more. Your code shows on the next screen.</p>" +
+      '<label class="sul"><input id="qEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" value="' + esc(V2.pending || "") + '"></label>' +
+      '<p class="qerr" id="qErr" hidden>That email doesn&#39;t look right.</p>' +
+      giftPick() +
+      '<button class="qnext" data-q="v2lead30">Show my code →</button>' +
+      '<p class="qnote">New customers only. You&#39;ll get emails from The Strong Kitchen. Unsubscribe anytime.</p>';
+  }
+  function q30Screen() {
+    if (!getOffer() && signedIn()) setOffer({ email: "", via: "account", at: Date.now(), gift: V2.gift || "bites", who: qa.who });   // account with no orders = the lock-in
+    var o = getOffer() || {}, gid = o.gift || V2.gift, g = PACK.gifts.filter(function (x) { return x[0] === gid; })[0];
+    V2.revealed = q30Code();
+    return '<span class="qkick">You&rsquo;re in</span>' + lukeSays("Here&rsquo;s your code. It works on anything on the menu.") +
+      "<h3>30% off your first order</h3>" +
+      '<div class="qcode"><b>' + esc(V2.revealed) + '</b><button data-q="copycode">Copy</button></div>' +
+      "<p>On orders of $75 or more. It goes on by itself at checkout" + (o.email ? ", and it&rsquo;s in your email too" : "") + "." +
+      (g ? " Your free " + esc(g[1]) + " comes in your bag." : "") + "</p>" +
+      '<button class="qnext" data-q="q30shop">Order now →</button>' +
+      '<div class="opts" style="margin-top:10px"><button class="opt" data-q="q30build">Build my week for me<small>' + esc(personaLabel()) + ", picked for your goal. Swap anything after.</small></button></div>";
+  }
   // the one-line "why" under the Recommended badge, from their answers
   function personaWhy() {
     var w = qa.meals === "both" ? "weekday lunches & dinners" : "weekday " + (qa.meals || "lunch") + (qa.meals === "lunch" || !qa.meals ? "es" : "s");
@@ -1338,6 +1409,21 @@
       track("email"); track("lead_email"); setOffer({ email: le, at: Date.now(), gift: V2.gift }); V2.pending = le; lockIn(le, V2.name);   // Luke 12/1: sign up NOW; the week follows once built
       V2.at = "plan"; drawQuizV2(); var ql = $(R, "#quiz"); if (ql) ql.scrollIntoView({ block: "start" }); return;
     }
+    if (a === "v2lead30") {
+      var l3 = $(R, "#qEmail").value.trim();
+      if (!validEmail(l3)) { $(R, "#qErr").hidden = false; $(R, "#qEmail").focus(); return; }
+      if (!V2.gift) V2.gift = "bites";
+      track("email"); track("lead_email"); track("gift_" + V2.gift);
+      setOffer({ email: l3, at: Date.now(), gift: V2.gift, who: qa.who }); V2.pending = l3; lockIn(l3, V2.name); track("code_shown");
+      V2.at = "code30"; drawQuizV2(); var q3 = $(R, "#quiz"); if (q3) q3.scrollIntoView({ block: "start" }); return;
+    }
+    if (a === "q30shop" || a === "q30build") {
+      qa.pcol = personaRec(); var p3 = personaPlan(); qa.perDay = p3.perDay; qa.days = p3.days; V2.codeFor = PACK.keys[Math.max(0, p3.tier)];
+      V2.own = a === "q30shop"; track(V2.own ? "q30_shop" : "q30_build");
+      var o3 = getOffer(); if (o3 && !o3.gift) { o3.gift = V2.gift || "bites"; setOffer(o3); }
+      if (V2.own) goOwn(); else buildWeek();
+      v2Flush(); return;
+    }
     if (a === "leadskip") { track("lead_skip"); V2.at = "plan"; drawQuizV2(); return; }
     if (a === "pcol") {
       qa.pcol = +b.dataset.v; var pc = personaPlan(); track("pcol_" + pc.n);
@@ -1354,6 +1440,7 @@
       return afterPlan(V2.codeFor);
     }
     if (a === "gift") {
+      var qe0 = $(R, "#qEmail"); if (qe0) V2.pending = qe0.value;   // keep a half-typed email when the gift redraws the screen
       V2.gift = b.dataset.v; track("gift_" + V2.gift);
       var go = getOffer(); if (go) { go.gift = V2.gift; if (V2.codeFor) go.pack = V2.codeFor; setOffer(go); }
       if (V2.at === "gift") { V2.giftEarly = true; return v2Go(1); }
@@ -1452,6 +1539,18 @@
       var meals = 0, snacks = 0;
       ((c && c.items) || []).forEach(function (i) { var m = ITEMS[i.product_id]; if (!m) return; if (m.kind === "meal") meals += +i.qty || 0; else if (m.kind === "snack") snacks += +i.qty || 0; });
       var first = offerShown(), ti = Math.max(0, PACK.keys.indexOf(st.own)), T = PACK.levels[ti];
+      if (q30()) {   // Luke 12/1: a dollar bar to the $75 minimum
+        var s3 = parseFloat(c && c.subtotal) || 0, ok3 = s3 >= Q30.MIN - 0.005, pc3 = Math.min(100, Math.round(100 * s3 / Q30.MIN));
+        ownEl.innerHTML = "<div style='flex:1;min-width:0'><div style='margin-bottom:4px'>" +
+          (ok3 ? "<b style='color:#d9b46f;font-size:16px'>✓ " + (first ? "30% off unlocked" : "Ready to check out") + "</b>" : "<b>" + (first ? "30% off your first order" : "Your week") + "</b>") + "</div>" +
+          "<span style='font-size:13px'>Cart <b>$" + s3.toFixed(2) + (ok3 ? "" : " of $" + Q30.MIN) + "</b></span>" +
+          "<span style='display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.2);margin-top:3px'><span style='display:block;height:6px;border-radius:3px;width:" + pc3 + "%;background:#d9b46f;transition:width .3s'></span></span>" +
+          "<div style='font-weight:500;font-size:13px;margin-top:5px'>" + (ok3 ? (first ? "Code <b style='color:#d9b46f'>" + esc(q30Code()) + "</b> goes on at checkout." : "Head to your cart.") : "Add <b style='color:#d9b46f'>$" + (Q30.MIN - s3).toFixed(2) + " more</b>" + (first ? " to unlock 30% off" : "")) + "</div></div>" +
+          "<a class='tskp-go' href='/cart' style='background:#d9b46f;color:#2b230f;padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:800;white-space:nowrap;align-self:center'>Cart →</a>";
+        ownEl.classList.toggle("done", ok3);
+        if (ownDone === false && ok3) { ownEl.classList.remove("pop"); void ownEl.offsetWidth; ownEl.classList.add("pop"); track("own_unlocked"); }
+        ownDone = ok3; ownCartRing(ok3); return;
+      }
       if (persona()) {   // Luke 11/29: the bar walks up the tiers as they add meals (5 / 10 / 13)
         var got = -1, sub0 = parseFloat(c && c.subtotal) || 0;
         PACK.levels.forEach(function (l, j) { if (meals >= l.n && sub0 >= PACK.rungs[j].min - 0.005) got = j; });
@@ -2384,11 +2483,15 @@
   function lockIn(email, first) {
     if (!first && st.quiz && st.quiz.name) first = st.quiz.name;
     var prevO = getOffer() || {};   // keep the package + gift they picked (Luke 11/25)
-    setOffer({ email: email, at: Date.now(), gift: prevO.gift, pack: prevO.pack });
+    setOffer({ email: email, at: Date.now(), gift: prevO.gift, pack: prevO.pack, who: prevO.who || (qa && qa.who) || undefined });
     if (!OFFER.KLAVIYO_LOCKIN) return;
     var props;
     try { props = emailProps(); } catch (e) { props = { planner_code: goalsCode() }; }
     props.lead_source = "build-your-week"; props.signup_page = location.pathname;
+    if (q30()) {   // Luke 12/1: the persona's 30% code goes on the profile at sign-up, so the follow-up emails can show it
+      props.planner_offer_code = q30Code(); props.planner_rung = "30% off"; props.planner_offer = "30% off first order, $75 minimum";
+      if (!props.planner_persona && qa && qa.who) props.planner_persona = qa.who;
+    }
     var body = { data: { type: "subscription", attributes: { custom_source: "Build Your Week planner",
       profile: { data: { type: "profile", attributes: first ? { email: email, first_name: first, properties: props } : { email: email, properties: props } } } },
       relationships: { list: { data: { type: "list", id: OFFER.LIST } } } } };
