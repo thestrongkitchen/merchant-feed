@@ -466,7 +466,7 @@
     save();
     window.TSKP_API = { paper: paper, close: close, goalsCode: goalsCode, cartLink: cartLink, emailProps: emailProps };
     if (!fromCartLink()) fromLink();
-    if (/[?&]tskopen=1/.test(location.search)) { dropParams(["tskopen"]); if (!EARLY.closed) open(); }
+    if (/[?&]tskopen=1/.test(location.search)) { setEntry(entryFromUrl()); dropParams(["tskopen", "tsksrc"]); if (!EARLY.closed) open(); }
     else autoOpen();
     ownBar();
   }
@@ -490,7 +490,7 @@
       visitorKind().then(function (kind) {
         if (kind !== "new" || !sheet || !sheet.hidden || getOffer()) return;   // only a visitor Klaviyo confirms it doesn't know
         try { localStorage.setItem(AUTO_KEY, String(Date.now())); } catch (e) { return; }
-        track("auto_open"); AUTO.on = true; open();
+        track("auto_open"); AUTO.on = true; setEntry("auto"); open();
       }, function () {});
     }
     function onScroll() {
@@ -512,6 +512,22 @@
   // ------------------------------------------------------------------ one-tap cart link (emails: Warm Prospects, Monday recap)
   // /menus?tskcart=<menu week>.<product id>-<option id>-<qty>_<...>   [&tsko=1 = show first-order savings]   [&tskplan=<goals> = fallback]
   // Same menu week: fill the cart and go to /cart. Menu moved on: rebuild from the goals if given, else open the planner.
+  // Luke 12/3: tag where each quiz open came from, so GA4 splits popup / menu button / landing card / email / social.
+  // Events: skf_planner_open_<entry> and skf_planner_code_shown_<entry>. Popup links carry &tsksrc=popup.
+  var ENTRY = null;
+  function setEntry(v) { if (!ENTRY) ENTRY = v; try { sessionStorage.setItem("tskpEntry", ENTRY); } catch (e) { /* fine */ } }
+  function getEntry() { if (ENTRY) return ENTRY; try { return sessionStorage.getItem("tskpEntry") || "other"; } catch (e) { return "other"; } }
+  function entryFromUrl() {
+    var q = location.search, m = /[?&]tsksrc=([a-z0-9]+)/i.exec(q);
+    if (m) return m[1].toLowerCase();
+    var med = (/[?&]utm_medium=([^&]*)/i.exec(q) || [])[1] || "", src = ((/[?&]utm_source=([^&]*)/i.exec(q) || [])[1] || "").toLowerCase();
+    if (/top-card/i.test(med)) return "topcard";
+    if (/button/i.test(med) && /site-lp/.test(src)) return "lpbutton";
+    if (/klaviyo|email/.test(src) || /email/i.test(med) || /[?&]_kx=/.test(q)) return "email";
+    if (/claim/.test(src)) return "claim";
+    if (/instagram|facebook|^fb$|^ig$|tiktok|social/.test(src) || /social|paid/i.test(med)) return "social";
+    return src ? "link" : "directlink";
+  }
   function dropParams(names) {
     try {
       var q = location.search.replace(/^\?/, "").split("&").filter(function (kv) { return kv && names.indexOf(kv.split("=")[0]) < 0; }).join("&");
@@ -537,7 +553,7 @@
     var ok = String(m[1]) === String(DATA.week) && list.length && list.every(function (x) { return ITEMS[x[0]] && ITEMS[x[0]].sizes.some(function (z) { return z.option_id === x[1]; }); });
     if (!ok) {
       if (/[?&]tskplan=/.test(location.search)) return false;   // fromLink rebuilds the week from their goals
-      open(); showQuiz();
+      setEntry("cartlink"); open(); showQuiz();
       $(R, "#quiz").insertAdjacentHTML("afterbegin", '<p class="built"><b>The menu changed since that email.</b> Answer a few taps and we\'ll build this week\'s version.</p>');
       return true;
     }
@@ -547,7 +563,7 @@
     // spread meals Mon-Fri so the planner view makes sense if they open it later
     var d = 0;
     st.pieces.forEach(function (p) { p.day = d % 5; d++; });
-    save(); open(); render();
+    save(); setEntry("cartlink"); open(); render();
     if (!wantsOffer) skipOffer = true;   // re-order links (Monday recap) never stop for the first-order email prompt
     checkout();
     return true;
@@ -594,7 +610,7 @@
       perDay: { b: "best", l: "lunch", f: "full" }[p[2]] || clamp(+p[2] || 2, 1, 4), days: days.length ? days : "wk", weight: "", own: true, cal: p[4], pro: p[5] };
     // drop the code from the address bar so a refresh doesn't rebuild over their swaps
     try { history.replaceState(null, "", location.pathname + location.search.replace(/([?&])tskplan=[^&]*&?/, "$1").replace(/[?&]$/, "") + location.hash); } catch (e) { /* fine */ }
-    buildWeek(); open();
+    buildWeek(); setEntry("planlink"); open();
     var b = $(R, "#built");
     b.insertAdjacentHTML("afterbegin", "<b>This week, built from your saved goals.</b> ");
     b.scrollIntoView({ block: "start" });
@@ -1443,7 +1459,7 @@
       if (!validEmail(l3)) { var ee = $(R, "#qErr"); ee.textContent = "That email doesn\u2019t look right."; ee.hidden = false; $(R, "#qEmail").focus(); return; }
       if (!V2.gift) V2.gift = "bites";
       track("email"); track("lead_email"); track("gift_" + V2.gift);
-      setOffer({ email: l3, at: Date.now(), gift: V2.gift, who: qa.who }); V2.pending = l3; lockIn(l3, V2.name); track("code_shown");
+      setOffer({ email: l3, at: Date.now(), gift: V2.gift, who: qa.who }); V2.pending = l3; lockIn(l3, V2.name); track("code_shown"); track("code_shown_" + getEntry());
       V2.at = "code30"; drawQuizV2(); var q3 = $(R, "#quiz"); if (q3) q3.scrollIntoView({ block: "start" }); return;
     }
     if (a === "q30shop" || a === "q30build") {
@@ -1495,7 +1511,7 @@
       if (pack() && offerShown() && og && !og.gift && !V2.gift) {
         var rg = codeRung(k);
         V2.codeFor = k; V2.revealed = rg ? (rg.code || "(20% code not made yet)") : OFFER.rungs[0].code;
-        og.pack = k; setOffer(og); track("code_shown");
+        og.pack = k; setOffer(og); track("code_shown"); track("code_shown_" + getEntry());
         V2.at = "code"; drawQuizV2(); return;
       }
       if (V2.own) goOwn(); else buildWeek();
@@ -1861,13 +1877,13 @@
     btn.setAttribute("aria-haspopup", "dialog");
     btn.innerHTML = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5 1v4M11 1v4"/></svg>' + (q30() && !signedIn() ? "30% off your first order" : "New? Start Here");   // Luke 11/30; 12/1: the old popup's words
     btn.style.cssText = "display:inline-flex;align-items:center;flex-direction:row;background:#d9b46f;color:#2b230f;border-color:#d9b46f;font-weight:800;cursor:pointer";
-    btn.addEventListener("click", open);
+    btn.addEventListener("click", function () { setEntry("menubtn"); open(); });
     if (nav) nav.insertBefore(btn, nav.firstChild);   // first in the row so phones see it without scrolling sideways. Luke 11/30: button back in the All / Meals / Sides / Snacks row as "New? Start Here" (11/25 had removed it)
     // "My week" pill: only once something is planned, so returning visitors can pick up where they left off
     pill = el("button", "tskp-pill");
     pill.type = "button";
     pill.style.cssText = "position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483000;background:#2e3a18;color:#fff;border:2px solid #d9b46f;border-radius:16px;padding:9px 14px;font:600 13px 'Plus Jakarta Sans',Arial,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;display:none;text-align:left";
-    pill.addEventListener("click", open);
+    pill.addEventListener("click", function () { setEntry("pill"); open(); });
     document.body.appendChild(pill);
   }
 
@@ -2436,7 +2452,7 @@
   var opened = false;
   function open() {
     loadingPanel(false);
-    if (!opened) { opened = true; track("open"); }
+    if (!opened) { opened = true; track("open"); track("open_" + getEntry()); }
     checkKnown().then(function () { if (R && st.packs) render(); });
     lastFocus = document.activeElement; sheet.hidden = false; $(R, ".scrim").hidden = false; document.documentElement.style.overflow = "hidden";
     if (!st.quiz && !st.packs.length) showQuiz();   // first visit starts with the quiz
