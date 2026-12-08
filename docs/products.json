@@ -103,14 +103,14 @@
   {
    "id": "444-718",
    "group": "444",
-   "title": "Roasted Salmon and Greens - Fat Loss Meal (405 cal, 32g protein)",
+   "title": "Roasted Salmon and Greens - Fat Loss Meal (520 cal, 47g protein)",
    "name": "Roasted Salmon and Greens",
    "portion": "Fat Loss",
    "type": "Meals",
    "link": "https://thestrongkitchen.com/products/444",
    "image_link": "https://thestrongkitchen.com/uploads/media/products/444/featured-image/1006/Roasted-Salmon-and-Greens-Plated.jpg",
    "price": "18.15",
-   "description": "Roasted Salmon and Greens with Honey-Dijon Kale Salad, Pepitas and Chickpeas. Fat Loss portion (lighter carbs): 405 calories, 32g protein, 36g carbs, 16g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Salmon, kale, pepitas, carrots, red cabbage, chickpeas, honey, Dijon mustard, orange juice, cider vinegar, sugar, chile, salt, pepper.",
+   "description": "Roasted Salmon and Greens with Honey-Dijon Kale Salad, Pepitas and Chickpeas. Fat Loss portion (lighter carbs): 520 calories, 47g protein, 39g carbs, 21g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Salmon, kale, pepitas, carrots, red cabbage, chickpeas, honey, Dijon mustard, orange juice, cider vinegar, sugar, chile, salt, pepper.",
    "categories": [
     "Meals",
     "Meals > Complete Meals",
@@ -529,14 +529,14 @@
   {
    "id": "444-718",
    "group": "444",
-   "title": "Roasted Salmon and Greens - Fat Loss Meal (405 cal, 32g protein)",
+   "title": "Roasted Salmon and Greens - Fat Loss Meal (520 cal, 47g protein)",
    "name": "Roasted Salmon and Greens",
    "portion": "Fat Loss",
    "type": "Meals",
    "link": "https://thestrongkitchen.com/products/444",
    "image_link": "https://thestrongkitchen.com/uploads/media/products/444/featured-image/1006/Roasted-Salmon-and-Greens-Plated.jpg",
    "price": "18.15",
-   "description": "Roasted Salmon and Greens with Honey-Dijon Kale Salad, Pepitas and Chickpeas. Fat Loss portion (lighter carbs): 405 calories, 32g protein, 36g carbs, 16g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Salmon, kale, pepitas, carrots, red cabbage, chickpeas, honey, Dijon mustard, orange juice, cider vinegar, sugar, chile, salt, pepper.",
+   "description": "Roasted Salmon and Greens with Honey-Dijon Kale Salad, Pepitas and Chickpeas. Fat Loss portion (lighter carbs): 520 calories, 47g protein, 39g carbs, 21g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Salmon, kale, pepitas, carrots, red cabbage, chickpeas, honey, Dijon mustard, orange juice, cider vinegar, sugar, chile, salt, pepper.",
    "categories": [
     "Meals",
     "Meals > Complete Meals",
@@ -825,7 +825,7 @@
   "fulfillment": "Order now for fulfillment on Sunday, December 13th, Monday, December 14th",
   "delivery": "Sunday, December 13th or Monday, December 14th",
   "deadline": "Wednesday, December 9th",
-  "built": "2026-12-08T02:28:31+00:00",
+  "built": "2026-12-08T21:49:17+00:00",
   "items": [
    {
     "id": 459,
@@ -906,8 +906,8 @@
       "option_id": 718,
       "name": "Fat Loss",
       "price": 18.15,
-      "cal": 405,
-      "protein": 32
+      "cal": 520,
+      "protein": 47
      }
     ]
    },
@@ -1211,8 +1211,8 @@
       "option_id": 731,
       "name": "Side",
       "price": 17.95,
-      "cal": 260,
-      "protein": 37
+      "cal": 245,
+      "protein": 34
      }
     ]
    },
