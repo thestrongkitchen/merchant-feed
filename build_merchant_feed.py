@@ -438,6 +438,20 @@ def build(out_dir: Path) -> int:
     # --- "Plan your week" planner data (read by the menu-page planner) -------
     (out_dir / "planner.json").write_text(_json.dumps(planner_doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
+    # --- past menus (Luke 12/9): an old re-order link names last month's dishes; the planner looks them up here
+    # (name, meal/side/snack, size names) and rebuilds the same shape from this week's menu. Menu facts only.
+    hist_path = out_dir / "planner" / "menu_history.json"
+    try:
+        hist = _json.loads(hist_path.read_text(encoding="utf-8"))
+    except Exception:
+        hist = {}
+    for it in planner:
+        e = hist.setdefault(str(it["id"]), {"opts": {}})
+        e.update({"name": it["name"], "kind": it["kind"], "week": week or e.get("week", "")})
+        e["opts"].update({str(s["option_id"]): s["name"] for s in it["sizes"]})
+    hist_path.parent.mkdir(parents=True, exist_ok=True)
+    hist_path.write_text(_json.dumps(hist, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n", encoding="utf-8")
+
     stamp = t0.strftime("%Y-%m-%d %H:%M UTC")
     lines = [f"# TSK Merchant Center feed — build report", "",
              f"Built: {stamp}  ·  Menu week: {week or '?'}  ·  {fulfill}", "",

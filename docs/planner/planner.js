@@ -511,7 +511,8 @@
   }
   // ------------------------------------------------------------------ one-tap cart link (emails: Warm Prospects, Monday recap)
   // /menus?tskcart=<menu week>.<product id>-<option id>-<qty>_<...>   [&tsko=1 = show first-order savings]   [&tskplan=<goals> = fallback]
-  // Same menu week: fill the cart and go to /cart. Menu moved on: rebuild from the goals if given, else open the planner.
+  // Same menu week: fill the cart and go to /cart. Menu moved on: a re-order link (no tsko) rebuilds the same shape from
+  // this week's menu and goes to /cart (Luke 12/9); a prospect link rebuilds from the goals if given, else opens the quiz.
   // Luke 12/3: tag where each quiz open came from, so GA4 splits popup / menu button / landing card / email / social.
   // Events: skf_planner_open_<entry> and skf_planner_code_shown_<entry>. Popup links carry &tsksrc=popup.
   var ENTRY = null;
@@ -551,6 +552,25 @@
     try { if (viaReorder) localStorage.setItem("tskpCustomer", "1"); else localStorage.removeItem("tskpCustomer"); } catch (e) { /* fine */ }
     var list = m[2].split("_").map(function (x) { return x.split("-").map(Number); }).filter(function (x) { return x.length === 3 && x[2] > 0 && x[2] < 50; });
     var ok = String(m[1]) === String(DATA.week) && list.length && list.every(function (x) { return ITEMS[x[0]] && ITEMS[x[0]].sizes.some(function (z) { return z.option_id === x[1]; }); });
+    if (!ok && !wantsOffer && list.length) {
+      // Luke 12/9: a re-order link from an old email (menu moved on, or a dish is gone) never shows a current customer the
+      // quiz. Rebuild their week from this week's menu: same dishes where they're on it, otherwise the same count, sizes
+      // and protein type. Then fill the cart and go to checkout, like a same-week link.
+      dropParams(["tskplan"]);
+      setEntry("cartlink"); track("link_reorder_rebuilt");
+      rebuildOld(list).then(function (picks) {
+        if (!picks.length) throw new Error("nothing on this week's menu to rebuild from");
+        st.packs = []; st.pieces = []; st.pushed = false;
+        picks.forEach(function (p) { addPack(p[0], p[1]); });
+        var d = 0;
+        st.pieces.forEach(function (p) { p.day = d % 5; d++; });
+        save(); open(); render();
+        msg("That menu's over, so we rebuilt your usual week from this week's menu.");
+        skipOffer = true;
+        checkout();
+      }).catch(function (e) { console.warn("[TSK planner] re-order rebuild:", e); });   // leaves them on the menu page
+      return true;
+    }
     if (!ok) {
       if (/[?&]tskplan=/.test(location.search)) return false;   // fromLink rebuilds the week from their goals
       setEntry("cartlink"); open(); showQuiz();
@@ -567,6 +587,42 @@
     if (!wantsOffer) skipOffer = true;   // re-order links (Monday recap) never stop for the first-order email prompt
     checkout();
     return true;
+  }
+  // Old link -> this week's dishes. menu_history.json (built by build_merchant_feed.py) holds every past dish's name,
+  // kind and size names, menu facts only. Same rules as the Monday recap's "same shape" cart (tsk-automation/recap/reorder.py):
+  // a dish still on the menu stays; a meal swaps to one with the same protein (any meal if none), same size name,
+  // spread across dishes, nearest 450 cal; a snack swaps to the same kind of snack; a side that's gone is dropped.
+  var PROTEINS = [["salmon", "fish"], ["shrimp", "fish"], ["cod", "fish"], ["tuna", "fish"], ["fish", "fish"], ["steak", "beef"],
+    ["flat iron", "beef"], ["beef", "beef"], ["brisket", "beef"], ["turkey", "turkey"], ["chicken", "chicken"], ["pork", "pork"],
+    ["tofu", "veg"], ["chickpea", "veg"]];
+  var SNACK_TYPES = ["bites", "oatmeal", "cookie", "burrito", "bar", "muffin"];
+  function proteinOf(n) { n = (n || "").toLowerCase(); for (var i = 0; i < PROTEINS.length; i++) if (n.indexOf(PROTEINS[i][0]) >= 0) return PROTEINS[i][1]; return "other"; }
+  function snackOf(n) { n = (n || "").toLowerCase(); for (var i = 0; i < SNACK_TYPES.length; i++) if (n.indexOf(SNACK_TYPES[i]) >= 0) return SNACK_TYPES[i]; return "other"; }
+  function rebuildOld(list) {
+    return fetch(BASE_URL + "menu_history.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (H) {
+      var used = {}, out = [], menu = Object.keys(ITEMS).map(function (k) { return ITEMS[k]; });
+      function sizeBy(m, name) { return m.sizes.filter(function (s) { return s.name.toLowerCase() === (name || "").toLowerCase(); })[0] || m.sizes[0]; }
+      function put(m, opt, n) { for (var i = 0; i < n; i++) out.push([m.id, opt]); used[m.id] = (used[m.id] || 0) + n; }
+      list.forEach(function (x) {
+        var cur = ITEMS[x[0]], h = H[String(x[0])], qty = x[2];
+        if (cur && cur.sizes.some(function (s) { return s.option_id === x[1]; })) return put(cur, x[1], qty);
+        if (!h) return;
+        var size = (h.opts || {})[String(x[1])] || "";
+        if (cur) return put(cur, sizeBy(cur, size).option_id, qty);   // same dish, that size gone
+        if (h.kind === "side") return;
+        var pool = menu.filter(function (m) { return m.kind === h.kind; });
+        var same = h.kind === "meal" ? pool.filter(function (m) { return proteinOf(m.name) === proteinOf(h.name); })
+          : pool.filter(function (m) { return snackOf(m.name) === snackOf(h.name); });
+        if (!same.length && h.kind === "meal") same = pool;
+        for (var k = 0; k < qty && same.length; k++) {
+          var pick = same.slice().sort(function (a, b) {
+            return (used[a.id] || 0) - (used[b.id] || 0) || Math.abs((sizeBy(a, size).cal || 0) - 450) - Math.abs((sizeBy(b, size).cal || 0) - 450);
+          })[0];
+          put(pick, sizeBy(pick, size).option_id, 1);
+        }
+      });
+      return out;
+    });
   }
   // what the Week Builder emails read from the profile (sent only once KLAVIYO_LOCKIN is on)
   function emailProps() {
