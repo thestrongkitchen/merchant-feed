@@ -139,6 +139,19 @@
     var m = /[?&]tsk30=([01])/.exec(location.search);
     if (m) try { if (m[1] === "1") localStorage.setItem("tskp30", "1"); else localStorage.removeItem("tskp30"); } catch (e) { /* fine */ }
   })();
+  // New Year wording (Luke 12/10): same 30% offer, new headline, on its own from Dec 26 to Jan 31 (Eastern).
+  // Preview: ?tskny=1 (one browser), ?tskny=0 forces the regular wording, ?tskny=auto back to the dates.
+  var NY = { FROM: Date.parse("2026-12-26T05:00:00Z"), TO: Date.parse("2027-02-01T05:00:00Z"), HEAD: "New year, no cooking: 30% off your first order" };
+  (function () {
+    var m = /[?&]tskny=(1|0|auto)/.exec(location.search);
+    if (m) try { if (m[1] === "auto") localStorage.removeItem("tskpNY"); else localStorage.setItem("tskpNY", m[1]); } catch (e) { /* fine */ }
+  })();
+  function nyOn() {
+    var f = null; try { f = localStorage.getItem("tskpNY"); } catch (e) { /* none */ }
+    if (f === "1") return true; if (f === "0") return false;
+    var n = Date.now(); return n >= NY.FROM && n < NY.TO;
+  }
+  function head30() { return nyOn() ? NY.HEAD : "30% off your first order"; }
   function q30() { if (!persona()) return false; if (Q30.ON) return true; try { return localStorage.getItem("tskp30") === "1"; } catch (e) { return false; } }
   function q30Code() { var o = getOffer(), w = (o && o.who) || (typeof qa !== "undefined" && qa && qa.who) || ""; return Q30.codes[w] || Q30.codes.pro; }
   var Q30R = { min: Q30.MIN, pct: Q30.PCT, label: "30% off" };
@@ -220,7 +233,7 @@
         if (!known && q30()) {   // Luke 12/1: the old inline form's words; the button opens the 4 questions
           card.style.cssText = "margin:0 0 1.5rem;padding:16px 16px 18px;border:1px solid #dfe5d0;border-top:3px solid #73933c;border-radius:.5rem;background:#f6f8f0;font-family:'Plus Jakarta Sans','Helvetica Neue',Arial,sans-serif;color:#1f2937";
           card.innerHTML =
-            '<div style="margin:0 0 4px;font-size:1.125rem;line-height:1.3;font-weight:700;color:#2e3a18">30% off your first order</div>' +
+            '<div style="margin:0 0 4px;font-size:1.125rem;line-height:1.3;font-weight:700;color:#2e3a18">' + esc(head30()) + '</div>' +
             '<div style="margin:0 0 12px;font-size:.9375rem;line-height:1.45">Answer 4 quick questions, then enter your zip and email and your code shows up right away. You can order today.</div>' +
             '<a href="' + url + '" style="display:block;text-align:center;padding:.8rem 1.25rem;font-size:1rem;font-weight:600;color:#fff;background:#73933c;border-radius:.375rem;text-decoration:none">Show me the code \u2192</a>' +
             '<div style="margin:6px 0 0;font-size:.75rem;line-height:1.4;color:#6b7280">New customers only. Orders of $75 or more.</div>';
@@ -228,7 +241,7 @@
         }
         card.innerHTML =
           '<div style="font-size:1.4rem;line-height:1.25;font-weight:800;color:#2e3a18;margin:0 0 6px">' +
-            (known ? "Plan your week in 30 seconds" : q30() ? "New here? Get 30% off your first order." : "New here? Build your first week.") + "</div>" +
+            (known ? "Plan your week in 30 seconds" : q30() ? (nyOn() ? NY.HEAD + "." : "New here? Get 30% off your first order.") : "New here? Build your first week.") + "</div>" +
           '<div style="font-size:1rem;line-height:1.5;margin:0 0 14px">' +
             (known ? "Tell us your goal and we'll build a week of this menu around it. Change anything, then check out."
                    : q30() ? "Answer 4 quick questions about your week and get <b>30% off your first order</b> of $75 or more, plus a free gift."
@@ -1118,7 +1131,7 @@
       }).join("") + "</div>";
     }
     var body = "", at = V2.at, g = GOALS[qa.goal];
-    var t30 = $(R, "#sheetTitle"); if (t30 && q30() && offerShown()) t30.textContent = "30% off your first order";   // Luke 12/1: lead with the offer, like the old popup
+    var t30 = $(R, "#sheetTitle"); if (t30 && q30() && offerShown()) t30.textContent = head30();   // Luke 12/1: lead with the offer, like the old popup
     if (persona() && at === "who") body = (q30() && offerShown()
         ? lukeSays("Start eating better this week. Answer 4 quick questions and your <b>30% off code</b> shows right here.") + '<p class="qnote" style="margin:-4px 0 10px">New customers only · No subscription</p>'
         : lukeSays(esc(PERSONA.welcome))) + "<h3>Which sounds most like you?</h3>" + opts("who", PERSONA.who);
@@ -1322,7 +1335,7 @@
   // (it converted), minus free delivery and the 72-hour limit; the only additions are the 4 questions before it and the gift.
   function q30Lead() {
     if (!V2.gift) V2.gift = "bites";
-    return "<h3>30% off your first order</h3><p>Enter your zip and email and your code shows right here. You can order today.</p>" +
+    return "<h3>" + esc(head30()) + "</h3><p>Enter your zip and email and your code shows right here. You can order today.</p>" +
       '<label class="sul"><span>Zip code</span><input id="qZip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="5-digit zip" value="' + esc(V2.zip || "") + '"></label>' +
       '<label class="sul"><span>Email</span><input id="qEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" value="' + esc(V2.pending || "") + '"></label>' +
       '<p class="qerr" id="qErr" hidden>That email doesn&#39;t look right.</p>' +
@@ -1931,7 +1944,7 @@
     btn = el("button", "sk-menus-filter tskp-plan-btn");
     btn.type = "button";
     btn.setAttribute("aria-haspopup", "dialog");
-    btn.innerHTML = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5 1v4M11 1v4"/></svg>' + (q30() && !signedIn() ? "30% off your first order" : "New? Start Here");   // Luke 11/30; 12/1: the old popup's words
+    btn.innerHTML = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5 1v4M11 1v4"/></svg>' + (q30() && !signedIn() ? head30() : "New? Start Here");   // Luke 11/30; 12/1: the old popup's words
     btn.style.cssText = "display:inline-flex;align-items:center;flex-direction:row;background:#d9b46f;color:#2b230f;border-color:#d9b46f;font-weight:800;cursor:pointer";
     btn.addEventListener("click", function () { setEntry("menubtn"); open(); });
     if (nav) nav.insertBefore(btn, nav.firstChild);   // first in the row so phones see it without scrolling sideways. Luke 11/30: button back in the All / Meals / Sides / Snacks row as "New? Start Here" (11/25 had removed it)
@@ -2255,7 +2268,7 @@
     IN.classList.toggle("full", !simple && !!st.quiz && !!st.packs.length);
     IN.classList.toggle("dayopen", simple && dayOpen);
     sheet.classList.toggle("tall", simple && dayOpen);
-    $(R, "#sheetTitle").textContent = simple ? "Your week" : (q30() && offerShown() && !st.packs.length ? "30% off your first order" : "Build your week");
+    $(R, "#sheetTitle").textContent = simple ? "Your week" : (q30() && offerShown() && !st.packs.length ? head30() : "Build your week");
     // Luke 11/21: no calorie/protein numbers here; they read as what the meals provide, not the customer's daily goal
     $(R, "#gline").innerHTML = st.quiz ? "<b>" + esc(goalsSummary().replace("Your plan: ", "")) + '</b> · <button data-a="quiz">Edit answers</button>' : "";
     $(R, "#modebar").hidden = !(st.quiz && st.packs.length);
