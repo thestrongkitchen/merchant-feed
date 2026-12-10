@@ -49,6 +49,23 @@ FIRST_MONTH = "Y6NRej"                        # 1-4 orders, ordered in last 35 d
 # 2026-11-26 is Thanksgiving: Luke moved that Thursday menu email to Friday 11/27 noon.
 SEND_DATE_MOVES = {
     datetime(2026, 11, 26).date(): datetime(2026, 11, 27).date(),
+    # Christmas break (Luke 12/10): ordering reopens Thu 12/24, but no email on Christmas Eve; send Sat 12/26 noon.
+    datetime(2026, 12, 24).date(): datetime(2026, 12, 26).date(),
+}
+
+# Christmas break (Luke 12/10): the menu is CLOSED for ordering 12/17-12/23, no deliveries 12/27-28.
+# No Thursday menu email on 12/17 and no Wednesday last call on 12/23.
+NO_EMAIL_DAYS = {
+    datetime(2026, 12, 17).date(),
+    datetime(2026, 12, 23).date(),
+}
+
+# One-off holiday versions (Luke 12/10): never copy these as "last week's" email, or the next copy would
+# repeat their holiday wording. 12/10 = Thursday "last menu before the break"; 12/16 = Wednesday "last call
+# before the break" (Claude prepared it as a draft with that day's name, so the 12/16 run reuses it).
+NOT_A_COPY_SOURCE = {
+    "01M9F8BFZ3883NS24RFT9KXHRJ",
+    "01M9FXM1JX265K03D0SG88TVM1",
 }
 
 SENDS = {
@@ -148,6 +165,9 @@ def main():
         return
     cfg = SENDS[day]
     today = now.date() if "--day" not in sys.argv else now.date() + timedelta(days=({"wed": 2, "thu": 3}[day] - now.weekday()) % 7)
+    if today in NO_EMAIL_DAYS:
+        print("Holiday break: no %s email on %s. Nothing to do." % (cfg["name"], today.strftime("%a %m/%d")))
+        return
     send_day = SEND_DATE_MOVES.get(today, today)
     if send_day != today:
         print("Holiday move: this email goes out %s instead of %s." % (send_day.strftime("%a %m/%d"), today.strftime("%a %m/%d")))
@@ -184,7 +204,7 @@ def main():
         sys.exit("It is past %s ET and no %s is scheduled for today. Needs a human." % (cutoff.strftime("%H:%M"), cfg["name"]))
     if not menu_ready(day, today, when, now, wait):
         return
-    sent = [c for c in found if c["attributes"]["status"] == "Sent"]
+    sent = [c for c in found if c["attributes"]["status"] == "Sent" and c["id"] not in NOT_A_COPY_SOURCE]
     if not sent:
         sys.exit("No previously sent '%s' campaign to copy. Needs a human." % cfg["name"])
     src = sent[0]
