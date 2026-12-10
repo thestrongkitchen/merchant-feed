@@ -1133,7 +1133,7 @@
     var body = "", at = V2.at, g = GOALS[qa.goal];
     var t30 = $(R, "#sheetTitle"); if (t30 && q30() && offerShown()) t30.textContent = head30();   // Luke 12/1: lead with the offer, like the old popup
     if (persona() && at === "who") body = (q30() && offerShown()
-        ? lukeSays("Start eating better this week. Answer 4 quick questions and your <b>30% off code</b> shows right here.") + '<p class="qnote" style="margin:-4px 0 10px">New customers only · No subscription</p>'
+        ? lukeSays((nyOn() ? "Start the year eating better." : "Start eating better this week.") + " Answer 4 quick questions and your <b>30% off code</b> shows right here.") + '<p class="qnote" style="margin:-4px 0 10px">New customers only · No subscription</p>'
         : lukeSays(esc(PERSONA.welcome))) + "<h3>Which sounds most like you?</h3>" + opts("who", PERSONA.who);
     else if (persona() && at === "people") body = lukeSays(qa.who === "household" ? "When you&rsquo;re feeding a family, your own meals are usually the first thing to slide." : "Just you, or are you feeding two?") +
       "<h3>Who are the meals for?</h3>" + opts("people", [["1", "Just me"], ["2", "The two of us", "I'll double the meals in your plan."]]);
