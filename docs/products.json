@@ -1,332 +1,350 @@
 {
- "week": "4",
- "fulfillment": "Order now for fulfillment on Sunday, December 13th, Monday, December 14th",
- "delivery": "Sunday, December 13th or Monday, December 14th",
- "deadline": "Wednesday, December 9th",
- "post_url": "https://thestrongkitchen.com/blog/post/whats-on-the-menu-new-haven-county-december-13",
+ "week": "5",
+ "fulfillment": "Order now for fulfillment on Sunday, December 20th, Monday, December 21st",
+ "delivery": "Sunday, December 20th or Monday, December 21st",
+ "deadline": "Wednesday, December 16th",
+ "post_url": "https://thestrongkitchen.com/blog/post/whats-on-the-menu-new-haven-county-december-20",
  "items": [
   {
-   "id": "459-735",
-   "group": "459",
-   "title": "Balsamic Chicken Thighs - Fat Loss Meal (346 cal, 36g protein)",
-   "name": "Balsamic Chicken Thighs",
+   "id": "390-638",
+   "group": "390",
+   "title": "Swiss Burger - Fat Loss Meal (451 cal, 48g protein)",
+   "name": "Swiss Burger",
    "portion": "Fat Loss",
    "type": "Meals",
-   "link": "https://thestrongkitchen.com/products/459",
-   "image_link": "https://thestrongkitchen.com/uploads/media/products/459/featured-image/1009/Balsamic-Chicken-Thighs-Plated.jpg",
-   "price": "15.15",
-   "description": "Balsamic Chicken Thighs with Carrots and Parsley-Thyme Rice. Fat Loss portion (lighter carbs): 346 calories, 36g protein, 22g carbs, 15g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Chicken thighs, carrots, long grain brown rice, balsamic, honey, oil, dijon, cilantro, parsley, thyme, curry powder, salt, pepper.",
+   "link": "https://thestrongkitchen.com/products/390",
+   "image_link": "https://thestrongkitchen.com/uploads/media/products/390/featured-image/992/Swiss-Burger-Plated.jpg",
+   "price": "16.25",
+   "description": "Swiss Burger with Herb-Mustard Potatoes & Garlic Broccoli. Fat Loss portion (lighter carbs): 451 calories, 48g protein, 20g carbs, 20g fat. Gluten Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Turkey, russet potatoes, broccoli. swiss cheese, dry mustard, thyme, garlic, onion, oil, salt, pepper.",
    "categories": [
     "Meals",
     "Meals > Complete Meals",
     "Fat Loss",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
-   "id": "459-736",
-   "group": "459",
-   "title": "Balsamic Chicken Thighs - Performance Meal (398 cal, 37g protein)",
-   "name": "Balsamic Chicken Thighs",
+   "id": "390-639",
+   "group": "390",
+   "title": "Swiss Burger - Performance Meal (504 cal, 49g protein)",
+   "name": "Swiss Burger",
    "portion": "Performance",
    "type": "Meals",
-   "link": "https://thestrongkitchen.com/products/459",
-   "image_link": "https://thestrongkitchen.com/uploads/media/products/459/featured-image/1009/Balsamic-Chicken-Thighs-Plated.jpg",
+   "link": "https://thestrongkitchen.com/products/390",
+   "image_link": "https://thestrongkitchen.com/uploads/media/products/390/featured-image/992/Swiss-Burger-Plated.jpg",
+   "price": "16.65",
+   "description": "Swiss Burger with Herb-Mustard Potatoes & Garlic Broccoli. Performance portion (balanced): 504 calories, 49g protein, 33g carbs, 20g fat. Gluten Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Turkey, russet potatoes, broccoli. swiss cheese, dry mustard, thyme, garlic, onion, oil, salt, pepper.",
+   "categories": [
+    "Meals",
+    "Meals > Complete Meals",
+    "Performance",
+    "menu-week-5"
+   ],
+   "week": "5"
+  },
+  {
+   "id": "388-634",
+   "group": "388",
+   "title": "Bourbon BBQ Salmon - Fat Loss Meal (433 cal, 39g protein)",
+   "name": "Bourbon BBQ Salmon",
+   "portion": "Fat Loss",
+   "type": "Meals",
+   "link": "https://thestrongkitchen.com/products/388",
+   "image_link": "https://thestrongkitchen.com/uploads/media/products/388/featured-image/991/Bourbon-BBQ-Salmon-Plated.jpg",
+   "price": "18.20",
+   "description": "Bourbon BBQ Salmon with Carrots, Rice and Pinto Beans. Fat Loss portion (lighter carbs): 433 calories, 39g protein, 39g carbs, 13g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Faroe Island salmon, long grain rice, carrots, pinto beans, ketchup, cider vinegar, honey, bourbon, oil, salt, spices.",
+   "categories": [
+    "Meals",
+    "Meals > Complete Meals",
+    "Fat Loss",
+    "menu-week-5"
+   ],
+   "week": "5"
+  },
+  {
+   "id": "388-635",
+   "group": "388",
+   "title": "Bourbon BBQ Salmon - Performance Meal (536 cal, 42g protein)",
+   "name": "Bourbon BBQ Salmon",
+   "portion": "Performance",
+   "type": "Meals",
+   "link": "https://thestrongkitchen.com/products/388",
+   "image_link": "https://thestrongkitchen.com/uploads/media/products/388/featured-image/991/Bourbon-BBQ-Salmon-Plated.jpg",
+   "price": "18.50",
+   "description": "Bourbon BBQ Salmon with Carrots, Rice and Pinto Beans. Performance portion (balanced): 536 calories, 42g protein, 61g carbs, 13g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Faroe Island salmon, long grain rice, carrots, pinto beans, ketchup, cider vinegar, honey, bourbon, oil, salt, spices.",
+   "categories": [
+    "Meals",
+    "Meals > Complete Meals",
+    "Performance",
+    "menu-week-5"
+   ],
+   "week": "5"
+  },
+  {
+   "id": "387-631",
+   "group": "387",
+   "title": "Bourbon BBQ Shredded Chicken - Fat Loss Meal (369 cal, 36g protein)",
+   "name": "Bourbon BBQ Shredded Chicken",
+   "portion": "Fat Loss",
+   "type": "Meals",
+   "link": "https://thestrongkitchen.com/products/387",
+   "image_link": "https://thestrongkitchen.com/uploads/media/products/387/featured-image/990/Bourbon-BBQ-Shredded-Chicken-Plated.jpg",
+   "price": "15.15",
+   "description": "Bourbon BBQ Shredded Chicken with Carrots, Rice and Pinto Beans. Fat Loss portion (lighter carbs): 369 calories, 36g protein, 37g carbs, 8g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Chicken thigh, long grain rice, carrots, pinto beans, ketchup, cider vinegar, honey, bourbon, oil, salt, spices.",
+   "categories": [
+    "Meals",
+    "Meals > Complete Meals",
+    "Fat Loss",
+    "menu-week-5"
+   ],
+   "week": "5"
+  },
+  {
+   "id": "387-632",
+   "group": "387",
+   "title": "Bourbon BBQ Shredded Chicken - Performance Meal (468 cal, 40g protein)",
+   "name": "Bourbon BBQ Shredded Chicken",
+   "portion": "Performance",
+   "type": "Meals",
+   "link": "https://thestrongkitchen.com/products/387",
+   "image_link": "https://thestrongkitchen.com/uploads/media/products/387/featured-image/990/Bourbon-BBQ-Shredded-Chicken-Plated.jpg",
    "price": "15.35",
-   "description": "Balsamic Chicken Thighs with Carrots and Parsley-Thyme Rice. Performance portion (balanced): 398 calories, 37g protein, 34g carbs, 15g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Chicken thighs, carrots, long grain brown rice, balsamic, honey, oil, dijon, cilantro, parsley, thyme, curry powder, salt, pepper.",
+   "description": "Bourbon BBQ Shredded Chicken with Carrots, Rice and Pinto Beans. Performance portion (balanced): 468 calories, 40g protein, 56g carbs, 9g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Chicken thigh, long grain rice, carrots, pinto beans, ketchup, cider vinegar, honey, bourbon, oil, salt, spices.",
    "categories": [
     "Meals",
     "Meals > Complete Meals",
     "Performance",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
-   "id": "459-985",
-   "group": "459",
-   "title": "Balsamic Chicken Thighs - Protein Plus Meal (458 cal, 52g protein)",
-   "name": "Balsamic Chicken Thighs",
+   "id": "387-938",
+   "group": "387",
+   "title": "Bourbon BBQ Shredded Chicken - Protein Plus Meal (455 cal, 52g protein)",
+   "name": "Bourbon BBQ Shredded Chicken",
    "portion": "Protein Plus",
    "type": "Meals",
-   "link": "https://thestrongkitchen.com/products/459",
-   "image_link": "https://thestrongkitchen.com/uploads/media/products/459/featured-image/1009/Balsamic-Chicken-Thighs-Plated.jpg",
+   "link": "https://thestrongkitchen.com/products/387",
+   "image_link": "https://thestrongkitchen.com/uploads/media/products/387/featured-image/990/Bourbon-BBQ-Shredded-Chicken-Plated.jpg",
    "price": "17.15",
-   "description": "Balsamic Chicken Thighs with Carrots and Parsley-Thyme Rice. Protein Plus portion (extra protein): 458 calories, 52g protein, 22g carbs, 18g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Chicken thighs, carrots, long grain brown rice, balsamic, honey, oil, dijon, cilantro, parsley, thyme, curry powder, salt, pepper.",
+   "description": "Bourbon BBQ Shredded Chicken with Carrots, Rice and Pinto Beans. Protein Plus portion (extra protein): 455 calories, 52g protein, 37g carbs, 11g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Chicken thigh, long grain rice, carrots, pinto beans, ketchup, cider vinegar, honey, bourbon, oil, salt, spices.",
    "categories": [
     "Meals",
     "Meals > Complete Meals",
     "Protein Plus",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
-   "id": "440-707",
-   "group": "440",
-   "title": "Sloppy Joe - Fat Loss Meal (427 cal, 33g protein)",
-   "name": "Sloppy Joe",
+   "id": "382-619",
+   "group": "382",
+   "title": "Steak and Fries - Fat Loss Meal (412 cal, 39g protein)",
+   "name": "Steak and Fries",
    "portion": "Fat Loss",
    "type": "Meals",
-   "link": "https://thestrongkitchen.com/products/440",
-   "image_link": "https://thestrongkitchen.com/uploads/media/products/440/featured-image/1003/Sloppy-Joe-Plated.jpg",
-   "price": "16.25",
-   "description": "Sloppy Joe with Sweet Potato Fries. Fat Loss portion (lighter carbs): 427 calories, 33g protein, 54g carbs, 10g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Ground beef, sweet potatoes, ketchup, crushed tomatoes, cornmeal, onion, carrot, bell peppers, jalapeno, dijon, worcestershire, brown sugar, spices, salt.",
+   "link": "https://thestrongkitchen.com/products/382",
+   "image_link": "https://thestrongkitchen.com/uploads/media/products/382/featured-image/986/Steak-and-Fries-Plated.jpg",
+   "price": "18.50",
+   "description": "Balsamic Marinated Flat Iron, Russet Fries, Spicy Ketchup. Fat Loss portion (lighter carbs): 412 calories, 39g protein, 37g carbs, 12g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Flat iron beef, russet potato, garlic, ketchup, chipotle, apple vinegar, balsamic vinegar, oil, tamari, mustard, thyme, garlic, salt, pepper.",
    "categories": [
     "Meals",
     "Meals > Complete Meals",
     "Fat Loss",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
-   "id": "440-986",
-   "group": "440",
-   "title": "Sloppy Joe - Protein Plus Meal (583 cal, 58g protein)",
-   "name": "Sloppy Joe",
+   "id": "385-627",
+   "group": "385",
+   "title": "Firecracker Beef - Fat Loss Meal (420 cal, 39g protein)",
+   "name": "Firecracker Beef",
+   "portion": "Fat Loss",
+   "type": "Meals",
+   "link": "https://thestrongkitchen.com/products/385",
+   "image_link": "https://thestrongkitchen.com/uploads/media/products/385/featured-image/988/Firecracker-Beef-Plated.jpg",
+   "price": "16.45",
+   "description": "Firecracker Beef with Cinnamon, Sweet Potatoes, Broccoli, Cubanelle Peppers. Fat Loss portion (lighter carbs): 420 calories, 39g protein, 38g carbs, 12g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Ground beef, sweet potatoes, cubanelle, broccoli, cayenne, vinegar, tamari, brown sugar, rice wine vinegar, coconut milk, salt.",
+   "categories": [
+    "Meals",
+    "Meals > Complete Meals",
+    "Fat Loss",
+    "menu-week-5"
+   ],
+   "week": "5"
+  },
+  {
+   "id": "385-939",
+   "group": "385",
+   "title": "Firecracker Beef - Protein Plus Meal (521 cal, 54g protein)",
+   "name": "Firecracker Beef",
    "portion": "Protein Plus",
    "type": "Meals",
-   "link": "https://thestrongkitchen.com/products/440",
-   "image_link": "https://thestrongkitchen.com/uploads/media/products/440/featured-image/1003/Sloppy-Joe-Plated.jpg",
-   "price": "18.25",
-   "description": "Sloppy Joe with Sweet Potato Fries. Protein Plus portion (extra protein): 583 calories, 58g protein, 54g carbs, 15g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Ground beef, sweet potatoes, ketchup, crushed tomatoes, cornmeal, onion, carrot, bell peppers, jalapeno, dijon, worcestershire, brown sugar, spices, salt.",
+   "link": "https://thestrongkitchen.com/products/385",
+   "image_link": "https://thestrongkitchen.com/uploads/media/products/385/featured-image/988/Firecracker-Beef-Plated.jpg",
+   "price": "18.45",
+   "description": "Firecracker Beef with Cinnamon, Sweet Potatoes, Broccoli, Cubanelle Peppers. Protein Plus portion (extra protein): 521 calories, 54g protein, 38g carbs, 17g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Ground beef, sweet potatoes, cubanelle, broccoli, cayenne, vinegar, tamari, brown sugar, rice wine vinegar, coconut milk, salt.",
    "categories": [
     "Meals",
     "Meals > Complete Meals",
     "Protein Plus",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
-   "id": "444-718",
-   "group": "444",
-   "title": "Roasted Salmon and Greens - Fat Loss Meal (520 cal, 47g protein)",
-   "name": "Roasted Salmon and Greens",
+   "id": "383-622",
+   "group": "383",
+   "title": "Honey-Dijon Chicken - Fat Loss Meal (525 cal, 53g protein)",
+   "name": "Honey-Dijon Chicken",
    "portion": "Fat Loss",
    "type": "Meals",
-   "link": "https://thestrongkitchen.com/products/444",
-   "image_link": "https://thestrongkitchen.com/uploads/media/products/444/featured-image/1006/Roasted-Salmon-and-Greens-Plated.jpg",
-   "price": "18.15",
-   "description": "Roasted Salmon and Greens with Honey-Dijon Kale Salad, Pepitas and Chickpeas. Fat Loss portion (lighter carbs): 520 calories, 47g protein, 39g carbs, 21g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Salmon, kale, pepitas, carrots, red cabbage, chickpeas, honey, Dijon mustard, orange juice, cider vinegar, sugar, chile, salt, pepper.",
+   "link": "https://thestrongkitchen.com/products/383",
+   "image_link": "https://thestrongkitchen.com/uploads/media/products/383/featured-image/987/Honey-Dijon-Chicken-Plated.jpg",
+   "price": "15.75",
+   "description": "Honey-Dijon Chicken with Tri-Colored Peppers, Brown Rice, Side of Sauce. Fat Loss portion (lighter carbs): 525 calories, 53g protein, 55g carbs, 8g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Chicken breast, brown rice, red, yellow and orange peppers, dijon, honey, oil, thyme, salt, pepper.",
    "categories": [
     "Meals",
     "Meals > Complete Meals",
     "Fat Loss",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
-   "id": "439-706",
-   "group": "439",
-   "title": "Mongolian BBQ Shredded Beef - Fat Loss Meal (379 cal, 40g protein)",
-   "name": "Mongolian BBQ Shredded Beef",
-   "portion": "Fat Loss",
+   "id": "383-623",
+   "group": "383",
+   "title": "Honey-Dijon Chicken - Performance Meal (648 cal, 58g protein)",
+   "name": "Honey-Dijon Chicken",
+   "portion": "Performance",
    "type": "Meals",
-   "link": "https://thestrongkitchen.com/products/439",
-   "image_link": "https://thestrongkitchen.com/uploads/media/products/439/featured-image/1002/Mongolian-BBQ-Shredded-Beef-Plated.jpg",
-   "price": "16.35",
-   "description": "Mongolian BBQ Shredded Beef with Green Beans and Cornbread. Fat Loss portion (lighter carbs): 379 calories, 40g protein, 42g carbs, 7g fat. Gluten Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Beef bottom round, green beans, cornmeal, buttermilk, oil, ketchup, rice vinegar, coconut aminos, ginger, garlic, star anise, spices, salt.",
+   "link": "https://thestrongkitchen.com/products/383",
+   "image_link": "https://thestrongkitchen.com/uploads/media/products/383/featured-image/987/Honey-Dijon-Chicken-Plated.jpg",
+   "price": "15.95",
+   "description": "Honey-Dijon Chicken with Tri-Colored Peppers, Brown Rice, Side of Sauce. Performance portion (balanced): 648 calories, 58g protein, 81g carbs, 9g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Chicken breast, brown rice, red, yellow and orange peppers, dijon, honey, oil, thyme, salt, pepper.",
    "categories": [
     "Meals",
     "Meals > Complete Meals",
-    "Fat Loss",
-    "menu-week-4"
+    "Performance",
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
-   "id": "439-987",
-   "group": "439",
-   "title": "Mongolian BBQ Shredded Beef - Protein Plus Meal (474 cal, 57g protein)",
-   "name": "Mongolian BBQ Shredded Beef",
-   "portion": "Protein Plus",
+   "id": "386-630",
+   "group": "386",
+   "title": "BBQ Chicken Pizza - 4 Slices",
+   "name": "BBQ Chicken Pizza",
+   "portion": "",
    "type": "Meals",
-   "link": "https://thestrongkitchen.com/products/439",
-   "image_link": "https://thestrongkitchen.com/uploads/media/products/439/featured-image/1002/Mongolian-BBQ-Shredded-Beef-Plated.jpg",
-   "price": "18.35",
-   "description": "Mongolian BBQ Shredded Beef with Green Beans and Cornbread. Protein Plus portion (extra protein): 474 calories, 57g protein, 42g carbs, 10g fat. Gluten Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Beef bottom round, green beans, cornmeal, buttermilk, oil, ketchup, rice vinegar, coconut aminos, ginger, garlic, star anise, spices, salt.",
-   "categories": [
-    "Meals",
-    "Meals > Complete Meals",
-    "Protein Plus",
-    "menu-week-4"
-   ],
-   "week": "4"
-  },
-  {
-   "id": "454-728",
-   "group": "454",
-   "title": "Caesar Turkey Burger - Fat Loss Meal (511 cal, 53g protein)",
-   "name": "Caesar Turkey Burger",
-   "portion": "Fat Loss",
-   "type": "Meals",
-   "link": "https://thestrongkitchen.com/products/454",
-   "image_link": "https://thestrongkitchen.com/uploads/media/products/454/featured-image/1007/Caesar-Turkey-Burger-Plated.jpg",
-   "price": "16.25",
-   "description": "over Thyme Russet Potatoes and Broccoli. Fat Loss portion (lighter carbs): 511 calories, 53g protein, 38g carbs, 16g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Turkey, russet potatoes, broccoli, dijon, light mayonnaise (egg yolks, oil, lemon) lemon juice, garlic, serrano pepper, oil, salt, pepper, spices.",
-   "categories": [
-    "Meals",
-    "Meals > Complete Meals",
-    "Fat Loss",
-    "menu-week-4"
-   ],
-   "week": "4"
-  },
-  {
-   "id": "430-695",
-   "group": "430",
-   "title": "Breaded Chicken - Fat Loss Meal (504 cal, 29g protein)",
-   "name": "Breaded Chicken",
-   "portion": "Fat Loss",
-   "type": "Meals",
-   "link": "https://thestrongkitchen.com/products/430",
-   "image_link": "https://thestrongkitchen.com/uploads/media/products/430/featured-image/1000/Breaded-Chicken-Plated.jpg",
+   "link": "https://thestrongkitchen.com/products/386",
+   "image_link": "https://thestrongkitchen.com/uploads/media/products/386/featured-image/989/BBQ-Chicken-Pizza-Plated.jpg",
    "price": "15.15",
-   "description": "over Vegetable Marinara and Spirals. Fat Loss portion (lighter carbs): 504 calories, 29g protein, 74g carbs, 14g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Chicken breast, brown rice pasta, rice flour, corn flour, crushed tomato, zucchini, tomato paste, chile flake, basil, oil, yeast, sugar, salt.",
+   "description": "BBQ Chicken Pizza with Gluten Free Crust, Mozzarella and Tangy BBQ Sauce. Gluten Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Cauliflower Crust (cauliflower, cornstarch, rice flour, potato starch, psyllium, dextrose, oil, sugar, yeast), chicken, mozzarella, ketchup, chipotle, orange, honey, vinegar, salt.",
    "categories": [
     "Meals",
     "Meals > Complete Meals",
-    "Fat Loss",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
-   "id": "443-715",
-   "group": "443",
-   "title": "Teriyaki Chicken - Fat Loss Meal (624 cal, 57g protein)",
-   "name": "Teriyaki Chicken",
+   "id": "389-637",
+   "group": "389",
+   "title": "Maple-Tarragon Chicken - Fat Loss Meal (518 cal, 60g protein)",
+   "name": "Maple-Tarragon Chicken",
    "portion": "Fat Loss",
    "type": "Meals",
-   "link": "https://thestrongkitchen.com/products/443",
-   "image_link": "https://thestrongkitchen.com/uploads/media/products/443/featured-image/1005/Teriyaki-Chicken---Plated.jpg",
+   "link": "https://thestrongkitchen.com/products/389",
+   "image_link": "https://thestrongkitchen.com/uploads/media/products/389/featured-image/727/Maple-Tarragon-Chicken.jpg",
    "price": "15.75",
-   "description": "Teriyaki Chicken with Coconut Rice and Pineapple Stir Fry Veggies. Fat Loss portion (lighter carbs): 624 calories, 57g protein, 61g carbs, 11g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Chicken breast, long grain rice, pineapple, peppers, green beans, broccoli, carrots, coconut milk, tamari, coconut aminos, rice vinegar, orange, sesame oil, brown sugar, salt.",
+   "description": "Maple-Tarragon Chicken with Verde Pasta, Sweet Potato and Peas. Fat Loss portion (lighter carbs): 518 calories, 60g protein, 42g carbs, 10g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Chicken breast, gluten free rice pasta, sweet potatoes, peas, poblano peppers, coconut milk, parsley, chives, spinach, basil, maple syrup, tarragon, dijon, lemon juice, lime juice, oil, paprika, garlic, coriander, white pepper, salt.",
    "categories": [
     "Meals",
     "Meals > Complete Meals",
     "Fat Loss",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
-   "id": "443-716",
-   "group": "443",
-   "title": "Teriyaki Chicken - Performance Meal (648 cal, 58g protein)",
-   "name": "Teriyaki Chicken",
+   "id": "389-936",
+   "group": "389",
+   "title": "Maple-Tarragon Chicken - Performance Meal (568 cal, 62g protein)",
+   "name": "Maple-Tarragon Chicken",
    "portion": "Performance",
    "type": "Meals",
-   "link": "https://thestrongkitchen.com/products/443",
-   "image_link": "https://thestrongkitchen.com/uploads/media/products/443/featured-image/1005/Teriyaki-Chicken---Plated.jpg",
-   "price": "15.95",
-   "description": "Teriyaki Chicken with Coconut Rice and Pineapple Stir Fry Veggies. Performance portion (balanced): 648 calories, 58g protein, 71g carbs, 12g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Chicken breast, long grain rice, pineapple, peppers, green beans, broccoli, carrots, coconut milk, tamari, coconut aminos, rice vinegar, orange, sesame oil, brown sugar, salt.",
+   "link": "https://thestrongkitchen.com/products/389",
+   "image_link": "https://thestrongkitchen.com/uploads/media/products/389/featured-image/727/Maple-Tarragon-Chicken.jpg",
+   "price": "16.15",
+   "description": "Maple-Tarragon Chicken with Verde Pasta, Sweet Potato and Peas. Performance portion (balanced): 568 calories, 62g protein, 51g carbs, 11g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Chicken breast, gluten free rice pasta, sweet potatoes, peas, poblano peppers, coconut milk, parsley, chives, spinach, basil, maple syrup, tarragon, dijon, lemon juice, lime juice, oil, paprika, garlic, coriander, white pepper, salt.",
    "categories": [
     "Meals",
     "Meals > Complete Meals",
     "Performance",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
-   "id": "441-710",
-   "group": "441",
-   "title": "Teriyaki Shrimp - Fat Loss Meal (473 cal, 36g protein)",
-   "name": "Teriyaki Shrimp",
+   "id": "582-927",
+   "group": "582",
+   "title": "Filet Mignon Tips and Cheesy Rice - Fat Loss Meal (424 cal, 39g protein)",
+   "name": "Filet Mignon Tips and Cheesy Rice",
    "portion": "Fat Loss",
    "type": "Meals",
-   "link": "https://thestrongkitchen.com/products/441",
-   "image_link": "https://thestrongkitchen.com/uploads/media/products/441/featured-image/1004/Teriyaki-Shrimp-Plated.jpg",
-   "price": "16.55",
-   "description": "Teriyaki Shrimp with Coconut Rice and Pineapple Stir Fry Veggies. Fat Loss portion (lighter carbs): 473 calories, 36g protein, 63g carbs, 8g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Sustainably raised shrimp, long grain rice, pineapple, peppers, green beans, broccoli, carrots, coconut milk, tamari, coconut aminos, rice vinegar, orange, sesame oil, brown sugar, salt.",
+   "link": "https://thestrongkitchen.com/products/582",
+   "image_link": "https://thestrongkitchen.com/uploads/media/products/582/featured-image/737/Sirloin-Tips-and-Cheesy-Rice.jpg",
+   "price": "16.65",
+   "description": "Filet Mignon Tips and Cheesy Rice with Green Beans and SK-1 Sauce. Fat Loss portion (lighter carbs): 424 calories, 39g protein, 43g carbs, 11g fat. Gluten Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Beef tenderloin tips, medium grain rice, green beans, broccoli, feta, ketchup, dijon, worcestershire, tamari, balsamic vinegar, spices, salt.",
    "categories": [
     "Meals",
     "Meals > Complete Meals",
     "Fat Loss",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
-   "id": "441-711",
-   "group": "441",
-   "title": "Teriyaki Shrimp - Performance Meal (527 cal, 36g protein)",
-   "name": "Teriyaki Shrimp",
+   "id": "582-928",
+   "group": "582",
+   "title": "Filet Mignon Tips and Cheesy Rice - Performance Meal (478 cal, 41g protein)",
+   "name": "Filet Mignon Tips and Cheesy Rice",
    "portion": "Performance",
    "type": "Meals",
-   "link": "https://thestrongkitchen.com/products/441",
-   "image_link": "https://thestrongkitchen.com/uploads/media/products/441/featured-image/1004/Teriyaki-Shrimp-Plated.jpg",
-   "price": "16.75",
-   "description": "Teriyaki Shrimp with Coconut Rice and Pineapple Stir Fry Veggies. Performance portion (balanced): 527 calories, 36g protein, 73g carbs, 9g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Sustainably raised shrimp, long grain rice, pineapple, peppers, green beans, broccoli, carrots, coconut milk, tamari, coconut aminos, rice vinegar, orange, sesame oil, brown sugar, salt.",
+   "link": "https://thestrongkitchen.com/products/582",
+   "image_link": "https://thestrongkitchen.com/uploads/media/products/582/featured-image/737/Sirloin-Tips-and-Cheesy-Rice.jpg",
+   "price": "16.85",
+   "description": "Filet Mignon Tips and Cheesy Rice with Green Beans and SK-1 Sauce. Performance portion (balanced): 478 calories, 41g protein, 55g carbs, 12g fat. Gluten Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Beef tenderloin tips, medium grain rice, green beans, broccoli, feta, ketchup, dijon, worcestershire, tamari, balsamic vinegar, spices, salt.",
    "categories": [
     "Meals",
     "Meals > Complete Meals",
     "Performance",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
-   "id": "441-984",
-   "group": "441",
-   "title": "Teriyaki Shrimp - Protein Plus Meal (529 cal, 49g protein)",
-   "name": "Teriyaki Shrimp",
+   "id": "582-937",
+   "group": "582",
+   "title": "Filet Mignon Tips and Cheesy Rice - Protein Plus Meal (515 cal, 56g protein)",
+   "name": "Filet Mignon Tips and Cheesy Rice",
    "portion": "Protein Plus",
    "type": "Meals",
-   "link": "https://thestrongkitchen.com/products/441",
-   "image_link": "https://thestrongkitchen.com/uploads/media/products/441/featured-image/1004/Teriyaki-Shrimp-Plated.jpg",
-   "price": "18.55",
-   "description": "Teriyaki Shrimp with Coconut Rice and Pineapple Stir Fry Veggies. Protein Plus portion (extra protein): 529 calories, 49g protein, 63g carbs, 9g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Sustainably raised shrimp, long grain rice, pineapple, peppers, green beans, broccoli, carrots, coconut milk, tamari, coconut aminos, rice vinegar, orange, sesame oil, brown sugar, salt.",
+   "link": "https://thestrongkitchen.com/products/582",
+   "image_link": "https://thestrongkitchen.com/uploads/media/products/582/featured-image/737/Sirloin-Tips-and-Cheesy-Rice.jpg",
+   "price": "18.35",
+   "description": "Filet Mignon Tips and Cheesy Rice with Green Beans and SK-1 Sauce. Protein Plus portion (extra protein): 515 calories, 56g protein, 43g carbs, 14g fat. Gluten Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Beef tenderloin tips, medium grain rice, green beans, broccoli, feta, ketchup, dijon, worcestershire, tamari, balsamic vinegar, spices, salt.",
    "categories": [
     "Meals",
     "Meals > Complete Meals",
     "Protein Plus",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
-  },
-  {
-   "id": "424-685",
-   "group": "424",
-   "title": "Lemon Chicken - Fat Loss Meal (509 cal, 54g protein)",
-   "name": "Lemon Chicken",
-   "portion": "Fat Loss",
-   "type": "Meals",
-   "link": "https://thestrongkitchen.com/products/424",
-   "image_link": "https://thestrongkitchen.com/uploads/media/products/424/featured-image/999/Lemon-Chicken-Plated.jpg",
-   "price": "15.75",
-   "description": "Lemon Chicken with Parmesan-Broccoli Rice. Fat Loss portion (lighter carbs): 509 calories, 54g protein, 37g carbs, 14g fat. Gluten Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Chicken breast, medium grain rice, broccoli, chicken bouillon, parmesan, oil, lemon, garlic, dijon, chile flake, paprika, spices, salt.",
-   "categories": [
-    "Meals",
-    "Meals > Complete Meals",
-    "Fat Loss",
-    "menu-week-4"
-   ],
-   "week": "4"
-  },
-  {
-   "id": "424-686",
-   "group": "424",
-   "title": "Lemon Chicken - Performance Meal (601 cal, 56g protein)",
-   "name": "Lemon Chicken",
-   "portion": "Performance",
-   "type": "Meals",
-   "link": "https://thestrongkitchen.com/products/424",
-   "image_link": "https://thestrongkitchen.com/uploads/media/products/424/featured-image/999/Lemon-Chicken-Plated.jpg",
-   "price": "15.95",
-   "description": "Lemon Chicken with Parmesan-Broccoli Rice. Performance portion (balanced): 601 calories, 56g protein, 56g carbs, 15g fat. Gluten Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Chicken breast, medium grain rice, broccoli, chicken bouillon, parmesan, oil, lemon, garlic, dijon, chile flake, paprika, spices, salt.",
-   "categories": [
-    "Meals",
-    "Meals > Complete Meals",
-    "Performance",
-    "menu-week-4"
-   ],
-   "week": "4"
+   "week": "5"
   },
   {
    "id": "558-1021",
@@ -341,9 +359,9 @@
    "description": "Tangy, sweet with a touch of heat 12 servings per bottle 2 Tbsp per serving. Gluten Free • Dairy Free. Made in-house by The Strong Kitchen, Hamden, CT. Delivered with your meal prep order across Connecticut or pick up in Hamden. Ingredients: Vinegar blend (cayenne pepper puree, water, vinegar, salt, xanthan gum), dark brown sugar, apple cider vinegar, coconut aminos, coconut milk, rice vinegar, chile flake.",
    "categories": [
     "Sauces",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
    "id": "22-63",
@@ -358,9 +376,9 @@
    "description": "Our best selling snack!. Gluten Free • Dairy Free. Made fresh by The Strong Kitchen in Hamden, CT. Delivered Sunday/Monday across Connecticut with your order or pick up in Hamden. Ingredients: Oats, egg whites, pea protein, cocoa, chocolate chips, truvia, salt.",
    "categories": [
     "Snacks & Breakfast",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
    "id": "271-454",
@@ -376,9 +394,9 @@
    "categories": [
     "Snacks & Breakfast",
     "Snacks & Breakfast > Protein Oatmeal",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
    "id": "289-482",
@@ -394,9 +412,9 @@
    "categories": [
     "Snacks & Breakfast",
     "Snacks & Breakfast > Protein Oatmeal",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
    "id": "257-432",
@@ -412,9 +430,9 @@
    "categories": [
     "Snacks & Breakfast",
     "Snacks & Breakfast > Protein Oatmeal",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
    "id": "149-276",
@@ -430,9 +448,9 @@
    "categories": [
     "Snacks & Breakfast",
     "Snacks & Breakfast > Breakfast & Burritos",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
    "id": "270-453",
@@ -447,9 +465,9 @@
    "description": "Oatmeal Breakfast Cookie with craisins, walnuts and chocolate chips. Gluten Free. Made fresh by The Strong Kitchen in Hamden, CT. Delivered Sunday/Monday across Connecticut with your order or pick up in Hamden. Ingredients: Oats, rice flour, casein, egg whites, oil, cinnamon, baking soda, baking powder, stevia, craisins, chocolate, walnuts, salt.",
    "categories": [
     "Snacks & Breakfast",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
    "id": "296-491",
@@ -464,9 +482,9 @@
    "description": "Double Chocolate Breakfast Cookie with Dark chocolate base and chocolate chips. Gluten Free. Made fresh by The Strong Kitchen in Hamden, CT. Delivered Sunday/Monday across Connecticut with your order or pick up in Hamden. Ingredients: Oats, rice flour, sweet potato, casein, egg whites, oil, cinnamon, baking soda, baking powder, stevia, chocolate chips, cocoa.",
    "categories": [
     "Snacks & Breakfast",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
    "id": "368-595",
@@ -482,182 +500,181 @@
    "categories": [
     "Snacks & Breakfast",
     "Snacks & Breakfast > Breakfast & Burritos",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   }
  ],
  "meals": [
   {
-   "id": "459-736",
-   "group": "459",
-   "title": "Balsamic Chicken Thighs - Performance Meal (398 cal, 37g protein)",
-   "name": "Balsamic Chicken Thighs",
+   "id": "390-639",
+   "group": "390",
+   "title": "Swiss Burger - Performance Meal (504 cal, 49g protein)",
+   "name": "Swiss Burger",
    "portion": "Performance",
    "type": "Meals",
-   "link": "https://thestrongkitchen.com/products/459",
-   "image_link": "https://thestrongkitchen.com/uploads/media/products/459/featured-image/1009/Balsamic-Chicken-Thighs-Plated.jpg",
+   "link": "https://thestrongkitchen.com/products/390",
+   "image_link": "https://thestrongkitchen.com/uploads/media/products/390/featured-image/992/Swiss-Burger-Plated.jpg",
+   "price": "16.65",
+   "description": "Swiss Burger with Herb-Mustard Potatoes & Garlic Broccoli. Performance portion (balanced): 504 calories, 49g protein, 33g carbs, 20g fat. Gluten Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Turkey, russet potatoes, broccoli. swiss cheese, dry mustard, thyme, garlic, onion, oil, salt, pepper.",
+   "categories": [
+    "Meals",
+    "Meals > Complete Meals",
+    "Performance",
+    "menu-week-5"
+   ],
+   "week": "5"
+  },
+  {
+   "id": "388-635",
+   "group": "388",
+   "title": "Bourbon BBQ Salmon - Performance Meal (536 cal, 42g protein)",
+   "name": "Bourbon BBQ Salmon",
+   "portion": "Performance",
+   "type": "Meals",
+   "link": "https://thestrongkitchen.com/products/388",
+   "image_link": "https://thestrongkitchen.com/uploads/media/products/388/featured-image/991/Bourbon-BBQ-Salmon-Plated.jpg",
+   "price": "18.50",
+   "description": "Bourbon BBQ Salmon with Carrots, Rice and Pinto Beans. Performance portion (balanced): 536 calories, 42g protein, 61g carbs, 13g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Faroe Island salmon, long grain rice, carrots, pinto beans, ketchup, cider vinegar, honey, bourbon, oil, salt, spices.",
+   "categories": [
+    "Meals",
+    "Meals > Complete Meals",
+    "Performance",
+    "menu-week-5"
+   ],
+   "week": "5"
+  },
+  {
+   "id": "387-632",
+   "group": "387",
+   "title": "Bourbon BBQ Shredded Chicken - Performance Meal (468 cal, 40g protein)",
+   "name": "Bourbon BBQ Shredded Chicken",
+   "portion": "Performance",
+   "type": "Meals",
+   "link": "https://thestrongkitchen.com/products/387",
+   "image_link": "https://thestrongkitchen.com/uploads/media/products/387/featured-image/990/Bourbon-BBQ-Shredded-Chicken-Plated.jpg",
    "price": "15.35",
-   "description": "Balsamic Chicken Thighs with Carrots and Parsley-Thyme Rice. Performance portion (balanced): 398 calories, 37g protein, 34g carbs, 15g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Chicken thighs, carrots, long grain brown rice, balsamic, honey, oil, dijon, cilantro, parsley, thyme, curry powder, salt, pepper.",
+   "description": "Bourbon BBQ Shredded Chicken with Carrots, Rice and Pinto Beans. Performance portion (balanced): 468 calories, 40g protein, 56g carbs, 9g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Chicken thigh, long grain rice, carrots, pinto beans, ketchup, cider vinegar, honey, bourbon, oil, salt, spices.",
    "categories": [
     "Meals",
     "Meals > Complete Meals",
     "Performance",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
-   "id": "440-707",
-   "group": "440",
-   "title": "Sloppy Joe - Fat Loss Meal (427 cal, 33g protein)",
-   "name": "Sloppy Joe",
+   "id": "382-619",
+   "group": "382",
+   "title": "Steak and Fries - Fat Loss Meal (412 cal, 39g protein)",
+   "name": "Steak and Fries",
    "portion": "Fat Loss",
    "type": "Meals",
-   "link": "https://thestrongkitchen.com/products/440",
-   "image_link": "https://thestrongkitchen.com/uploads/media/products/440/featured-image/1003/Sloppy-Joe-Plated.jpg",
-   "price": "16.25",
-   "description": "Sloppy Joe with Sweet Potato Fries. Fat Loss portion (lighter carbs): 427 calories, 33g protein, 54g carbs, 10g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Ground beef, sweet potatoes, ketchup, crushed tomatoes, cornmeal, onion, carrot, bell peppers, jalapeno, dijon, worcestershire, brown sugar, spices, salt.",
+   "link": "https://thestrongkitchen.com/products/382",
+   "image_link": "https://thestrongkitchen.com/uploads/media/products/382/featured-image/986/Steak-and-Fries-Plated.jpg",
+   "price": "18.50",
+   "description": "Balsamic Marinated Flat Iron, Russet Fries, Spicy Ketchup. Fat Loss portion (lighter carbs): 412 calories, 39g protein, 37g carbs, 12g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Flat iron beef, russet potato, garlic, ketchup, chipotle, apple vinegar, balsamic vinegar, oil, tamari, mustard, thyme, garlic, salt, pepper.",
    "categories": [
     "Meals",
     "Meals > Complete Meals",
     "Fat Loss",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
-   "id": "444-718",
-   "group": "444",
-   "title": "Roasted Salmon and Greens - Fat Loss Meal (520 cal, 47g protein)",
-   "name": "Roasted Salmon and Greens",
+   "id": "385-627",
+   "group": "385",
+   "title": "Firecracker Beef - Fat Loss Meal (420 cal, 39g protein)",
+   "name": "Firecracker Beef",
    "portion": "Fat Loss",
    "type": "Meals",
-   "link": "https://thestrongkitchen.com/products/444",
-   "image_link": "https://thestrongkitchen.com/uploads/media/products/444/featured-image/1006/Roasted-Salmon-and-Greens-Plated.jpg",
-   "price": "18.15",
-   "description": "Roasted Salmon and Greens with Honey-Dijon Kale Salad, Pepitas and Chickpeas. Fat Loss portion (lighter carbs): 520 calories, 47g protein, 39g carbs, 21g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Salmon, kale, pepitas, carrots, red cabbage, chickpeas, honey, Dijon mustard, orange juice, cider vinegar, sugar, chile, salt, pepper.",
+   "link": "https://thestrongkitchen.com/products/385",
+   "image_link": "https://thestrongkitchen.com/uploads/media/products/385/featured-image/988/Firecracker-Beef-Plated.jpg",
+   "price": "16.45",
+   "description": "Firecracker Beef with Cinnamon, Sweet Potatoes, Broccoli, Cubanelle Peppers. Fat Loss portion (lighter carbs): 420 calories, 39g protein, 38g carbs, 12g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Ground beef, sweet potatoes, cubanelle, broccoli, cayenne, vinegar, tamari, brown sugar, rice wine vinegar, coconut milk, salt.",
    "categories": [
     "Meals",
     "Meals > Complete Meals",
     "Fat Loss",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
-   "id": "439-706",
-   "group": "439",
-   "title": "Mongolian BBQ Shredded Beef - Fat Loss Meal (379 cal, 40g protein)",
-   "name": "Mongolian BBQ Shredded Beef",
-   "portion": "Fat Loss",
+   "id": "383-623",
+   "group": "383",
+   "title": "Honey-Dijon Chicken - Performance Meal (648 cal, 58g protein)",
+   "name": "Honey-Dijon Chicken",
+   "portion": "Performance",
    "type": "Meals",
-   "link": "https://thestrongkitchen.com/products/439",
-   "image_link": "https://thestrongkitchen.com/uploads/media/products/439/featured-image/1002/Mongolian-BBQ-Shredded-Beef-Plated.jpg",
-   "price": "16.35",
-   "description": "Mongolian BBQ Shredded Beef with Green Beans and Cornbread. Fat Loss portion (lighter carbs): 379 calories, 40g protein, 42g carbs, 7g fat. Gluten Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Beef bottom round, green beans, cornmeal, buttermilk, oil, ketchup, rice vinegar, coconut aminos, ginger, garlic, star anise, spices, salt.",
+   "link": "https://thestrongkitchen.com/products/383",
+   "image_link": "https://thestrongkitchen.com/uploads/media/products/383/featured-image/987/Honey-Dijon-Chicken-Plated.jpg",
+   "price": "15.95",
+   "description": "Honey-Dijon Chicken with Tri-Colored Peppers, Brown Rice, Side of Sauce. Performance portion (balanced): 648 calories, 58g protein, 81g carbs, 9g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Chicken breast, brown rice, red, yellow and orange peppers, dijon, honey, oil, thyme, salt, pepper.",
    "categories": [
     "Meals",
     "Meals > Complete Meals",
-    "Fat Loss",
-    "menu-week-4"
+    "Performance",
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
-   "id": "454-728",
-   "group": "454",
-   "title": "Caesar Turkey Burger - Fat Loss Meal (511 cal, 53g protein)",
-   "name": "Caesar Turkey Burger",
-   "portion": "Fat Loss",
+   "id": "386-630",
+   "group": "386",
+   "title": "BBQ Chicken Pizza - 4 Slices",
+   "name": "BBQ Chicken Pizza",
+   "portion": "",
    "type": "Meals",
-   "link": "https://thestrongkitchen.com/products/454",
-   "image_link": "https://thestrongkitchen.com/uploads/media/products/454/featured-image/1007/Caesar-Turkey-Burger-Plated.jpg",
-   "price": "16.25",
-   "description": "over Thyme Russet Potatoes and Broccoli. Fat Loss portion (lighter carbs): 511 calories, 53g protein, 38g carbs, 16g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Turkey, russet potatoes, broccoli, dijon, light mayonnaise (egg yolks, oil, lemon) lemon juice, garlic, serrano pepper, oil, salt, pepper, spices.",
-   "categories": [
-    "Meals",
-    "Meals > Complete Meals",
-    "Fat Loss",
-    "menu-week-4"
-   ],
-   "week": "4"
-  },
-  {
-   "id": "430-695",
-   "group": "430",
-   "title": "Breaded Chicken - Fat Loss Meal (504 cal, 29g protein)",
-   "name": "Breaded Chicken",
-   "portion": "Fat Loss",
-   "type": "Meals",
-   "link": "https://thestrongkitchen.com/products/430",
-   "image_link": "https://thestrongkitchen.com/uploads/media/products/430/featured-image/1000/Breaded-Chicken-Plated.jpg",
+   "link": "https://thestrongkitchen.com/products/386",
+   "image_link": "https://thestrongkitchen.com/uploads/media/products/386/featured-image/989/BBQ-Chicken-Pizza-Plated.jpg",
    "price": "15.15",
-   "description": "over Vegetable Marinara and Spirals. Fat Loss portion (lighter carbs): 504 calories, 29g protein, 74g carbs, 14g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Chicken breast, brown rice pasta, rice flour, corn flour, crushed tomato, zucchini, tomato paste, chile flake, basil, oil, yeast, sugar, salt.",
+   "description": "BBQ Chicken Pizza with Gluten Free Crust, Mozzarella and Tangy BBQ Sauce. Gluten Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Cauliflower Crust (cauliflower, cornstarch, rice flour, potato starch, psyllium, dextrose, oil, sugar, yeast), chicken, mozzarella, ketchup, chipotle, orange, honey, vinegar, salt.",
    "categories": [
     "Meals",
     "Meals > Complete Meals",
-    "Fat Loss",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
-   "id": "443-716",
-   "group": "443",
-   "title": "Teriyaki Chicken - Performance Meal (648 cal, 58g protein)",
-   "name": "Teriyaki Chicken",
+   "id": "389-936",
+   "group": "389",
+   "title": "Maple-Tarragon Chicken - Performance Meal (568 cal, 62g protein)",
+   "name": "Maple-Tarragon Chicken",
    "portion": "Performance",
    "type": "Meals",
-   "link": "https://thestrongkitchen.com/products/443",
-   "image_link": "https://thestrongkitchen.com/uploads/media/products/443/featured-image/1005/Teriyaki-Chicken---Plated.jpg",
-   "price": "15.95",
-   "description": "Teriyaki Chicken with Coconut Rice and Pineapple Stir Fry Veggies. Performance portion (balanced): 648 calories, 58g protein, 71g carbs, 12g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Chicken breast, long grain rice, pineapple, peppers, green beans, broccoli, carrots, coconut milk, tamari, coconut aminos, rice vinegar, orange, sesame oil, brown sugar, salt.",
+   "link": "https://thestrongkitchen.com/products/389",
+   "image_link": "https://thestrongkitchen.com/uploads/media/products/389/featured-image/727/Maple-Tarragon-Chicken.jpg",
+   "price": "16.15",
+   "description": "Maple-Tarragon Chicken with Verde Pasta, Sweet Potato and Peas. Performance portion (balanced): 568 calories, 62g protein, 51g carbs, 11g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Chicken breast, gluten free rice pasta, sweet potatoes, peas, poblano peppers, coconut milk, parsley, chives, spinach, basil, maple syrup, tarragon, dijon, lemon juice, lime juice, oil, paprika, garlic, coriander, white pepper, salt.",
    "categories": [
     "Meals",
     "Meals > Complete Meals",
     "Performance",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
-   "id": "441-711",
-   "group": "441",
-   "title": "Teriyaki Shrimp - Performance Meal (527 cal, 36g protein)",
-   "name": "Teriyaki Shrimp",
+   "id": "582-928",
+   "group": "582",
+   "title": "Filet Mignon Tips and Cheesy Rice - Performance Meal (478 cal, 41g protein)",
+   "name": "Filet Mignon Tips and Cheesy Rice",
    "portion": "Performance",
    "type": "Meals",
-   "link": "https://thestrongkitchen.com/products/441",
-   "image_link": "https://thestrongkitchen.com/uploads/media/products/441/featured-image/1004/Teriyaki-Shrimp-Plated.jpg",
-   "price": "16.75",
-   "description": "Teriyaki Shrimp with Coconut Rice and Pineapple Stir Fry Veggies. Performance portion (balanced): 527 calories, 36g protein, 73g carbs, 9g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Sustainably raised shrimp, long grain rice, pineapple, peppers, green beans, broccoli, carrots, coconut milk, tamari, coconut aminos, rice vinegar, orange, sesame oil, brown sugar, salt.",
+   "link": "https://thestrongkitchen.com/products/582",
+   "image_link": "https://thestrongkitchen.com/uploads/media/products/582/featured-image/737/Sirloin-Tips-and-Cheesy-Rice.jpg",
+   "price": "16.85",
+   "description": "Filet Mignon Tips and Cheesy Rice with Green Beans and SK-1 Sauce. Performance portion (balanced): 478 calories, 41g protein, 55g carbs, 12g fat. Gluten Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Beef tenderloin tips, medium grain rice, green beans, broccoli, feta, ketchup, dijon, worcestershire, tamari, balsamic vinegar, spices, salt.",
    "categories": [
     "Meals",
     "Meals > Complete Meals",
     "Performance",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
-  },
-  {
-   "id": "424-686",
-   "group": "424",
-   "title": "Lemon Chicken - Performance Meal (601 cal, 56g protein)",
-   "name": "Lemon Chicken",
-   "portion": "Performance",
-   "type": "Meals",
-   "link": "https://thestrongkitchen.com/products/424",
-   "image_link": "https://thestrongkitchen.com/uploads/media/products/424/featured-image/999/Lemon-Chicken-Plated.jpg",
-   "price": "15.95",
-   "description": "Lemon Chicken with Parmesan-Broccoli Rice. Performance portion (balanced): 601 calories, 56g protein, 56g carbs, 15g fat. Gluten Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Chicken breast, medium grain rice, broccoli, chicken bouillon, parmesan, oil, lemon, garlic, dijon, chile flake, paprika, spices, salt.",
-   "categories": [
-    "Meals",
-    "Meals > Complete Meals",
-    "Performance",
-    "menu-week-4"
-   ],
-   "week": "4"
+   "week": "5"
   }
  ],
  "extras": [
@@ -674,9 +691,9 @@
    "description": "Tangy, sweet with a touch of heat 12 servings per bottle 2 Tbsp per serving. Gluten Free • Dairy Free. Made in-house by The Strong Kitchen, Hamden, CT. Delivered with your meal prep order across Connecticut or pick up in Hamden. Ingredients: Vinegar blend (cayenne pepper puree, water, vinegar, salt, xanthan gum), dark brown sugar, apple cider vinegar, coconut aminos, coconut milk, rice vinegar, chile flake.",
    "categories": [
     "Sauces",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
    "id": "22-63",
@@ -691,9 +708,9 @@
    "description": "Our best selling snack!. Gluten Free • Dairy Free. Made fresh by The Strong Kitchen in Hamden, CT. Delivered Sunday/Monday across Connecticut with your order or pick up in Hamden. Ingredients: Oats, egg whites, pea protein, cocoa, chocolate chips, truvia, salt.",
    "categories": [
     "Snacks & Breakfast",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
    "id": "271-454",
@@ -709,9 +726,9 @@
    "categories": [
     "Snacks & Breakfast",
     "Snacks & Breakfast > Protein Oatmeal",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
    "id": "289-482",
@@ -727,9 +744,9 @@
    "categories": [
     "Snacks & Breakfast",
     "Snacks & Breakfast > Protein Oatmeal",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
    "id": "257-432",
@@ -745,9 +762,9 @@
    "categories": [
     "Snacks & Breakfast",
     "Snacks & Breakfast > Protein Oatmeal",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
    "id": "149-276",
@@ -763,9 +780,9 @@
    "categories": [
     "Snacks & Breakfast",
     "Snacks & Breakfast > Breakfast & Burritos",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
    "id": "270-453",
@@ -780,9 +797,9 @@
    "description": "Oatmeal Breakfast Cookie with craisins, walnuts and chocolate chips. Gluten Free. Made fresh by The Strong Kitchen in Hamden, CT. Delivered Sunday/Monday across Connecticut with your order or pick up in Hamden. Ingredients: Oats, rice flour, casein, egg whites, oil, cinnamon, baking soda, baking powder, stevia, craisins, chocolate, walnuts, salt.",
    "categories": [
     "Snacks & Breakfast",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
    "id": "296-491",
@@ -797,9 +814,9 @@
    "description": "Double Chocolate Breakfast Cookie with Dark chocolate base and chocolate chips. Gluten Free. Made fresh by The Strong Kitchen in Hamden, CT. Delivered Sunday/Monday across Connecticut with your order or pick up in Hamden. Ingredients: Oats, rice flour, sweet potato, casein, egg whites, oil, cinnamon, baking soda, baking powder, stevia, chocolate chips, cocoa.",
    "categories": [
     "Snacks & Breakfast",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   },
   {
    "id": "368-595",
@@ -815,192 +832,178 @@
    "categories": [
     "Snacks & Breakfast",
     "Snacks & Breakfast > Breakfast & Burritos",
-    "menu-week-4"
+    "menu-week-5"
    ],
-   "week": "4"
+   "week": "5"
   }
  ],
  "planner": {
-  "week": "4",
-  "fulfillment": "Order now for fulfillment on Sunday, December 13th, Monday, December 14th",
-  "delivery": "Sunday, December 13th or Monday, December 14th",
-  "deadline": "Wednesday, December 9th",
-  "built": "2026-12-10T03:29:25+00:00",
+  "week": "5",
+  "fulfillment": "Order now for fulfillment on Sunday, December 20th, Monday, December 21st",
+  "delivery": "Sunday, December 20th or Monday, December 21st",
+  "deadline": "Wednesday, December 16th",
+  "built": "2026-12-10T05:54:36+00:00",
   "items": [
    {
-    "id": 459,
-    "name": "Balsamic Chicken Thighs",
+    "id": 390,
+    "name": "Swiss Burger",
     "kind": "meal",
     "serv": 1,
-    "with": "with Carrots and Parsley-Thyme Rice",
+    "with": "with Herb-Mustard Potatoes & Garlic Broccoli",
+    "badges": [
+     "Gluten Free"
+    ],
+    "img": "https://thestrongkitchen.com/uploads/media/products/390/featured-image/992/Swiss-Burger-Plated.jpg",
+    "sizes": [
+     {
+      "option_id": 638,
+      "name": "Fat Loss",
+      "price": 16.25,
+      "cal": 451,
+      "protein": 48
+     },
+     {
+      "option_id": 639,
+      "name": "Performance",
+      "price": 16.65,
+      "cal": 504,
+      "protein": 49
+     }
+    ]
+   },
+   {
+    "id": 388,
+    "name": "Bourbon BBQ Salmon",
+    "kind": "meal",
+    "serv": 1,
+    "with": "with Carrots, Rice and Pinto Beans",
     "badges": [
      "Gluten Free",
      "Dairy Free"
     ],
-    "img": "https://thestrongkitchen.com/uploads/media/products/459/featured-image/1009/Balsamic-Chicken-Thighs-Plated.jpg",
+    "img": "https://thestrongkitchen.com/uploads/media/products/388/featured-image/991/Bourbon-BBQ-Salmon-Plated.jpg",
     "sizes": [
      {
-      "option_id": 735,
+      "option_id": 634,
+      "name": "Fat Loss",
+      "price": 18.2,
+      "cal": 433,
+      "protein": 39
+     },
+     {
+      "option_id": 635,
+      "name": "Performance",
+      "price": 18.5,
+      "cal": 536,
+      "protein": 42
+     }
+    ]
+   },
+   {
+    "id": 387,
+    "name": "Bourbon BBQ Shredded Chicken",
+    "kind": "meal",
+    "serv": 1,
+    "with": "with Carrots, Rice and Pinto Beans",
+    "badges": [
+     "Gluten Free",
+     "Dairy Free"
+    ],
+    "img": "https://thestrongkitchen.com/uploads/media/products/387/featured-image/990/Bourbon-BBQ-Shredded-Chicken-Plated.jpg",
+    "sizes": [
+     {
+      "option_id": 631,
       "name": "Fat Loss",
       "price": 15.15,
-      "cal": 346,
+      "cal": 369,
       "protein": 36
      },
      {
-      "option_id": 736,
+      "option_id": 632,
       "name": "Performance",
       "price": 15.35,
-      "cal": 398,
-      "protein": 37
+      "cal": 468,
+      "protein": 40
      },
      {
-      "option_id": 985,
+      "option_id": 938,
       "name": "Protein Plus",
       "price": 17.15,
-      "cal": 458,
+      "cal": 455,
       "protein": 52
      }
     ]
    },
    {
-    "id": 440,
-    "name": "Sloppy Joe",
+    "id": 382,
+    "name": "Steak and Fries",
     "kind": "meal",
     "serv": 1,
-    "with": "with Sweet Potato Fries",
+    "with": "Balsamic Marinated Flat Iron, Russet Fries, Spicy Ketchup",
     "badges": [
      "Gluten Free",
      "Dairy Free"
     ],
-    "img": "https://thestrongkitchen.com/uploads/media/products/440/featured-image/1003/Sloppy-Joe-Plated.jpg",
+    "img": "https://thestrongkitchen.com/uploads/media/products/382/featured-image/986/Steak-and-Fries-Plated.jpg",
     "sizes": [
      {
-      "option_id": 707,
+      "option_id": 619,
       "name": "Fat Loss",
-      "price": 16.25,
-      "cal": 427,
-      "protein": 33
+      "price": 18.5,
+      "cal": 412,
+      "protein": 39
+     }
+    ]
+   },
+   {
+    "id": 385,
+    "name": "Firecracker Beef",
+    "kind": "meal",
+    "serv": 1,
+    "with": "with Cinnamon, Sweet Potatoes, Broccoli, Cubanelle Peppers",
+    "badges": [
+     "Gluten Free",
+     "Dairy Free"
+    ],
+    "img": "https://thestrongkitchen.com/uploads/media/products/385/featured-image/988/Firecracker-Beef-Plated.jpg",
+    "sizes": [
+     {
+      "option_id": 627,
+      "name": "Fat Loss",
+      "price": 16.45,
+      "cal": 420,
+      "protein": 39
      },
      {
-      "option_id": 986,
+      "option_id": 939,
       "name": "Protein Plus",
-      "price": 18.25,
-      "cal": 583,
-      "protein": 58
+      "price": 18.45,
+      "cal": 521,
+      "protein": 54
      }
     ]
    },
    {
-    "id": 444,
-    "name": "Roasted Salmon and Greens",
+    "id": 383,
+    "name": "Honey-Dijon Chicken",
     "kind": "meal",
     "serv": 1,
-    "with": "with Honey-Dijon Kale Salad, Pepitas and Chickpeas",
+    "with": "with Tri-Colored Peppers, Brown Rice, Side of Sauce",
     "badges": [
      "Gluten Free",
      "Dairy Free"
     ],
-    "img": "https://thestrongkitchen.com/uploads/media/products/444/featured-image/1006/Roasted-Salmon-and-Greens-Plated.jpg",
+    "img": "https://thestrongkitchen.com/uploads/media/products/383/featured-image/987/Honey-Dijon-Chicken-Plated.jpg",
     "sizes": [
      {
-      "option_id": 718,
-      "name": "Fat Loss",
-      "price": 18.15,
-      "cal": 520,
-      "protein": 47
-     }
-    ]
-   },
-   {
-    "id": 439,
-    "name": "Mongolian BBQ Shredded Beef",
-    "kind": "meal",
-    "serv": 1,
-    "with": "with Green Beans and Cornbread",
-    "badges": [
-     "Gluten Free"
-    ],
-    "img": "https://thestrongkitchen.com/uploads/media/products/439/featured-image/1002/Mongolian-BBQ-Shredded-Beef-Plated.jpg",
-    "sizes": [
-     {
-      "option_id": 706,
-      "name": "Fat Loss",
-      "price": 16.35,
-      "cal": 379,
-      "protein": 40
-     },
-     {
-      "option_id": 987,
-      "name": "Protein Plus",
-      "price": 18.35,
-      "cal": 474,
-      "protein": 57
-     }
-    ]
-   },
-   {
-    "id": 454,
-    "name": "Caesar Turkey Burger",
-    "kind": "meal",
-    "serv": 1,
-    "with": "over Thyme Russet Potatoes and Broccoli",
-    "badges": [
-     "Gluten Free",
-     "Dairy Free"
-    ],
-    "img": "https://thestrongkitchen.com/uploads/media/products/454/featured-image/1007/Caesar-Turkey-Burger-Plated.jpg",
-    "sizes": [
-     {
-      "option_id": 728,
-      "name": "Fat Loss",
-      "price": 16.25,
-      "cal": 511,
-      "protein": 53
-     }
-    ]
-   },
-   {
-    "id": 430,
-    "name": "Breaded Chicken",
-    "kind": "meal",
-    "serv": 1,
-    "with": "over Vegetable Marinara and Spirals",
-    "badges": [
-     "Gluten Free",
-     "Dairy Free"
-    ],
-    "img": "https://thestrongkitchen.com/uploads/media/products/430/featured-image/1000/Breaded-Chicken-Plated.jpg",
-    "sizes": [
-     {
-      "option_id": 695,
-      "name": "Fat Loss",
-      "price": 15.15,
-      "cal": 504,
-      "protein": 29
-     }
-    ]
-   },
-   {
-    "id": 443,
-    "name": "Teriyaki Chicken",
-    "kind": "meal",
-    "serv": 1,
-    "with": "with Coconut Rice and Pineapple Stir Fry Veggies",
-    "badges": [
-     "Gluten Free",
-     "Dairy Free"
-    ],
-    "img": "https://thestrongkitchen.com/uploads/media/products/443/featured-image/1005/Teriyaki-Chicken---Plated.jpg",
-    "sizes": [
-     {
-      "option_id": 715,
+      "option_id": 622,
       "name": "Fat Loss",
       "price": 15.75,
-      "cal": 624,
-      "protein": 57
+      "cal": 525,
+      "protein": 53
      },
      {
-      "option_id": 716,
+      "option_id": 623,
       "name": "Performance",
       "price": 15.95,
       "cal": 648,
@@ -1009,90 +1012,89 @@
     ]
    },
    {
-    "id": 441,
-    "name": "Teriyaki Shrimp",
+    "id": 386,
+    "name": "BBQ Chicken Pizza",
     "kind": "meal",
     "serv": 1,
-    "with": "with Coconut Rice and Pineapple Stir Fry Veggies",
+    "with": "with Gluten Free Crust, Mozzarella and Tangy BBQ Sauce",
     "badges": [
-     "Gluten Free",
-     "Dairy Free"
+     "Gluten Free"
     ],
-    "img": "https://thestrongkitchen.com/uploads/media/products/441/featured-image/1004/Teriyaki-Shrimp-Plated.jpg",
+    "img": "https://thestrongkitchen.com/uploads/media/products/386/featured-image/989/BBQ-Chicken-Pizza-Plated.jpg",
     "sizes": [
      {
-      "option_id": 710,
-      "name": "Fat Loss",
-      "price": 16.55,
-      "cal": 473,
-      "protein": 36
-     },
-     {
-      "option_id": 711,
-      "name": "Performance",
-      "price": 16.75,
-      "cal": 527,
-      "protein": 36
-     },
-     {
-      "option_id": 984,
-      "name": "Protein Plus",
-      "price": 18.55,
-      "cal": 529,
-      "protein": 49
+      "option_id": 630,
+      "name": "4 Slices",
+      "price": 15.15,
+      "cal": 366,
+      "protein": 24
      }
     ]
    },
    {
-    "id": 424,
-    "name": "Lemon Chicken",
+    "id": 389,
+    "name": "Maple-Tarragon Chicken",
     "kind": "meal",
     "serv": 1,
-    "with": "with Parmesan-Broccoli Rice",
+    "with": "with Verde Pasta, Sweet Potato and Peas.",
+    "badges": [
+     "Gluten Free",
+     "Dairy Free"
+    ],
+    "img": "https://thestrongkitchen.com/uploads/media/products/389/featured-image/727/Maple-Tarragon-Chicken.jpg",
+    "sizes": [
+     {
+      "option_id": 637,
+      "name": "Fat Loss",
+      "price": 15.75,
+      "cal": 518,
+      "protein": 60
+     },
+     {
+      "option_id": 936,
+      "name": "Performance",
+      "price": 16.15,
+      "cal": 568,
+      "protein": 62
+     }
+    ]
+   },
+   {
+    "id": 582,
+    "name": "Filet Mignon Tips and Cheesy Rice",
+    "kind": "meal",
+    "serv": 1,
+    "with": "with Green Beans and SK-1 Sauce",
     "badges": [
      "Gluten Free"
     ],
-    "img": "https://thestrongkitchen.com/uploads/media/products/424/featured-image/999/Lemon-Chicken-Plated.jpg",
+    "img": "https://thestrongkitchen.com/uploads/media/products/582/featured-image/737/Sirloin-Tips-and-Cheesy-Rice.jpg",
     "sizes": [
      {
-      "option_id": 685,
+      "option_id": 927,
       "name": "Fat Loss",
-      "price": 15.75,
-      "cal": 509,
-      "protein": 54
+      "price": 16.65,
+      "cal": 424,
+      "protein": 39
      },
      {
-      "option_id": 686,
+      "option_id": 928,
       "name": "Performance",
-      "price": 15.95,
-      "cal": 601,
+      "price": 16.85,
+      "cal": 478,
+      "protein": 41
+     },
+     {
+      "option_id": 937,
+      "name": "Protein Plus",
+      "price": 18.35,
+      "cal": 515,
       "protein": 56
      }
     ]
    },
    {
-    "id": 445,
-    "name": "Sweet Potato Fries",
-    "kind": "side",
-    "serv": 3,
-    "with": "Three 4oz Servings per Container",
-    "badges": [
-     "Gluten Free",
-     "Dairy Free"
-    ],
-    "img": "",
-    "sizes": [
-     {
-      "option_id": 719,
-      "name": "Side",
-      "price": 10.5,
-      "cal": 141,
-      "protein": 2
-     }
-    ]
-   },
-   {
-    "id": 446,
+    "id": 46,
     "name": "Roasted Green Beans",
     "kind": "side",
     "serv": 3,
@@ -1104,7 +1106,7 @@
     "img": "",
     "sizes": [
      {
-      "option_id": 720,
+      "option_id": 122,
       "name": "Side",
       "price": 9.5,
       "cal": 51,
@@ -1113,8 +1115,71 @@
     ]
    },
    {
-    "id": 455,
-    "name": "Mustardy Thyme Russet Potatoes",
+    "id": 404,
+    "name": "Filet Mignon Tips and SK-1 Sauce",
+    "kind": "side",
+    "serv": 2,
+    "with": "Two 4 oz Servings per Container",
+    "badges": [
+     "Gluten Free",
+     "Dairy Free"
+    ],
+    "img": "",
+    "sizes": [
+     {
+      "option_id": 656,
+      "name": "Side",
+      "price": 14.25,
+      "cal": 199,
+      "protein": 34
+     }
+    ]
+   },
+   {
+    "id": 585,
+    "name": "Balsamic Marinated Flat Iron Steak",
+    "kind": "side",
+    "serv": 1,
+    "with": "Two 6 oz Steaks per Container",
+    "badges": [
+     "Gluten Free",
+     "Dairy Free"
+    ],
+    "img": "",
+    "sizes": [
+     {
+      "option_id": 932,
+      "name": "Side",
+      "price": 19.4,
+      "cal": 303,
+      "protein": 32
+     }
+    ]
+   },
+   {
+    "id": 588,
+    "name": "Verde Pasta with Sweet Potato and Peas",
+    "kind": "side",
+    "serv": 3,
+    "with": "Three 1 cup Servings per Container",
+    "badges": [
+     "Gluten Free",
+     "Dairy Free"
+    ],
+    "img": "",
+    "sizes": [
+     {
+      "option_id": 935,
+      "name": "Side",
+      "price": 10.5,
+      "cal": 198,
+      "protein": 7
+     }
+    ]
+   },
+   {
+    "id": 394,
+    "name": "Chile-Paprika Sweet Potatoes",
     "kind": "side",
     "serv": 3,
     "with": "Three 4 oz Servings per Container",
@@ -1125,7 +1190,28 @@
     "img": "",
     "sizes": [
      {
-      "option_id": 729,
+      "option_id": 644,
+      "name": "Side",
+      "price": 9.5,
+      "cal": 197,
+      "protein": 8
+     }
+    ]
+   },
+   {
+    "id": 405,
+    "name": "Garlic Wedge Fries + Spicy Ketchup",
+    "kind": "side",
+    "serv": 3,
+    "with": "Three 4 oz Servings per Container",
+    "badges": [
+     "Gluten Free",
+     "Dairy Free"
+    ],
+    "img": "",
+    "sizes": [
+     {
+      "option_id": 657,
       "name": "Side",
       "price": 9.5,
       "cal": 147,
@@ -1134,49 +1220,70 @@
     ]
    },
    {
-    "id": 309,
-    "name": "Gluten Free Jalapeno Cornbread",
+    "id": 408,
+    "name": "Herb-Mustard Roasted Potatoes",
+    "kind": "side",
+    "serv": 3,
+    "with": "Three 4 oz Servings per Container",
+    "badges": [
+     "Gluten Free",
+     "Dairy Free"
+    ],
+    "img": "",
+    "sizes": [
+     {
+      "option_id": 660,
+      "name": "Side",
+      "price": 9.5,
+      "cal": 147,
+      "protein": 3
+     }
+    ]
+   },
+   {
+    "id": 407,
+    "name": "Garlic Broccoli",
+    "kind": "side",
+    "serv": 3,
+    "with": "Three 4 oz Servings per Container",
+    "badges": [
+     "Gluten Free",
+     "Dairy Free"
+    ],
+    "img": "",
+    "sizes": [
+     {
+      "option_id": 659,
+      "name": "Side",
+      "price": 9.5,
+      "cal": 40,
+      "protein": 3
+     }
+    ]
+   },
+   {
+    "id": 587,
+    "name": "Maple-Tarragon Chicken",
     "kind": "side",
     "serv": 2,
-    "with": "Two Servings per Container",
+    "with": "Two 6 oz Servings per Container",
     "badges": [
      "Gluten Free"
     ],
     "img": "",
     "sizes": [
      {
-      "option_id": 512,
+      "option_id": 934,
       "name": "Side",
-      "price": 8.8,
-      "cal": 109,
-      "protein": 4
+      "price": 13.79,
+      "cal": 296,
+      "protein": 53
      }
     ]
    },
    {
-    "id": 448,
-    "name": "Teriyaki Shrimp",
-    "kind": "side",
-    "serv": 2,
-    "with": "Two Servings (8 shrimp each) per Container",
-    "badges": [
-     "Gluten Free",
-     "Dairy Free"
-    ],
-    "img": "",
-    "sizes": [
-     {
-      "option_id": 722,
-      "name": "Side",
-      "price": 16.5,
-      "cal": 152,
-      "protein": 24
-     }
-    ]
-   },
-   {
-    "id": 456,
-    "name": "Turkey Burgers with Serrano Caesar",
+    "id": 392,
+    "name": "Bourbon BBQ Salmon",
     "kind": "side",
     "serv": 2,
     "with": "Two Servings per Container",
@@ -1187,146 +1294,20 @@
     "img": "",
     "sizes": [
      {
-      "option_id": 730,
+      "option_id": 642,
       "name": "Side",
-      "price": 14.6,
-      "cal": 325,
-      "protein": 43
-     }
-    ]
-   },
-   {
-    "id": 457,
-    "name": "Salt and Pepper Salmon",
-    "kind": "side",
-    "serv": 2,
-    "with": "Two Servings per Container",
-    "badges": [
-     "Gluten Free",
-     "Dairy Free"
-    ],
-    "img": "",
-    "sizes": [
-     {
-      "option_id": 731,
-      "name": "Side",
-      "price": 17.95,
-      "cal": 245,
-      "protein": 34
-     }
-    ]
-   },
-   {
-    "id": 447,
-    "name": "Teriyaki Chicken",
-    "kind": "side",
-    "serv": 2,
-    "with": "Two 6 oz Servings per Container",
-    "badges": [
-     "Gluten Free",
-     "Dairy Free"
-    ],
-    "img": "",
-    "sizes": [
-     {
-      "option_id": 721,
-      "name": "Side",
-      "price": 13.79,
-      "cal": 239,
-      "protein": 44
-     }
-    ]
-   },
-   {
-    "id": 451,
-    "name": "Lemon Chicken",
-    "kind": "side",
-    "serv": 2,
-    "with": "Two 6 oz Servings per Container",
-    "badges": [
-     "Gluten Free",
-     "Dairy Free"
-    ],
-    "img": "",
-    "sizes": [
-     {
-      "option_id": 725,
-      "name": "Side",
-      "price": 13.79,
-      "cal": 284,
-      "protein": 44
-     }
-    ]
-   },
-   {
-    "id": 461,
-    "name": "Balsamic Chicken Thighs",
-    "kind": "side",
-    "serv": 2,
-    "with": "Two 4 oz Servings per Container",
-    "badges": [
-     "Gluten Free",
-     "Dairy Free"
-    ],
-    "img": "",
-    "sizes": [
-     {
-      "option_id": 739,
-      "name": "Side",
-      "price": 11.99,
-      "cal": 207,
-      "protein": 32
-     }
-    ]
-   },
-   {
-    "id": 452,
-    "name": "Breaded Chicken",
-    "kind": "side",
-    "serv": 2,
-    "with": "Two 4 oz Servings per Container",
-    "badges": [
-     "Gluten Free",
-     "Dairy Free"
-    ],
-    "img": "",
-    "sizes": [
-     {
-      "option_id": 726,
-      "name": "Side",
-      "price": 11.99,
-      "cal": 283,
-      "protein": 23
-     }
-    ]
-   },
-   {
-    "id": 567,
-    "name": "Mongolian BBQ Shredded Beef",
-    "kind": "side",
-    "serv": 2,
-    "with": "Two 4 oz Servings per Container",
-    "badges": [
-     "Gluten Free",
-     "Dairy Free"
-    ],
-    "img": "",
-    "sizes": [
-     {
-      "option_id": 910,
-      "name": "Side",
-      "price": 12.99,
-      "cal": 248,
+      "price": 18.0,
+      "cal": 260,
       "protein": 37
      }
     ]
    },
    {
-    "id": 450,
-    "name": "Pineapple Stir-Fry Rice",
+    "id": 395,
+    "name": "Rice and Pinto Beans",
     "kind": "side",
     "serv": 3,
-    "with": "Three one cup Servings per Container",
+    "with": "Three 1 Cup Servings per Container",
     "badges": [
      "Gluten Free",
      "Dairy Free"
@@ -1334,16 +1315,37 @@
     "img": "",
     "sizes": [
      {
-      "option_id": 724,
+      "option_id": 645,
       "name": "Side",
       "price": 9.5,
-      "cal": 217,
-      "protein": 5
+      "cal": 87,
+      "protein": 9
      }
     ]
    },
    {
-    "id": 335,
+    "id": 393,
+    "name": "Bourbon BBQ Shredded Chicken",
+    "kind": "side",
+    "serv": 2,
+    "with": "Two 4 oz Servings per Container",
+    "badges": [
+     "Gluten Free",
+     "Dairy Free"
+    ],
+    "img": "",
+    "sizes": [
+     {
+      "option_id": 643,
+      "name": "Side",
+      "price": 11.99,
+      "cal": 228,
+      "protein": 32
+     }
+    ]
+   },
+   {
+    "id": 396,
     "name": "Honey Roasted Carrots",
     "kind": "side",
     "serv": 3,
@@ -1355,7 +1357,7 @@
     "img": "",
     "sizes": [
      {
-      "option_id": 550,
+      "option_id": 646,
       "name": "Side",
       "price": 9.5,
       "cal": 108,
@@ -1364,8 +1366,28 @@
     ]
    },
    {
-    "id": 449,
-    "name": "Parmesan Broccoli Rice",
+    "id": 406,
+    "name": "Swiss Turkey Burgers",
+    "kind": "side",
+    "serv": 2,
+    "with": "Two Servings per Container",
+    "badges": [
+     "Gluten Free"
+    ],
+    "img": "",
+    "sizes": [
+     {
+      "option_id": 658,
+      "name": "Side",
+      "price": 14.6,
+      "cal": 388,
+      "protein": 50
+     }
+    ]
+   },
+   {
+    "id": 583,
+    "name": "Cheesy Rice",
     "kind": "side",
     "serv": 3,
     "with": "Three one cup Servings per Container",
@@ -1375,7 +1397,7 @@
     "img": "",
     "sizes": [
      {
-      "option_id": 723,
+      "option_id": 929,
       "name": "Side",
       "price": 9.5,
       "cal": 181,
@@ -1384,8 +1406,29 @@
     ]
    },
    {
-    "id": 462,
-    "name": "Parsley-Thyme Brown Rice",
+    "id": 397,
+    "name": "Beef, Broccoli & Peppers",
+    "kind": "side",
+    "serv": 2,
+    "with": "Two 1-Cup Servings per Container",
+    "badges": [
+     "Gluten Free",
+     "Dairy Free"
+    ],
+    "img": "",
+    "sizes": [
+     {
+      "option_id": 647,
+      "name": "Side",
+      "price": 13.09,
+      "cal": 255,
+      "protein": 35
+     }
+    ]
+   },
+   {
+    "id": 402,
+    "name": "Brown Rice and Peppers",
     "kind": "side",
     "serv": 3,
     "with": "Three one cup Servings per Container",
@@ -1396,7 +1439,7 @@
     "img": "",
     "sizes": [
      {
-      "option_id": 740,
+      "option_id": 652,
       "name": "Side",
       "price": 9.5,
       "cal": 209,
@@ -1405,11 +1448,11 @@
     ]
    },
    {
-    "id": 626,
-    "name": "Vegetable Marinara and Spiral Pasta",
+    "id": 401,
+    "name": "Honey-Dijon Chicken",
     "kind": "side",
-    "serv": 3,
-    "with": "Three 1 cup Servings per Container",
+    "serv": 2,
+    "with": "Two 6oz Servings per Container",
     "badges": [
      "Gluten Free",
      "Dairy Free"
@@ -1417,11 +1460,11 @@
     "img": "",
     "sizes": [
      {
-      "option_id": 1030,
+      "option_id": 651,
       "name": "Side",
-      "price": 10.5,
-      "cal": 150,
-      "protein": 4
+      "price": 13.79,
+      "cal": 275,
+      "protein": 47
      }
     ]
    },
