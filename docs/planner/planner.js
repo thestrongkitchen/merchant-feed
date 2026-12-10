@@ -1944,7 +1944,7 @@
     btn = el("button", "sk-menus-filter tskp-plan-btn");
     btn.type = "button";
     btn.setAttribute("aria-haspopup", "dialog");
-    btn.innerHTML = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5 1v4M11 1v4"/></svg>' + (q30() && !signedIn() ? head30() : "New? Start Here");   // Luke 11/30; 12/1: the old popup's words
+    btn.innerHTML = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5 1v4M11 1v4"/></svg>' + (q30() && !signedIn() ? (nyOn() ? "New year, no cooking: 30% off" : head30()) : "New? Start Here");   // Luke 11/30; 12/1: the old popup's words
     btn.style.cssText = "display:inline-flex;align-items:center;flex-direction:row;background:#d9b46f;color:#2b230f;border-color:#d9b46f;font-weight:800;cursor:pointer";
     btn.addEventListener("click", function () { setEntry("menubtn"); open(); });
     if (nav) nav.insertBefore(btn, nav.firstChild);   // first in the row so phones see it without scrolling sideways. Luke 11/30: button back in the All / Meals / Sides / Snacks row as "New? Start Here" (11/25 had removed it)
