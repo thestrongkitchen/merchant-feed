@@ -191,7 +191,9 @@
   var onCart = path === "/cart", onCheckout = path === "/checkout";
   // landing pages: a big "Build my week" card at the top of the content, where the old code form sat (Luke 11/18)
   var onLanding = path === "/where-we-deliver" || /^\/lp\/meal-prep-delivery-[a-z0-9-]+$/.test(path);
-  if (!onMenu && !onSuccess && !onCart && !onCheckout && !onLanding) return;
+  // home page: a holiday button in the hero, beside View Menu / Login (Luke 12/11: "a button next to the menu/login ON the hero")
+  var onHome = path === "/";
+  if (!onMenu && !onSuccess && !onCart && !onCheckout && !onLanding && !onHome) return;
 
   // Soft launch: only a browser that has opened a page with ?planner=preview sees the planner (remembered on that
   // device; ?planner=off forgets it). Set PREVIEW_ONLY to false to show it to everyone.
@@ -216,6 +218,35 @@
     clearTimeout(n._t); if (ms) n._t = setTimeout(function () { n.style.display = "none"; }, ms);
   }
   if (onMenu) note("Build Your Week preview: on. Loading this week's menu…");
+
+  // ------------------------------------------------------------------ home page: the hero button
+  // Red button with gold trim and snowflakes, first in the hero's button row. New visitors only (same test as the landing
+  // card); the click opens the 4 questions on /menus (tsksrc=hero, so GA4 splits it out). No extra text (Luke 12/11).
+  // Wording follows head30(): the New Year line from Dec 26 to Jan 31. On a narrow phone the snowflakes drop if it won't fit.
+  if (onHome) {
+    var runHero = function () {
+      var row = document.querySelector(".sk-hero__actions");
+      if (!row || document.getElementById("tskp-herobtn")) return;
+      checkKnown().then(function (known) {
+        if (known || viaReorder || !q30() || document.getElementById("tskp-herobtn")) return;
+        var label = nyOn() ? "New year, no cooking: 30% off" : head30();
+        var flake = '<span aria-hidden="true" style="color:#f3dfa8">\u2744</span>';
+        var a = document.createElement("a");
+        a.id = "tskp-herobtn";
+        a.className = "sk-btn sk-btn--lg";
+        a.href = "/menus?tskopen=1&tsksrc=hero";
+        a.innerHTML = flake + "&nbsp; " + esc(label) + " &nbsp;" + flake;
+        a.style.cssText = "background:#a33a2c !important;color:#fff !important;border:2px solid #d9b46f !important;font-weight:800 !important;" +
+          "display:inline-flex !important;justify-content:center !important;align-items:center !important;white-space:nowrap !important;" +
+          "padding-left:18px !important;padding-right:18px !important;box-shadow:0 0 0 3px rgba(217,180,111,.35),0 6px 16px rgba(0,0,0,.3)";
+        row.insertBefore(a, row.firstChild);
+        if (a.getBoundingClientRect().right > (window.innerWidth || document.documentElement.clientWidth) - 4) a.textContent = label;
+        try { (window.dataLayer = window.dataLayer || []).push({ event: "skf_hero_shown", skf_form: "home-hero" }); } catch (e) { /* fine */ }
+      });
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", runHero); else runHero();
+    return;
+  }
 
   // ------------------------------------------------------------------ landing pages: the top card
   if (onLanding) {
