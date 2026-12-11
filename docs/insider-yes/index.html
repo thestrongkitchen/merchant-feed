@@ -43,7 +43,7 @@
       <h1>One more tap and you're in</h1>
       <div class="terms">
         <p><b>I'll enroll you on Thursday, December 24.</b></p>
-        <p id="price">$49 every 4 weeks. Your first charge goes through that day.</p>
+        <p id="price">$49 a month. Your first charge goes through that day.</p>
         <p>Your first Insider order is the one delivered Sunday, January 3 or Monday, January 4.</p>
         <p>Pause or cancel anytime from your account.</p>
       </div>
@@ -72,8 +72,8 @@
 </div>
 <script>
   var PLANS = {
-    yes:  {answer: "yes",      name: "SK Insider",  price: 49, line: "$49 every 4 weeks. Your first charge goes through that day."},
-    plus: {answer: "yes_plus", name: "SK Insider+", price: 59, line: "$59 every 4 weeks, with half-price delivery. Your first charge goes through that day."}
+    yes:  {answer: "yes",      name: "SK Insider",  price: 49, line: "$49 a month. Your first charge goes through that day."},
+    plus: {answer: "yes_plus", name: "SK Insider+", price: 59, line: "$59 a month, with half-price delivery. Your first charge goes through that day."}
   };
   var a = (new URLSearchParams(location.search).get("a") || "").toLowerCase();
   function show(id) {
@@ -87,7 +87,7 @@
     document.getElementById("confirm").addEventListener("click", function () {
       this.disabled = true;
       klaviyo.track("Insider Consent", {answer: pl.answer, plan: pl.name, price: pl.price,
-        terms: "Enroll in " + pl.name + " on 2026-12-24 at $" + pl.price + ", renewing every 4 weeks until paused or cancelled from the account. First Insider order delivered 2027-01-03 or 2027-01-04.",
+        terms: "Enroll in " + pl.name + " on 2026-12-24 at $" + pl.price + " a month, renewing monthly until paused or cancelled from the account. First Insider order delivered 2027-01-03 or 2027-01-04.",
         page: "insider-yes"});
       show("yes");
     });
