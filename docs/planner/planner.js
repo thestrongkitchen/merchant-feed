@@ -222,14 +222,14 @@
   // ------------------------------------------------------------------ home page: the hero button
   // Red button with gold trim and snowflakes, first in the hero's button row. New visitors only (same test as the landing
   // card); the click opens the 4 questions on /menus (tsksrc=hero, so GA4 splits it out). No extra text (Luke 12/11).
-  // Wording follows head30(): the New Year line from Dec 26 to Jan 31. On a narrow phone the snowflakes drop if it won't fit.
+  // On a narrow phone the snowflakes drop if the label won't fit.
   if (onHome) {
     var runHero = function () {
       var row = document.querySelector(".sk-hero__actions");
       if (!row || document.getElementById("tskp-herobtn")) return;
       checkKnown().then(function (known) {
         if (known || viaReorder || !q30() || document.getElementById("tskp-herobtn")) return;
-        var label = nyOn() ? "New year, no cooking: 30% off" : head30();
+        var label = "Need to eat healthy? 30% off";   // Luke 12/11 wording, all season (no New Year swap on this button)
         var flake = '<span aria-hidden="true" style="color:#f3dfa8">\u2744</span>';
         var a = document.createElement("a");
         a.id = "tskp-herobtn";
