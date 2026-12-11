@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SK Insider - The Strong Kitchen</title>
+<!-- SK Insider consent page (Luke 2026-12-11). The consent email's buttons land here with ?a=yes or ?a=no.
+     Klaviyo's own tracking identifies who answered (from the email link), so no personal data is in the URL or this
+     page. "Yes" needs a second tap (Confirm), because email security scanners open every link in a message.
+     The answer is saved as an "Insider Consent" event on their own profile. No profile properties are written. -->
+<style>
+  :root { --green:#3a7d44; --dark:#242E1F; --bg:#f5f5f0; --line:#e0e0da; --gold:#C8A951; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); font-family:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif; color:#222; }
+  .wrap { max-width:520px; margin:0 auto; padding:16px; }
+  .top { background:var(--dark); border-radius:12px 12px 0 0; padding:16px 20px; }
+  .top img { display:block; width:150px; max-width:60%; height:auto; }
+  .card { background:#fff; border:1px solid var(--line); border-top:0; border-radius:0 0 12px 12px; padding:24px 20px 26px; }
+  .kicker { font-size:13px; font-weight:800; letter-spacing:2px; color:#a88a35; margin:0 0 6px; }
+  h1 { font-size:26px; margin:0 0 10px; color:var(--dark); line-height:1.2; }
+  p { font-size:16px; line-height:1.55; margin:0 0 14px; }
+  .terms { background:#faf6ea; border:1px solid #e8dcb4; border-radius:10px; padding:14px 16px; margin:0 0 16px; }
+  .terms p { margin:0 0 6px; font-size:15px; }
+  .terms p:last-child { margin:0; }
+  button { width:100%; background:var(--green); color:#fff; border:0; border-radius:8px; padding:15px 20px; font:inherit; font-size:17px; font-weight:800; cursor:pointer; }
+  button:disabled { opacity:.6; cursor:default; }
+  .sig { font-size:14px; color:#666; margin-top:16px; }
+  .hide { display:none; }
+</style>
+<script>
+  !function(){if(!window.klaviyo){window._klOnsite=window._klOnsite||[];try{window.klaviyo=new Proxy({},{get:function(n,i){return"push"===i?function(){var n;(n=window._klOnsite).push.apply(n,arguments)}:function(){for(var n=arguments.length,o=new Array(n),w=0;w<n;w++)o[w]=arguments[w];var t="function"==typeof o[o.length-1]?o.pop():void 0,e=new Promise((function(n){window._klOnsite.push([i].concat(o,[function(i){t&&t(i),n(i)}]))}));return e}}})}catch(n){window.klaviyo=window.klaviyo||[],window.klaviyo.push=function(){var n;(n=window._klOnsite).push.apply(n,arguments)}}}}();
+</script>
+<script async src="https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=RHx7TH"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><img src="https://thestrongkitchen.github.io/merchant-feed/img/tsk-logo-bar.png" alt="The Strong Kitchen"></div>
+  <div class="card">
+
+    <div id="ask" class="hide">
+      <p class="kicker">SK INSIDER</p>
+      <h1>One more tap and you're in</h1>
+      <div class="terms">
+        <p><b>I'll enroll you on Thursday, December 24.</b></p>
+        <p>$49 every 4 weeks. Your first charge goes through that day.</p>
+        <p>Your first Insider order is the one delivered Sunday, January 3 or Monday, January 4.</p>
+        <p>Pause or cancel anytime from your account.</p>
+      </div>
+      <button id="confirm" type="button">Confirm: enroll me in SK Insider</button>
+    </div>
+
+    <div id="yes" class="hide">
+      <p class="kicker">SK INSIDER</p>
+      <h1>You're in.</h1>
+      <p>I'll enroll you on Thursday, December 24, and your first Insider order arrives January 3 or 4 with your Little Rabbit treats and a bottle of Firecracker.</p>
+      <p>Questions? Just reply to the email. It comes straight to me.</p>
+    </div>
+
+    <div id="no" class="hide">
+      <h1>No problem.</h1>
+      <p>Thanks for letting me know. If you change your mind, just reply to the email and I'll save you a spot.</p>
+    </div>
+
+    <div id="none">
+      <h1>SK Insider</h1>
+      <p>Please use the buttons in the email I sent you.</p>
+    </div>
+
+    <div class="sig">&mdash; Luke</div>
+  </div>
+</div>
+<script>
+  var TERMS = "Enroll in SK Insider on 2026-12-24 at $49, renewing every 4 weeks until paused or cancelled from the account. First Insider order delivered 2027-01-03 or 2027-01-04.";
+  var a = (new URLSearchParams(location.search).get("a") || "").toLowerCase();
+  function show(id) {
+    ["ask", "yes", "no", "none"].forEach(function (x) { document.getElementById(x).classList.toggle("hide", x !== id); });
+  }
+  if (a === "yes") {
+    show("ask");
+    document.getElementById("confirm").addEventListener("click", function () {
+      this.disabled = true;
+      klaviyo.track("Insider Consent", {answer: "yes", terms: TERMS, page: "insider-yes"});
+      show("yes");
+    });
+  } else if (a === "no") {
+    klaviyo.track("Insider Consent", {answer: "no", page: "insider-yes"});
+    show("no");
+  }
+</script>
+</body>
+</html>
