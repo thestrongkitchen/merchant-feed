@@ -94,8 +94,8 @@ def first_delivery_date(fulfill: str, today=None):
 # had on a menu before counts as new for the menu where it first shows up. History of every meal id
 # and the first delivery date it was on the menu: docs/planner/meal_first_seen.json (seeded 12/12 from
 # the feed's git history since 9/3, i.e. the whole rotation). Ids and dates only, no customer data.
-# AUTO_NEW_MEALS = False is the dry run: detections go in feed_report.md only, not into the emails.
-AUTO_NEW_MEALS = False
+# AUTO_NEW_MEALS = False would be the dry run: detections go in feed_report.md only, not into the emails.
+AUTO_NEW_MEALS = True   # switched on by Luke 12/12
 
 
 def new_meals_for(fulfill: str, planner: list, items: list, seen: dict | None = None):
