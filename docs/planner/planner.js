@@ -1183,7 +1183,7 @@
     else if (persona() && at === "lead") body = '<span class="qkick">Your plan is ready</span>' +
       lukeSays("Your week is built. Where should I send it?") +
       "<h3>Where should I send your plan?</h3><p>Your email also unlocks your first-order savings: up to 20% off, free delivery and your free gift.</p>" +
-      '<label class="sul"><input id="qEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" value="' + esc(V2.pending || "") + '"></label>' +
+      '<label class="sul"><input id="qEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" value="' + esc(V2.draft || V2.pending || "") + '"></label>' +
       '<p class="qerr" id="qErr" hidden>That email doesn&#39;t look right.</p>' +
       '<button class="qnext" data-q="v2lead">Show my plan →</button>' +
       '<button class="qlink" data-q="leadskip" style="color:var(--muted);font-size:13px">No thanks, show my plan</button>' +
@@ -1204,7 +1204,7 @@
     else if (at === "email") body = '<span class="qkick">Your plan</span>' + lukeSays(v2Recap()) +
       "<h3>Where should I send your plan?</h3><p>" + esc(Q2.emailSub) + "</p>" +
       '<label class="sul"><span>First name</span><input id="qName" type="text" autocomplete="given-name" value="' + esc(V2.name || "") + '"></label>' +
-      '<label class="sul"><span>Email</span><input id="qEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" value="' + esc(V2.pending || "") + '"></label>' +
+      '<label class="sul"><span>Email</span><input id="qEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" value="' + esc(V2.draft || V2.pending || "") + '"></label>' +
       '<p class="qerr" id="qErr" hidden>That email doesn&#39;t look right.</p>' +
       '<button class="qnext" data-q="v2email">Build my plan</button><button class="qlink" data-q="next">Skip for now</button>' +
       (OFFER.KLAVIYO_LOCKIN ? '<p class="qnote">You&#39;ll get emails from The Strong Kitchen. Unsubscribe anytime.</p>' : "");
@@ -1236,7 +1236,7 @@
           '<button class="qnext" data-q="seeweek"' + (pack() && !V2.gift ? " disabled" : "") + ">" + (V2.own ? "Go pick my meals →" : "See my week →") + "</button>"
         : '<span class="qkick">Your week is ready</span><h3>Here&rsquo;s your code.</h3>' +
           "<p>Enter your email and your code shows right here. We&rsquo;ll email it to you too.</p>" +
-          '<label class="sul"><input id="qEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" value="' + esc(V2.pending || "") + '"></label>' +
+          '<label class="sul"><input id="qEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" value="' + esc(V2.draft || V2.pending || "") + '"></label>' +
           '<p class="qerr" id="qErr" hidden>That email doesn&#39;t look right.</p>' +
           '<button class="qnext" data-q="v2code">Show me the code →</button>' +
           '<p class="qnote">New customers only. You&#39;ll get emails from The Strong Kitchen. Unsubscribe anytime.</p>';
@@ -1368,7 +1368,7 @@
     if (!V2.gift) V2.gift = "bites";
     return "<h3>" + esc(head30()) + "</h3><p>Enter your zip and email and your code shows right here. You can order today.</p>" +
       '<label class="sul"><span>Zip code</span><input id="qZip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="5-digit zip" value="' + esc(V2.zip || "") + '"></label>' +
-      '<label class="sul"><span>Email</span><input id="qEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" value="' + esc(V2.pending || "") + '"></label>' +
+      '<label class="sul"><span>Email</span><input id="qEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" value="' + esc(V2.draft || V2.pending || "") + '"></label>' +
       '<p class="qerr" id="qErr" hidden>That email doesn&#39;t look right.</p>' +
       giftPick() +
       '<button class="qnext" data-q="v2lead30">Show me the code →</button>' +
@@ -1552,7 +1552,7 @@
     if (a === "q30zipback") { V2.at = "lead30"; return drawQuizV2(); }
     if (a === "v2lead30") {
       var zf = $(R, "#qZip"), z3 = (zf ? zf.value : "").replace(/[^0-9]/g, "").slice(0, 5);
-      V2.zip = z3; V2.pending = $(R, "#qEmail").value;
+      V2.zip = z3; V2.draft = $(R, "#qEmail").value;   // a draft only: nothing is sent until the zip passes and they press the button (12/12 fix)
       if (z3.length !== 5) { var ze = $(R, "#qErr"); ze.textContent = "Enter your 5-digit zip so we only send you what we actually deliver."; ze.hidden = false; zf.focus(); return; }
       if (z3.indexOf("06") !== 0) { track("outside_ct"); V2.at = "outside30"; return drawQuizV2(); }
       var l3 = $(R, "#qEmail").value.trim();
@@ -1585,7 +1585,7 @@
       return afterPlan(V2.codeFor);
     }
     if (a === "gift") {
-      var qe0 = $(R, "#qEmail"); if (qe0) V2.pending = qe0.value; var qz0 = $(R, "#qZip"); if (qz0) V2.zip = qz0.value;   // keep a half-typed email when the gift redraws the screen
+      var qe0 = $(R, "#qEmail"); if (qe0) V2.draft = qe0.value; var qz0 = $(R, "#qZip"); if (qz0) V2.zip = qz0.value;   // keep a half-typed email when the gift redraws the screen
       V2.gift = b.dataset.v; track("gift_" + V2.gift);
       var go = getOffer(); if (go) { go.gift = V2.gift; if (V2.codeFor) go.pack = V2.codeFor; setOffer(go); }
       if (V2.at === "gift") { V2.giftEarly = true; return v2Go(1); }
@@ -2639,7 +2639,7 @@
     }
     var body = { data: { type: "subscription", attributes: { custom_source: "Build Your Week planner",
       profile: { data: { type: "profile", attributes: (function () { var at = first ? { email: email, first_name: first, properties: props } : { email: email, properties: props };
-        if (typeof V2 !== "undefined" && V2.zip) { props.zip_code = V2.zip; props.is_connecticut = true; at.location = { zip: V2.zip, country: "US" }; } return at; })() } } },
+        if (typeof V2 !== "undefined" && /^06\d{3}$/.test(V2.zip || "")) { props.zip_code = V2.zip; props.is_connecticut = true; at.location = { zip: V2.zip, country: "US" }; } /* CT zips only (12/12 fix: a PA zip was saved as CT) */ return at; })() } } },
       relationships: { list: { data: { type: "list", id: OFFER.LIST } } } } };
     try {
       fetch("https://a.klaviyo.com/client/subscriptions/?company_id=" + OFFER.COMPANY, {
