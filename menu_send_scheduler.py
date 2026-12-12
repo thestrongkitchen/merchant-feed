@@ -222,6 +222,39 @@ def main():
     return schedule(d["data"]["id"], new_name, cfg, when, cutoff, now, go)
 
 
+NEW_MEALS_MARK = "<!-- TSK new-meals block -->"
+
+
+def ensure_new_meals_block(cid):
+    """Luke 12/12: the menu emails carry a "New on the menu" block, filled from the feed's new_meals
+    (empty most weeks, so it stays hidden). Older campaigns being copied don't have it yet: add it
+    to this campaign's own template copy, as the top section. Never blocks the send."""
+    try:
+        block = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "email_blocks", "new_meals.html"),
+                     encoding="utf-8").read().strip()
+        msg = call("GET", "/campaigns/%s/campaign-messages" % cid)["data"][0]["id"]
+        tpl = call("GET", "/campaign-messages/%s/template" % msg)["data"]
+        html = tpl["attributes"]["html"]
+        if NEW_MEALS_MARK in html:
+            print("New-meals block: already in the template.")
+            return
+        # Luke 12/12: top section, just under the header bar (above "This week's menu").
+        tr = html.find("{% if feeds.TSK_MENU.delivery %}<tr>")
+        if tr < 0:   # fallback: just above the dish grid
+            loop = html.find("{% for item in feeds.TSK_MENU.meals %}")
+            td = html.rfind('<td class="inner-pad-34"', 0, loop) if loop >= 0 else -1
+            tr = html.rfind("<tr>", 0, td) if td >= 0 else -1
+        if tr < 0:
+            print("WARNING: new-meals block not added (no place for it found in the template).")
+            return
+        html = html[:tr] + block + "\n" + html[tr:]
+        call("PATCH", "/templates/%s" % tpl["id"],
+             {"data": {"type": "template", "id": tpl["id"], "attributes": {"html": html}}})
+        print("New-meals block: added to template %s." % tpl["id"])
+    except SystemExit as e:
+        print("WARNING: new-meals block not added (%s). Sending without it." % e)
+
+
 def menu_ready(day, today, when, now, wait):
     """Never send an out-of-date menu. If the feed is stale, stand down and let a later run retry;
     within an hour of send time, stop and ask for a human instead."""
@@ -250,6 +283,7 @@ def schedule(cid, name, cfg, when, cutoff, now, go):
     if not go:
         print("DRY RUN: nothing changed in Klaviyo.")
         return
+    ensure_new_meals_block(cid)
     call("PATCH", "/campaigns/%s" % cid, {"data": {"type": "campaign", "id": cid, "attributes": attrs}})
     call("POST", "/campaign-send-jobs", {"data": {"type": "campaign-send-job", "id": cid}})
     # Klaviyo schedules asynchronously; right after the send job the status can still be a

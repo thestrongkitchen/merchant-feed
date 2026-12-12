@@ -1,0 +1,19 @@
+<!-- TSK new-meals block -->{% if feeds.TSK_MENU.new_meals %}<tr>
+<td class="inner-pad" style="padding:28px 20px 0 20px;font-family:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;">
+<table cellpadding="0" cellspacing="0" role="presentation" width="100%" style="border:2px solid #C8A951;border-radius:10px;background-color:#fbf8ef;"><tr>
+<td style="padding:20px 20px 6px 20px;">
+<div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#3a7d44;font-weight:700;">New on the menu</div>
+<div class="hl" style="font-size:21px;font-weight:700;color:#242E1F;line-height:1.3;margin-top:4px;">{% if feeds.TSK_MENU.new_meals|length > 1 %}First time on our menu this week{% else %}{{ feeds.TSK_MENU.new_meals.0.name }} makes its debut{% endif %}</div>
+</td></tr>
+{% for n in feeds.TSK_MENU.new_meals %}<tr>
+<td style="padding:14px 20px 18px 20px;">
+<a href="{{ n.link }}?utm_source=klaviyo&amp;utm_medium=email&amp;utm_campaign=weekly-menu&amp;utm_content=new-meal" style="text-decoration:none;color:#000000;">
+<img alt="{{ n.name }}" src="{{ n.img }}" width="516" style="display:block;width:516px;max-width:100%;height:auto;border-radius:8px;background:#eeeeee;"/>
+<div style="font-size:18px;font-weight:700;color:#242E1F;padding:12px 0 2px 0;">{{ n.name }}</div>
+{% if n.with %}<div style="font-size:14px;color:#444444;line-height:1.5;">{{ n.with }}</div>{% endif %}
+<div style="font-size:14px;color:#3a7d44;font-weight:600;padding-top:4px;">{{ n.cal }} cal &middot; {{ n.protein }} g protein &middot; from ${{ n.price }}</div>
+</a>
+</td></tr>{% endfor %}
+</table>
+</td>
+</tr>{% endif %}<!-- /TSK new-meals block -->

@@ -58,6 +58,56 @@ GPC_SAUCE = "Food, Beverages & Tobacco > Food Items > Condiments & Sauces"
 GPC_SNACK = "Food, Beverages & Tobacco > Food Items > Snack Foods"
 GPC_CEREAL = "Food, Beverages & Tobacco > Food Items > Grains, Rice & Cereal > Cereal & Granola"
 
+# New-meal launches (Luke 12/12): product id -> the first delivery Sunday it is on the menu.
+# The weekly menu emails show a "New this week" block only for the menu whose first delivery
+# day matches, so the block switches itself on and off. Add new launches here.
+import datetime as _dtm
+NEW_MEAL_DEBUTS = {
+    629: _dtm.date(2027, 1, 10),   # Farmhouse Burger (Week 7)
+    630: _dtm.date(2027, 1, 17),   # Cheddar Burger (Week 8)
+    637: _dtm.date(2027, 1, 17),   # Lomo Saltado Steak (Week 8)
+    638: _dtm.date(2027, 1, 17),   # Lomo Saltado Chicken (Week 8)
+}
+# Optional better photo for the email block (else the site's product photo)
+NEW_MEAL_PHOTOS = {
+    629: "https://thestrongkitchen.github.io/merchant-feed/treat-pics/farmhouse-burger-plated.jpg",
+    630: "https://thestrongkitchen.github.io/merchant-feed/treat-pics/cheddar-burger-plated.jpg",
+}
+
+
+def first_delivery_date(fulfill: str, today=None):
+    """First date named in the site's fulfillment line, as a date (None if unreadable)."""
+    today = today or _dtm.date.today()
+    m = re.search(r"(?:Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday),\s+([A-Z][a-z]+)\s+(\d{1,2})", fulfill or "")
+    if not m:
+        return None
+    try:
+        d = _dtm.datetime.strptime(f"{m.group(1)} {int(m.group(2))} {today.year}", "%B %d %Y").date()
+    except ValueError:
+        return None
+    if d < today - _dtm.timedelta(days=60):   # Dec build, Jan delivery
+        d = d.replace(year=d.year + 1)
+    return d
+
+
+def new_meals_for(fulfill: str, planner: list, items: list) -> list:
+    """Dishes making their debut on this menu, for the email's "New this week" block."""
+    first = first_delivery_date(fulfill)
+    out = []
+    for pid, debut in NEW_MEAL_DEBUTS.items():
+        if first != debut:
+            continue
+        pi = next((x for x in planner if x and x.get("id") == pid), None)
+        if not pi or not pi.get("sizes"):
+            continue   # not on the live menu: leave it out rather than show a dead link
+        size = next((z for z in pi["sizes"] if z["name"] == "Fat Loss"), pi["sizes"][0])
+        site_img = next((it["image_link"] for it in items if it["group"] == str(pid) or it["id"] == str(pid)), "")
+        out.append({"id": pid, "name": pi["name"], "with": pi.get("with", ""),
+                    "img": NEW_MEAL_PHOTOS.get(pid) or site_img or pi.get("img", ""),
+                    "link": f"{BASE}/products/{pid}", "price": f"{size['price']:.2f}",
+                    "cal": size["cal"], "protein": size["protein"]})
+    return out
+
 
 # --------------------------------------------------------------------------- http
 def fetch(url: str, retries: int = 3) -> str:
@@ -428,9 +478,11 @@ def build(out_dir: Path) -> int:
     if m:
         post_url = f"{BASE}/blog/post/whats-on-the-menu-new-haven-county-{m.group(1).lower()}-{int(m.group(2))}"
     # planner data rides along in products.json: the scheduled jobs already commit that file
+    new_meals = new_meals_for(fulfill, planner, items)
     planner_doc = {"week": week or "", "fulfillment": fulfill, **fd, "built": t0.isoformat(timespec="seconds"), "items": planner}
     (out_dir / "products.json").write_text(
         _json.dumps({"week": week or "", "fulfillment": fulfill, **fd, "post_url": post_url,
+                     "new_meals": new_meals,
                      "items": items, "meals": meals, "extras": extras, "planner": planner_doc},
                     ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8")
