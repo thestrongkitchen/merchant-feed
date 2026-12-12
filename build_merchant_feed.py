@@ -90,23 +90,43 @@ def first_delivery_date(fulfill: str, today=None):
     return d
 
 
-def new_meals_for(fulfill: str, planner: list, items: list) -> list:
-    """Dishes making their debut on this menu, for the email's "New this week" block."""
+# Automatic detection (Luke 12/12: "whenever new menu items arrive"): a meal id the feed has never
+# had on a menu before counts as new for the menu where it first shows up. History of every meal id
+# and the first delivery date it was on the menu: docs/planner/meal_first_seen.json (seeded 12/12 from
+# the feed's git history since 9/3, i.e. the whole rotation). Ids and dates only, no customer data.
+# AUTO_NEW_MEALS = False is the dry run: detections go in feed_report.md only, not into the emails.
+AUTO_NEW_MEALS = False
+
+
+def new_meals_for(fulfill: str, planner: list, items: list, seen: dict | None = None):
+    """Dishes making their debut on this menu, for the emails' "New on the menu" block.
+    Returns (new_meals, auto_detected_names). Updates `seen` in place with first-time meal ids."""
     first = first_delivery_date(fulfill)
-    out = []
-    for pid, debut in NEW_MEAL_DEBUTS.items():
-        if first != debut:
-            continue
+    auto, out = [], []
+    if seen is not None and first:
+        for pi in planner:
+            if not pi or pi.get("kind") != "meal":
+                continue
+            e = seen.setdefault(str(pi["id"]), {"name": pi["name"], "first": first.isoformat()})
+            if e["first"] == first.isoformat():
+                auto.append(pi["id"])
+    wanted = [pid for pid, debut in NEW_MEAL_DEBUTS.items() if first == debut]
+    if AUTO_NEW_MEALS:
+        wanted += [pid for pid in auto if pid not in wanted]
+    for pid in wanted:
         pi = next((x for x in planner if x and x.get("id") == pid), None)
         if not pi or not pi.get("sizes"):
             continue   # not on the live menu: leave it out rather than show a dead link
         size = next((z for z in pi["sizes"] if z["name"] == "Fat Loss"), pi["sizes"][0])
         site_img = next((it["image_link"] for it in items if it["group"] == str(pid) or it["id"] == str(pid)), "")
-        out.append({"id": pid, "name": pi["name"], "with": pi.get("with", ""),
-                    "img": NEW_MEAL_PHOTOS.get(pid) or site_img or pi.get("img", ""),
+        img = NEW_MEAL_PHOTOS.get(pid) or site_img
+        if not img:
+            continue   # no real photo yet; the block needs one
+        out.append({"id": pid, "name": pi["name"], "with": pi.get("with", ""), "img": img,
                     "link": f"{BASE}/products/{pid}", "price": f"{size['price']:.2f}",
                     "cal": size["cal"], "protein": size["protein"]})
-    return out
+    names = [next((x["name"] for x in planner if x and x.get("id") == pid), str(pid)) for pid in auto]
+    return out, names
 
 
 # --------------------------------------------------------------------------- http
@@ -478,7 +498,14 @@ def build(out_dir: Path) -> int:
     if m:
         post_url = f"{BASE}/blog/post/whats-on-the-menu-new-haven-county-{m.group(1).lower()}-{int(m.group(2))}"
     # planner data rides along in products.json: the scheduled jobs already commit that file
-    new_meals = new_meals_for(fulfill, planner, items)
+    seen_path = out_dir / "planner" / "meal_first_seen.json"
+    try:
+        seen = _json.loads(seen_path.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        seen = None   # never treat the whole menu as new because the history file went missing
+    new_meals, auto_new = new_meals_for(fulfill, planner, items, seen)
+    if seen is not None:
+        seen_path.write_text(_json.dumps(seen, ensure_ascii=False, sort_keys=True, indent=0) + "\n", encoding="utf-8")
     planner_doc = {"week": week or "", "fulfillment": fulfill, **fd, "built": t0.isoformat(timespec="seconds"), "items": planner}
     (out_dir / "products.json").write_text(
         _json.dumps({"week": week or "", "fulfillment": fulfill, **fd, "post_url": post_url,
@@ -508,6 +535,8 @@ def build(out_dir: Path) -> int:
     lines = [f"# TSK Merchant Center feed — build report", "",
              f"Built: {stamp}  ·  Menu week: {week or '?'}  ·  {fulfill}", "",
              f"**{len(rows)} feed rows** from **{len(report_items)} products**; {len(skipped)} skipped.", "",
+             f"New meals this menu (auto-detected{'' if AUTO_NEW_MEALS else ', DRY RUN, not in emails'}): {', '.join(auto_new) or 'none'}"
+             f"  ·  In the emails' New block: {', '.join(m['name'] for m in new_meals) or 'none'}", "",
              "| Product | Type | Options |", "|---|---|---|"]
     for pid, title, ptype2, n, opts in report_items:
         lines.append(f"| [{title}]({BASE}/products/{pid}) | {ptype2} | {opts} |")

@@ -24,5 +24,5 @@ jobs:
         run: |
           git config user.name "tsk-feed-bot"
           git config user.email "feed-bot@users.noreply.github.com"
-          git add docs/products.tsv docs/products.xml docs/products.json docs/feed_report.md docs/planner/menu_history.json
+          git add docs/products.tsv docs/products.xml docs/products.json docs/feed_report.md docs/planner/menu_history.json docs/planner/meal_first_seen.json
           git diff --cached --quiet && echo "no change" || (git commit -m "feed: $(date -u +%F)" && git push)
