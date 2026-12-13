@@ -4,6 +4,7 @@
  "delivery": "Sunday, December 20th or Monday, December 21st",
  "deadline": "Wednesday, December 16th",
  "post_url": "https://thestrongkitchen.com/blog/post/whats-on-the-menu-new-haven-county-december-20",
+ "new_meals": [],
  "items": [
   {
    "id": "390-638",
@@ -254,14 +255,14 @@
   {
    "id": "389-637",
    "group": "389",
-   "title": "Maple-Tarragon Chicken - Fat Loss Meal (518 cal, 60g protein)",
-   "name": "Maple-Tarragon Chicken",
+   "title": "Maple Chicken - Fat Loss Meal (518 cal, 60g protein)",
+   "name": "Maple Chicken",
    "portion": "Fat Loss",
    "type": "Meals",
    "link": "https://thestrongkitchen.com/products/389",
    "image_link": "https://thestrongkitchen.com/uploads/media/products/389/featured-image/727/Maple-Tarragon-Chicken.jpg",
    "price": "15.75",
-   "description": "Maple-Tarragon Chicken with Verde Pasta, Sweet Potato and Peas. Fat Loss portion (lighter carbs): 518 calories, 60g protein, 42g carbs, 10g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Chicken breast, gluten free rice pasta, sweet potatoes, peas, poblano peppers, coconut milk, parsley, chives, spinach, basil, maple syrup, tarragon, dijon, lemon juice, lime juice, oil, paprika, garlic, coriander, white pepper, salt.",
+   "description": "Maple Chicken with Verde Pasta, Sweet Potato and Peas. Fat Loss portion (lighter carbs): 518 calories, 60g protein, 42g carbs, 10g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Chicken breast, gluten free rice pasta, sweet potatoes, peas, poblano peppers, coconut milk, parsley, chives, spinach, basil, maple syrup, dijon, lemon juice, lime juice, oil, paprika, garlic, coriander, white pepper, salt.",
    "categories": [
     "Meals",
     "Meals > Complete Meals",
@@ -273,14 +274,14 @@
   {
    "id": "389-936",
    "group": "389",
-   "title": "Maple-Tarragon Chicken - Performance Meal (568 cal, 62g protein)",
-   "name": "Maple-Tarragon Chicken",
+   "title": "Maple Chicken - Performance Meal (568 cal, 62g protein)",
+   "name": "Maple Chicken",
    "portion": "Performance",
    "type": "Meals",
    "link": "https://thestrongkitchen.com/products/389",
    "image_link": "https://thestrongkitchen.com/uploads/media/products/389/featured-image/727/Maple-Tarragon-Chicken.jpg",
    "price": "16.15",
-   "description": "Maple-Tarragon Chicken with Verde Pasta, Sweet Potato and Peas. Performance portion (balanced): 568 calories, 62g protein, 51g carbs, 11g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Chicken breast, gluten free rice pasta, sweet potatoes, peas, poblano peppers, coconut milk, parsley, chives, spinach, basil, maple syrup, tarragon, dijon, lemon juice, lime juice, oil, paprika, garlic, coriander, white pepper, salt.",
+   "description": "Maple Chicken with Verde Pasta, Sweet Potato and Peas. Performance portion (balanced): 568 calories, 62g protein, 51g carbs, 11g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Chicken breast, gluten free rice pasta, sweet potatoes, peas, poblano peppers, coconut milk, parsley, chives, spinach, basil, maple syrup, dijon, lemon juice, lime juice, oil, paprika, garlic, coriander, white pepper, salt.",
    "categories": [
     "Meals",
     "Meals > Complete Meals",
@@ -641,14 +642,14 @@
   {
    "id": "389-936",
    "group": "389",
-   "title": "Maple-Tarragon Chicken - Performance Meal (568 cal, 62g protein)",
-   "name": "Maple-Tarragon Chicken",
+   "title": "Maple Chicken - Performance Meal (568 cal, 62g protein)",
+   "name": "Maple Chicken",
    "portion": "Performance",
    "type": "Meals",
    "link": "https://thestrongkitchen.com/products/389",
    "image_link": "https://thestrongkitchen.com/uploads/media/products/389/featured-image/727/Maple-Tarragon-Chicken.jpg",
    "price": "16.15",
-   "description": "Maple-Tarragon Chicken with Verde Pasta, Sweet Potato and Peas. Performance portion (balanced): 568 calories, 62g protein, 51g carbs, 11g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Chicken breast, gluten free rice pasta, sweet potatoes, peas, poblano peppers, coconut milk, parsley, chives, spinach, basil, maple syrup, tarragon, dijon, lemon juice, lime juice, oil, paprika, garlic, coriander, white pepper, salt.",
+   "description": "Maple Chicken with Verde Pasta, Sweet Potato and Peas. Performance portion (balanced): 568 calories, 62g protein, 51g carbs, 11g fat. Gluten Free • Dairy Free. Fresh, chef-made meal prep from The Strong Kitchen in Hamden, CT — fully cooked, just heat and eat. Delivered Sunday/Monday across Connecticut or pick up in Hamden. Ingredients: Chicken breast, gluten free rice pasta, sweet potatoes, peas, poblano peppers, coconut milk, parsley, chives, spinach, basil, maple syrup, dijon, lemon juice, lime juice, oil, paprika, garlic, coriander, white pepper, salt.",
    "categories": [
     "Meals",
     "Meals > Complete Meals",
@@ -842,7 +843,7 @@
   "fulfillment": "Order now for fulfillment on Sunday, December 20th, Monday, December 21st",
   "delivery": "Sunday, December 20th or Monday, December 21st",
   "deadline": "Wednesday, December 16th",
-  "built": "2026-12-12T06:02:02+00:00",
+  "built": "2026-12-13T01:53:12+00:00",
   "items": [
    {
     "id": 390,
@@ -1033,7 +1034,7 @@
    },
    {
     "id": 389,
-    "name": "Maple-Tarragon Chicken",
+    "name": "Maple Chicken",
     "kind": "meal",
     "serv": 1,
     "with": "with Verde Pasta, Sweet Potato and Peas.",
@@ -1263,7 +1264,7 @@
    },
    {
     "id": 587,
-    "name": "Maple-Tarragon Chicken",
+    "name": "Maple Chicken",
     "kind": "side",
     "serv": 2,
     "with": "Two 6 oz Servings per Container",

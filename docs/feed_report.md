@@ -1,8 +1,10 @@
 # TSK Merchant Center feed — build report
 
-Built: 2026-12-12 06:02 UTC  ·  Menu week: 5  ·  Order now for fulfillment on Sunday, December 20th, Monday, December 21st
+Built: 2026-12-13 01:53 UTC  ·  Menu week: 5  ·  Order now for fulfillment on Sunday, December 20th, Monday, December 21st
 
 **27 feed rows** from **18 products**; 18 skipped.
+
+New meals this menu (auto-detected): none  ·  In the emails' New block: none
 
 | Product | Type | Options |
 |---|---|---|
@@ -13,7 +15,7 @@ Built: 2026-12-12 06:02 UTC  ·  Menu week: 5  ·  Order now for fulfillment on 
 | [Firecracker Beef](https://thestrongkitchen.com/products/385) | Meals > Complete Meals | Fat Loss $16.45, Protein Plus $18.45 |
 | [Honey-Dijon Chicken](https://thestrongkitchen.com/products/383) | Meals > Complete Meals | Fat Loss $15.75, Performance $15.95 |
 | [BBQ Chicken Pizza](https://thestrongkitchen.com/products/386) | Meals > Complete Meals | 4 Slices $15.15 |
-| [Maple-Tarragon Chicken](https://thestrongkitchen.com/products/389) | Meals > Complete Meals | Fat Loss $15.75, Performance $16.15 |
+| [Maple Chicken](https://thestrongkitchen.com/products/389) | Meals > Complete Meals | Fat Loss $15.75, Performance $16.15 |
 | [Filet Mignon Tips and Cheesy Rice](https://thestrongkitchen.com/products/582) | Meals > Complete Meals | Fat Loss $16.65, Performance $16.85, Protein Plus $18.35 |
 | [Firecracker Sauce](https://thestrongkitchen.com/products/558) | Sauces | 16oz $7.98 |
 | [Double Chocolate Protein Bites](https://thestrongkitchen.com/products/22) | Snacks & Breakfast | Six Pack $9.55 |
@@ -37,7 +39,7 @@ Built: 2026-12-12 06:02 UTC  ·  Menu week: 5  ·  Order now for fulfillment on 
 | [Garlic Wedge Fries + Spicy Ketchup](https://thestrongkitchen.com/products/405) | no real product photo (site shows a generic banner) |
 | [Herb-Mustard Roasted Potatoes](https://thestrongkitchen.com/products/408) | no real product photo (site shows a generic banner) |
 | [Garlic Broccoli](https://thestrongkitchen.com/products/407) | no real product photo (site shows a generic banner) |
-| [Maple-Tarragon Chicken](https://thestrongkitchen.com/products/587) | no real product photo (site shows a generic banner) |
+| [Maple Chicken](https://thestrongkitchen.com/products/587) | no real product photo (site shows a generic banner) |
 | [Bourbon BBQ Salmon](https://thestrongkitchen.com/products/392) | no real product photo (site shows a generic banner) |
 | [Rice and Pinto Beans](https://thestrongkitchen.com/products/395) | no real product photo (site shows a generic banner) |
 | [Bourbon BBQ Shredded Chicken](https://thestrongkitchen.com/products/393) | no real product photo (site shows a generic banner) |
