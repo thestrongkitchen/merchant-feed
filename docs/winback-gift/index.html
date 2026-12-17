@@ -48,18 +48,21 @@
   var G = {"sauce": {"n": "Firecracker Sauce", "d": "A full bottle of our house sauce", "i": "https://thestrongkitchen.com/uploads/media/products/558/featured-image/291/firecracker-sauce1.jpg"}, "bites": {"n": "Protein Bites", "d": "Double chocolate", "i": "https://thestrongkitchen.com/uploads/media/products/22/featured-image/811/22---Double-Chocolate-Protein-Bites---corrected.jpg"}, "oatmeal": {"n": "Protein Oatmeal", "d": "For a quick breakfast", "i": "https://thestrongkitchen.com/uploads/media/products/271/featured-image/807/271---Cinnamon-Raisin-Protein-Oatmeal---corrected.jpg"}};
   // the email names itself in utm_campaign (anything else stays "winback"); ?o=1 = they already placed the order this gift goes in (Luke 12/17)
   var Q = new URLSearchParams(location.search), go = document.getElementById("go"), c = Q.get("utm_campaign") || "";
-  if (/^gift-pick-g[12]r?$/.test(c)) go.href = go.href.replace("utm_campaign=winback", "utm_campaign=" + c);
+  if (/^(gift-pick-g[12]r?|birthday)$/.test(c)) go.href = go.href.replace("utm_campaign=winback", "utm_campaign=" + c);
   if (Q.get("o") === "1") {
     document.getElementById("how").innerHTML = "Your order is already in, so you&rsquo;re all set. We&rsquo;ll pack it in your bag.";
     go.textContent = "See this week's menu"; go.className = "menu";
   }
+  var B = c === "birthday";   // members' birthday email (Luke 12/17): goes in their next order, saved apart from the other gift picks
+  if (B) { document.querySelector("h1").innerHTML = "Happy birthday! It&rsquo;s yours."; document.getElementById("how").innerHTML = "We&rsquo;ll pack it with your next order, whenever that is. <b>No code needed.</b>"; go.textContent = "See this week's menu"; }
   var g = (Q.get("g") || "").toLowerCase(); if (!G[g]) g = "bites";
   function show(k) {
     g = k; document.getElementById("img").src = G[k].i; document.getElementById("name").textContent = G[k].n; document.getElementById("desc").textContent = G[k].d;
     var o = Object.keys(G).filter(function (x) { return x !== k; });
     document.getElementById("swap").innerHTML = "Changed your mind? " + o.map(function (x) { return '<a href="#" data-g="' + x + '">' + G[x].n + "</a>"; }).join(" or ");
-    klaviyo.track("Win-back Gift Pick", {gift: k, gift_label: G[k].n});
-    klaviyo.identify({winback_gift: k, winback_gift_at: new Date().toISOString()});   // the packing alert reads this
+    var at = new Date().toISOString();
+    klaviyo.track(B ? "Birthday Gift Pick" : "Win-back Gift Pick", {gift: k, gift_label: G[k].n});
+    klaviyo.identify(B ? {birthday_gift: k, birthday_gift_at: at} : {winback_gift: k, winback_gift_at: at});   // the packing alerts read these
   }
   document.getElementById("swap").addEventListener("click", function (e) { var k = e.target.getAttribute("data-g"); if (k) { e.preventDefault(); show(k); } });
   show(g);
