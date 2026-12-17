@@ -37,16 +37,23 @@
   <div class="top"><img src="https://thestrongkitchen.github.io/merchant-feed/img/tsk-logo-bar.png" alt="The Strong Kitchen"></div>
   <div class="card">
     <h1>Good pick. It&rsquo;s yours.</h1>
-    <p>Order by <b>Wednesday at midnight</b> and we&rsquo;ll pack it in your bag. No code needed.</p>
+    <p id="how">Order by <b>Wednesday at midnight</b> and we&rsquo;ll pack it in your bag. No code needed.</p>
     <div class="pick"><img id="img" alt=""><div><b id="name"></b><span id="desc"></span></div></div>
-    <a class="go" href="https://thestrongkitchen.com/menus?utm_source=klaviyo&amp;utm_medium=email&amp;utm_campaign=winback&amp;utm_content=gift-menu">Choose my meals</a>
+    <a class="go" id="go" href="https://thestrongkitchen.com/menus?utm_source=klaviyo&amp;utm_medium=email&amp;utm_campaign=winback&amp;utm_content=gift-menu">Choose my meals</a>
     <p class="swap" id="swap"></p>
     <div class="sig">&mdash; Luke</div>
   </div>
 </div>
 <script>
   var G = {"sauce": {"n": "Firecracker Sauce", "d": "A full bottle of our house sauce", "i": "https://thestrongkitchen.com/uploads/media/products/558/featured-image/291/firecracker-sauce1.jpg"}, "bites": {"n": "Protein Bites", "d": "Double chocolate", "i": "https://thestrongkitchen.com/uploads/media/products/22/featured-image/811/22---Double-Chocolate-Protein-Bites---corrected.jpg"}, "oatmeal": {"n": "Protein Oatmeal", "d": "For a quick breakfast", "i": "https://thestrongkitchen.com/uploads/media/products/271/featured-image/807/271---Cinnamon-Raisin-Protein-Oatmeal---corrected.jpg"}};
-  var g = (new URLSearchParams(location.search).get("g") || "").toLowerCase(); if (!G[g]) g = "bites";
+  // the email names itself in utm_campaign (anything else stays "winback"); ?o=1 = they already placed the order this gift goes in (Luke 12/17)
+  var Q = new URLSearchParams(location.search), go = document.getElementById("go"), c = Q.get("utm_campaign") || "";
+  if (/^gift-pick-g[12]r?$/.test(c)) go.href = go.href.replace("utm_campaign=winback", "utm_campaign=" + c);
+  if (Q.get("o") === "1") {
+    document.getElementById("how").innerHTML = "Your order is already in, so you&rsquo;re all set. We&rsquo;ll pack it in your bag.";
+    go.textContent = "See this week's menu"; go.className = "menu";
+  }
+  var g = (Q.get("g") || "").toLowerCase(); if (!G[g]) g = "bites";
   function show(k) {
     g = k; document.getElementById("img").src = G[k].i; document.getElementById("name").textContent = G[k].n; document.getElementById("desc").textContent = G[k].d;
     var o = Object.keys(G).filter(function (x) { return x !== k; });
