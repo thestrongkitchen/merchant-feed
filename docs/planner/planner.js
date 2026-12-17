@@ -19,7 +19,7 @@
   // Preview switches (tskpack / tskguide / tsksignup) stay as they are. The cart and sign-in are left alone.
   (function () {
     if (!/[?&]tskreset=1/.test(location.search)) return;
-    try { ["tskPlanner", "tskPlannerOffer", "tskpAutoSeen", "tskpCustomer"].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) { /* fine */ }
+    try { ["tskPlanner", "tskPlannerOffer", "tskpAutoSeen", "tskpCustomer", "tskpCartHi"].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) { /* fine */ }
     try { sessionStorage.removeItem("tskpCouponTried"); } catch (e) { /* fine */ }
     ["", "; domain=.thestrongkitchen.com", "; domain=thestrongkitchen.com"].forEach(function (d) { document.cookie = "__kla_id=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d; });
     try { history.replaceState(null, "", location.href.replace(/([?&])tskreset=1&?/, "$1").replace(/[?&]$/, "")); } catch (e) { /* fine */ }
@@ -321,6 +321,21 @@
     return fetch("/cart/count", { credentials: "same-origin", headers: { Accept: "application/json" } })
       .then(function (r) { return r.json(); }).then(function (c) { return parseFloat(c && c.subtotal) || 0; });
   }
+  // Is the $75 minimum costing us orders? (Luke 12/17: "yes add the cart tracking"). For shoppers holding a first-order code:
+  // the first time their cart reaches each dollar mark, one GA4 event, skf_planner_cart_hi_1 / _25 / _50 / _65 / _75, once per
+  // device. A cart that jumps from $20 to $80 sends every mark it passed, so "stopped between 65 and 75" = _65 minus _75.
+  // Sends the mark only: no exact total, name or email.
+  function cartHi(sub) {
+    var HI = [1, 25, 50, 65, 75];   // in here, not outside: /cart and /checkout stop before this line of the file runs
+    try {
+      if (!(sub > 0) || !q30() || !getOffer() || !offerShown()) return;
+      var was = parseInt(localStorage.getItem("tskpCartHi"), 10) || 0;
+      var hit = HI.filter(function (n) { return n > was && sub >= n - 0.005; });
+      if (!hit.length) return;
+      localStorage.setItem("tskpCartHi", String(hit[hit.length - 1]));   // can't remember it = don't send it twice
+      hit.forEach(function (n) { track("cart_hi_" + n); });
+    } catch (e) { /* tracking never gets in the way of the cart */ }
+  }
   // Packages (Luke 11/25): the level needs its meals AND snacks AND the code's dollar minimum. The site's codes can only
   // check dollars, so this is what decides which code the planner puts on (someone typing a code by hand isn't stopped).
   function cartPack() {
@@ -391,6 +406,7 @@
   }
   function q30CartLine() {
     cartSubtotal().then(function (sub) {
+      cartHi(sub);
       var go = [].filter.call(document.querySelectorAll("a,button"), function (b) { return /proceed to checkout/i.test(b.textContent); })[0];
       if (!go || !offerShown()) return;
       var d = document.getElementById("tskp-offer");
@@ -425,9 +441,17 @@
     if (m && parseFloat(m[1].replace(/,/g, "")) > 0) return;   // a code is already on the order
     var pastOrders = fetch("/account/orders", { credentials: "same-origin" }).then(function (r) { return r.text(); })
       .then(function (t) { return /Order\s*#\s*\d{3,}/i.test(t); }, function () { return true; });   // can't tell = don't apply
-    Promise.all([!q30() && pack() ? cartPack() : cartSubtotal(), pastOrders]).then(function (a) {
+    Promise.all([!q30() && pack() ? cartPack() : cartSubtotal(), pastOrders,
+      signedIn() ? visitorKind().catch(function () {}) : null]).then(function (a) {   // visitor tag ready first, or the page reloads before the event goes
       var sub = !q30() && pack() ? a[0].sub : a[0], r = q30() ? (sub >= Q30.MIN - 0.005 ? Q30R : null) : pack() ? (a[0].i >= 0 ? OFFER.rungs[a[0].i] : null) : rungFor(sub);
       if (a[1]) { note("Preview: this account has past orders, so no first-order code goes on.", 8000); return; }
+      if (q30()) {   // Luke 12/17: did they open checkout short of the minimum? Once per visit.
+        cartHi(sub);
+        try {
+          var side = sub >= Q30.MIN - 0.005 ? "checkout_over75" : "checkout_under75";
+          if (sub > 0 && sessionStorage.getItem("tskpCkSide") !== side) { sessionStorage.setItem("tskpCkSide", side); track(side); }
+        } catch (e) { /* fine */ }
+      }
       if (!r || !r.code) return;
       if (!OFFER.CODES_READY) { note("Preview: checkout would apply " + r.code + " now ($" + sub.toFixed(2) + " order). Codes aren't switched on yet, so nothing was typed.", 10000); return; }
       try { sessionStorage.setItem("tskpCouponTried", r.code); } catch (e) { return; }   // can't remember the try = don't risk a loop
@@ -1686,6 +1710,7 @@
       var first = offerShown(), ti = Math.max(0, PACK.keys.indexOf(st.own)), T = PACK.levels[ti];
       if (q30()) {   // Luke 12/1: a dollar bar to the $75 minimum
         var s3 = parseFloat(c && c.subtotal) || 0, ok3 = s3 >= Q30.MIN - 0.005, pc3 = Math.min(100, Math.round(100 * s3 / Q30.MIN));
+        cartHi(s3);
         ownEl.innerHTML = "<div style='flex:1;min-width:0'><div style='margin-bottom:4px'>" +
           (ok3 ? "<b style='color:#d9b46f;font-size:16px'>✓ " + (first ? "30% off unlocked" : "Ready to check out") + "</b>" : "<b>" + (first ? "30% off your first order" : "Your week") + "</b>") + "</div>" +
           "<span style='font-size:13px'>Cart <b>$" + s3.toFixed(2) + (ok3 ? "" : " of $" + Q30.MIN) + "</b></span>" +
