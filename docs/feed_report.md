@@ -1,6 +1,6 @@
 # TSK Merchant Center feed — build report
 
-Built: 2026-12-17 10:54 UTC  ·  Menu week: 6  ·  We're on vacation!
+Built: 2026-12-17 16:21 UTC  ·  Menu week: 6  ·  We're on vacation!
 
 **0 feed rows** from **0 products**; 36 skipped.
 
