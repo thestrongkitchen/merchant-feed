@@ -59,6 +59,12 @@ SEND_HOUR_MOVES = {
     datetime(2026, 12, 26).date(): 9,
 }
 
+# Send dates when newer customers (FIRST_MONTH) get the Thursday menu email too. Luke skips them on a normal week
+# because they get an email about their last order and next gift; on 12/26 they come off a closed week (Luke 12/18).
+INCLUDE_FIRST_MONTH_ON = {
+    datetime(2026, 12, 26).date(),
+}
+
 # Christmas break (Luke 12/10): the menu is CLOSED for ordering 12/17-12/23, no deliveries 12/27-28.
 # No Thursday menu email on 12/17 and no Wednesday last call on 12/23.
 NO_EMAIL_DAYS = {
@@ -175,6 +181,9 @@ def main():
         print("Holiday break: no %s email on %s. Nothing to do." % (cfg["name"], today.strftime("%a %m/%d")))
         return
     send_day = SEND_DATE_MOVES.get(today, today)
+    if send_day in INCLUDE_FIRST_MONTH_ON:
+        cfg = dict(cfg, excluded=[x for x in cfg["excluded"] if x != FIRST_MONTH])
+        print("Newer customers are included in this send.")
     if send_day != today:
         print("Holiday move: this email goes out %s instead of %s." % (send_day.strftime("%a %m/%d"), today.strftime("%a %m/%d")))
     when = datetime(send_day.year, send_day.month, send_day.day, SEND_HOUR_MOVES.get(send_day, cfg["hour"]), cfg["minute"], tzinfo=ET)
