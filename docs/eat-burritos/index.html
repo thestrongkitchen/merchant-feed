@@ -80,7 +80,7 @@ img{display:block;width:100%}.wrap{max-width:1120px;margin:0 auto;padding:0 20px
 <div class="bar"><a class="btn go" href="#">See this week's menu</a></div>
 <script>
 /* One entry per creator. Link to share: this page + ?c=KEY . Codes must exist in the site admin first. */
-var CREATORS={sample:{name:"Your Creator",code:"THEIRCODE"}};
+var CREATORS={sample:{name:"Your Creator",code:"THEIRCODE"},larissa:{name:"Larissa",code:"LARISSA30"}};
 (function(){
  var q=new URLSearchParams(location.search),k=(q.get("c")||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,30);
  var c=Object.prototype.hasOwnProperty.call(CREATORS,k)?CREATORS[k]:null,u=new URL("https://thestrongkitchen.com/menus");
