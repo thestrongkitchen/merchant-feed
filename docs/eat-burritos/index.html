@@ -11,7 +11,7 @@ h1,h2,h3,.big,.btn{font-family:"Plus Jakarta Sans",Inter,Arial,sans-serif;font-w
 img{display:block;width:100%}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 .btn{display:inline-block;background:var(--gold);color:var(--deep);text-decoration:none;font-size:18px;letter-spacing:0;line-height:1.2;padding:17px 28px;border-radius:999px}
 .btn:hover{background:#e4ca9a}.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
-#from{display:none;background:var(--gold);color:var(--deep);padding:16px 20px}
+#from{display:none;background:var(--cream);color:var(--deep);padding:16px 20px}
 .code{text-align:center}.code p{font-weight:700;font-size:16px;margin:0 0 8px;color:inherit}.code button{font:800 30px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.06em;color:var(--deep);background:#fff;border:2px dashed var(--deep);border-radius:12px;padding:13px 24px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}.code small{display:block;font-size:14px;margin-top:9px;color:inherit}.end .code{margin:14px 0 22px}
 .hero{background:var(--deep);color:#fff}.hero .wrap{display:grid;padding-top:22px}
 .logo{width:150px;margin-bottom:26px}.hero h1{font-size:clamp(40px,10.6vw,76px)}.hero p{font-size:19px;margin:16px 0 22px;max-width:30em;color:#eef0e6}
@@ -35,8 +35,15 @@ img{display:block;width:100%}.wrap{max-width:1120px;margin:0 auto;padding:0 20px
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar{transition:none}}
 .end .sub{font-size:1.35rem;font-weight:700;margin:.2em 0 .5em}
 .how h2{font-size:clamp(21px,7.2vw,52px);white-space:nowrap}
+.quote{position:relative;overflow:hidden;padding:290px 0 56px}.quote .wrap{position:relative}.quote img{position:absolute;left:0;top:0;height:360px;object-fit:cover;object-position:35% 25%;opacity:.88;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.point{position:relative}.point .sub{margin-bottom:22px}.arrow{position:absolute;left:calc(50% + 128px);bottom:14px;width:min(54px,calc(50vw - 134px));color:var(--gold)}.arrow.wide{display:none}.end .offer{margin:18px 0 0;font-size:17px}.end .code{margin:24px 0 0}
+@media(min-width:820px){
+.hero .wrap{grid-template-columns:1.3fr 1fr}.hero .txt{padding:22px 0}.logo{width:130px;margin-bottom:18px}.hero h1{font-size:clamp(44px,4.4vw,56px)}.hero p{margin:12px 0 16px}.hero .pic{min-height:0;position:relative}.hero .pic img{position:absolute;inset:0}
+.proof{padding:22px 0}.proof .big{font-size:96px}.proof p{margin-top:6px}
+#from{padding:10px 20px}#from .code{display:flex;justify-content:center;align-items:center;gap:16px}#from .code p,#from .code small{margin:0}#from .code button{font-size:22px;padding:9px 18px}
+.quote{padding:84px 0;min-height:460px;display:flex;align-items:center}.quote .wrap{width:100%}.quote .big,.quote p{margin-left:46%;max-width:none}.quote .big{font-size:clamp(34px,4vw,52px)}.quote img{width:56%;height:100%;object-position:50% 22%;-webkit-mask-image:linear-gradient(90deg,#000 50%,transparent);mask-image:linear-gradient(90deg,#000 50%,transparent)}
+.arrow{display:none}.arrow.wide{display:block;left:calc(50% + 134px);width:min(250px,23vw);bottom:4px}}
 </style></head><body>
-<div id="from"></div>
 <header class="hero"><div class="wrap"><div class="txt">
 <img class="logo" src="img/logo.png" alt="The Strong Kitchen">
 <h1>Tried other meal services and they stunk?</h1>
@@ -44,8 +51,9 @@ img{display:block;width:100%}.wrap{max-width:1120px;margin:0 auto;padding:0 20px
 <a class="btn go" href="#">See this week's menu</a>
 <div class="tiny sm">30% off your first order of $75 or more. No subscription.</div></div>
 <div class="pic"><img src="img/hero-burrito.jpg" alt="Big Chicken Burrito cut in half"></div></div></header>
+<div id="from"></div>
 <section class="proof"><div class="wrap"><div class="big">300+</div><p>That's how many orders some of our regulars have placed.</p></div></section>
-<section class="quote"><div class="wrap"><div class="big">&ldquo;I WOULD DIE OF HUNGER if it wasn't for Luke and his amazing meals.&rdquo;</div><p>Mary Johnson, eating our meals for 12 years<br>4.9 stars, 148 Google reviews</p></div></section>
+<section class="quote"><img src="img/mary.jpg" alt="Mary smiling in the kitchen"><div class="wrap"><div class="big">&ldquo;I WOULD DIE OF HUNGER if it wasn't for Luke and his amazing meals.&rdquo;</div><p>Mary Johnson, <span style="white-space:nowrap">eating our meals for 12 years</span><br>4.9 stars, 148 Google reviews</p></div></section>
 <section class="say"><div class="wrap"><h2>Be honest. You're thinking&hellip;</h2>
 <div class="pair"><div class="q big">&ldquo;Healthy food is plain and boring.&rdquo;</div><img src="img/pizza.jpg" alt="Margherita chicken pizza" loading="lazy"><div class="t"><div class="a big">This is our pizza.</div><p>High protein, low carb, super popular.</p></div></div>
 <div class="pair"><div class="q big">&ldquo;I'd have to give up burritos and steak.&rdquo;</div><img src="img/lomo.jpg" alt="Lomo saltado steak with peppers and potato wedges" loading="lazy"><div class="t"><div class="a big">Please don't.</div><p>You can eat a wide variety of foods because we balance the protein and calories.</p></div></div>
@@ -66,7 +74,7 @@ img{display:block;width:100%}.wrap{max-width:1120px;margin:0 auto;padding:0 20px
 <p>Dishes take turns, so these won't all be on at once. We buy from Northeast farms.</p></div></section>
 <section class="map"><div class="wrap"><div><h2>We deliver here</h2><p>Every green town, Sunday or Monday. Delivery is $10. Pickup in Hamden is free.</p></div><img src="img/map.png" alt="Map of Connecticut towns The Strong Kitchen delivers to" loading="lazy"></div></section>
 <section class="end"><div class="wrap"><h2>Go get a Big Chicken Burrito.</h2>
-<p class="sub">On the menu every week.</p><p class="offer">30% off your first order of $75 or more.</p><a class="btn go" href="#">See this week's menu</a></div></section>
+<div class="point"><p class="sub">On the menu every week.</p><a class="btn go" href="#">See this week's menu</a><svg class="arrow" viewBox="0 0 60 110" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4C50 14 66 72 8 94M22 80L7 95l19 8"/></svg><svg class="arrow wide" viewBox="0 0 250 92" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M226 5C236 62 130 86 8 66M30 48L7 66l24 17"/></svg></div><p class="offer">30% off your first order of $75 or more.</p></div></section>
 <div class="bar"><a class="btn go" href="#">See this week's menu</a></div>
 <script>
 /* One entry per creator. Link to share: this page + ?c=KEY . Codes must exist in the site admin first. */
@@ -75,7 +83,7 @@ var CREATORS={sample:{name:"Your Creator",code:"THEIRCODE"}};
  var q=new URLSearchParams(location.search),k=(q.get("c")||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,30);
  var c=Object.prototype.hasOwnProperty.call(CREATORS,k)?CREATORS[k]:null,u=new URL("https://thestrongkitchen.com/menus");
  if(c){ /* creator visit: menu with the creator's tags, no quiz, so the creator keeps the credit */
-  u.searchParams.set("utm_source","instagram");u.searchParams.set("utm_medium","partner");u.searchParams.set("utm_campaign",k);
+  u.searchParams.set("utm_source","instagram");u.searchParams.set("utm_medium","partner");u.searchParams.set("utm_campaign",k);u.searchParams.set("tskc",c.code);
   /* show the code big, twice, with a copy button, so it still works if they order in another browser */
   var card=function(){var d=document.createElement("div"),p=document.createElement("p"),b=document.createElement("button"),s=document.createElement("small");
    d.className="code";p.textContent=c.name+" sent you. Here's your code:";b.type="button";s.textContent="30% off your first order of $75 or more. Tap the code to copy it.";
