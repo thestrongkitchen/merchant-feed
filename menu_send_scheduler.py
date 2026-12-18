@@ -49,8 +49,14 @@ FIRST_MONTH = "Y6NRej"                        # 1-4 orders, ordered in last 35 d
 # 2026-11-26 is Thanksgiving: Luke moved that Thursday menu email to Friday 11/27 noon.
 SEND_DATE_MOVES = {
     datetime(2026, 11, 26).date(): datetime(2026, 11, 27).date(),
-    # Christmas break (Luke 12/10): ordering reopens Thu 12/24, but no email on Christmas Eve; send Sat 12/26 noon.
+    # Christmas break (Luke 12/10): ordering reopens Thu 12/24, but the menu email goes Sat 12/26.
+    # Luke 12/18: the Big Chicken Burrito email goes Thu 12/24 9 AM instead, and this one moves from noon to 9 AM.
     datetime(2026, 12, 24).date(): datetime(2026, 12, 26).date(),
+}
+
+# One-off send hours: send date -> hour ET (Luke 12/18: "Sat morning").
+SEND_HOUR_MOVES = {
+    datetime(2026, 12, 26).date(): 9,
 }
 
 # Christmas break (Luke 12/10): the menu is CLOSED for ordering 12/17-12/23, no deliveries 12/27-28.
@@ -171,7 +177,7 @@ def main():
     send_day = SEND_DATE_MOVES.get(today, today)
     if send_day != today:
         print("Holiday move: this email goes out %s instead of %s." % (send_day.strftime("%a %m/%d"), today.strftime("%a %m/%d")))
-    when = datetime(send_day.year, send_day.month, send_day.day, cfg["hour"], cfg["minute"], tzinfo=ET)
+    when = datetime(send_day.year, send_day.month, send_day.day, SEND_HOUR_MOVES.get(send_day, cfg["hour"]), cfg["minute"], tzinfo=ET)
     cutoff = datetime(send_day.year, send_day.month, send_day.day, cfg["cutoff_hour"], 0, tzinfo=ET)
     print("%s | %s send %s ET | %s" % (now.strftime("%a %m/%d %H:%M"), cfg["name"], when.strftime("%a %m/%d %H:%M"),
                                        "LIVE" if go else "DRY RUN"))
