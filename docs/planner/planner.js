@@ -63,6 +63,7 @@
     try { var o = JSON.parse(localStorage.getItem(OFFER_KEY)); return o && (o.email || o.via) && Date.now() - o.at < OFFER.DAYS_VALID * 864e5 ? o : null; } catch (e) { return null; }
   }
   function setOffer(o) { if (o && !o.gift && typeof V2 !== "undefined" && V2 && V2.gift) o.gift = V2.gift;   // a gift picked early sticks to the lock-in
+    var was = o && !o.creator && getOffer(); if (was && was.creator) o.creator = was.creator;   // the creator keeps the credit
     try { localStorage.setItem(OFFER_KEY, JSON.stringify(o)); } catch (e) { /* private mode: no lock-in */ } }
   // ------------------------------------------------------------------ PACKAGES (Luke 11/25). Sell the meal number, not the price:
   // Starter 5 meals = free delivery, Weekday 8 meals + 2 snacks = + 15%, Full Week 12 meals + 3 snacks = + 20%. Every first order
@@ -153,7 +154,7 @@
   }
   function head30() { return nyOn() ? NY.HEAD : "30% off your first order"; }
   function q30() { if (!persona()) return false; if (Q30.ON) return true; try { return localStorage.getItem("tskp30") === "1"; } catch (e) { return false; } }
-  function q30Code() { var o = getOffer(), w = (o && o.who) || (typeof qa !== "undefined" && qa && qa.who) || ""; return Q30.codes[w] || Q30.codes.pro; }
+  function q30Code() { if (creatorCode()) return creatorCode(); var o = getOffer(), w = (o && o.who) || (typeof qa !== "undefined" && qa && qa.who) || ""; return Q30.codes[w] || Q30.codes.pro; }
   var Q30R = { min: Q30.MIN, pct: Q30.PCT, label: "30% off" };
   Object.defineProperty(Q30R, "code", { get: function () { return q30Code(); }, enumerable: true });
   if (q30()) { OFFER.rungs = [Q30R]; PACK.rungs = [Q30R, Q30R, Q30R]; PACK.levels = [{ n: 1, name: "30% off", label: "30% off" }]; }
@@ -200,6 +201,30 @@
   // savings to them, even before Klaviyo/sign-in confirms who they are or if this browser has a stored offer. Remembered on
   // this device (tskpCustomer) so a refresh doesn't bring the savings back; a prospect link (tsko=1) clears it.
   var viaReorder = (function () { try { return localStorage.getItem("tskpCustomer") === "1"; } catch (e) { return false; } })();
+  // ------------------------------------------------------------------ CREATOR LINKS (Luke 12/18)
+  // /menus?tskc=THEIRCODE, from the creator's landing page. Same 30% offer, but the creator's own code (so the sale is theirs):
+  // no quiz, no popup, the code shows on the menu and in the cart, and checkout fills it in. Saved on this device like a quiz
+  // code (21 days). The newest creator link wins. Accounts with past orders get nothing (the code is for first orders).
+  // Stopped working with a creator? Add the code here: ["LARISSA30"]. Their link and any saved code stop working and the
+  // visitor gets the regular 30% quiz offer instead. (Also remove them from CREATORS in eat-burritos/index.html and switch
+  // the code off in the admin.)
+  var CREATORS_OFF = [];
+  function creatorCode() { var o = getOffer(); return (o && /^[A-Z0-9-]{3,24}$/.test(o.creator || "") && o.creator) || ""; }
+  function dropCreator() {
+    try { localStorage.removeItem(OFFER_KEY); if (typeof st !== "undefined" && st && st.own) { delete st.own; save(); } } catch (e) { /* fine */ }
+    ["tskp-code", "tskp-own"].forEach(function (id) { var x = document.getElementById(id); if (x && x.parentNode) x.parentNode.removeChild(x); });
+  }
+  (function () {
+    var m = /[?&]tskc=([A-Za-z0-9-]{3,24})(?=&|#|$)/.exec(location.search);
+    var old = getOffer();
+    if (old && CREATORS_OFF.indexOf(old.creator) >= 0) {   // direct save: setOffer would put the old creator back
+      try { if (old.via === "creator") localStorage.removeItem(OFFER_KEY); else { delete old.creator; localStorage.setItem(OFFER_KEY, JSON.stringify(old)); } } catch (e) { /* fine */ }
+    }
+    if (m && !viaReorder && CREATORS_OFF.indexOf(m[1].toUpperCase()) < 0) { var o = getOffer() || { email: "", via: "creator" }; o.creator = m[1].toUpperCase(); o.at = Date.now(); setOffer(o); }
+    if (!creatorCode()) return;
+    // the popup checks for a saved code before it arms; on the very first page it may have armed already, so keep it hidden too
+    var s = document.createElement("style"); s.textContent = "#sk-week-popup{display:none!important}"; (document.head || document.documentElement).appendChild(s);
+  })();
   function offerShown() { if (viaReorder) return false; return !!getOffer() || !knownVisitor; }
   var path = location.pathname.replace(/\/+$/, "") || "/";
   // TSKP_PAGE lets the review playground run the planner off the live site
@@ -245,7 +270,7 @@
       var row = document.querySelector(".sk-hero__actions");
       if (!row || document.getElementById("tskp-herobtn")) return;
       checkKnown().then(function (known) {
-        if (known || viaReorder || !q30() || document.getElementById("tskp-herobtn")) return;
+        if (known || viaReorder || !q30() || creatorCode() || document.getElementById("tskp-herobtn")) return;
         var label = "Need to eat healthy? 30% off";   // Luke 12/11 wording, all season (no New Year swap on this button)
         var flake = '<span aria-hidden="true" style="color:#f3dfa8">\u2744</span>';
         var a = document.createElement("a");
@@ -269,7 +294,7 @@
   if (onLanding) {
     var runCard = function () {
       var content = document.querySelector(".landing-content") || document.querySelector(".content-blocks");
-      if (!content || document.getElementById("tskp-topcard")) return;
+      if (!content || creatorCode() || document.getElementById("tskp-topcard")) return;
       var slug = path.split("/").pop();
       var url = "https://thestrongkitchen.com/menus?tskopen=1&utm_source=site-lp&utm_medium=top-card&utm_campaign=build-your-week&utm_content=" + slug;
       var card = document.createElement("div");
@@ -536,7 +561,7 @@
   }
 
   function start() {
-    checkKnown().then(function () { if (R && st && st.packs) render(); });
+    checkKnown().then(function (known) { if (known && signedIn() && creatorCode()) dropCreator(); if (R && st && st.packs) render(); });
     DATA.items.forEach(function (m) {
       m.short = m.kind === "side" && m.sizes[0].protein >= 15 ? m.name + " (side)" : m.name;
       ITEMS[m.id] = m;
@@ -552,6 +577,7 @@
     if (st.week !== DATA.week) { st = { cal: st.cal, pro: st.pro, view: 0, packs: [], pieces: [], week: DATA.week, own: q30() && getOffer() ? st.own : undefined }; }   // own = the bar to $75, so a code picked up while we were closed still shows it when the menu opens
     st.packs = st.packs.filter(function (k) { return info(k); });
     st.pieces = st.pieces.filter(function (p) { return info(p); });
+    if (creatorCode() && !st.own) st.own = PACK.keys[0];   // the bar to $75
     addFont();
     mountButton();
     mountSheet();
@@ -559,7 +585,8 @@
     save();
     window.TSKP_API = { paper: paper, close: close, goalsCode: goalsCode, cartLink: cartLink, emailProps: emailProps };
     if (!fromCartLink()) fromLink();
-    if (/[?&]tskopen=1/.test(location.search)) { setEntry(entryFromUrl()); dropParams(["tskopen", "tsksrc"]); if (!EARLY.closed) open(); }
+    if (creatorCode()) { dropParams(["tskopen", "tsksrc"]); if (/[?&]tskc=/.test(location.search)) track("creator_link"); }   // they have a code: straight to the menu
+    else if (/[?&]tskopen=1/.test(location.search)) { setEntry(entryFromUrl()); dropParams(["tskopen", "tsksrc"]); if (!EARLY.closed) open(); }
     else autoOpen();
     ownBar();
   }
@@ -2041,7 +2068,16 @@
     btn.setAttribute("aria-haspopup", "dialog");
     btn.innerHTML = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5 1v4M11 1v4"/></svg>' + (q30() && !signedIn() ? (nyOn() ? "New year, no cooking: 30% off" : head30()) : "New? Start Here");   // Luke 11/30; 12/1: the old popup's words
     btn.style.cssText = "display:inline-flex;align-items:center;flex-direction:row;background:#d9b46f;color:#2b230f;border-color:#d9b46f;font-weight:800;cursor:pointer";
-    btn.addEventListener("click", function () { setEntry("menubtn"); open(); });
+    if (creatorCode()) {   // Luke 12/18: show them the code instead of the quiz button; tap copies it
+      var cc = creatorCode(), say = function (t) { btn.innerHTML = t; };
+      btn.id = "tskp-code"; btn.removeAttribute("aria-haspopup"); btn.setAttribute("aria-live", "polite");
+      say("30% off code:&nbsp;<b>" + esc(cc) + "</b>");
+      btn.addEventListener("click", function () {
+        var back = function () { setTimeout(function () { say("30% off code:&nbsp;<b>" + esc(cc) + "</b>"); }, 2500); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(cc).catch(function () {});
+        say("\u2713&nbsp;<b>" + esc(cc) + "</b>&nbsp;activated"); back(); track("creator_tap");
+      });
+    } else btn.addEventListener("click", function () { setEntry("menubtn"); open(); });
     if (nav) nav.insertBefore(btn, nav.firstChild);   // first in the row so phones see it without scrolling sideways. Luke 11/30: button back in the All / Meals / Sides / Snacks row as "New? Start Here" (11/25 had removed it)
     // "My week" pill: only once something is planned, so returning visitors can pick up where they left off
     pill = el("button", "tskp-pill");
@@ -2963,6 +2999,7 @@
   function successPage() {
     // Luke 11/25 packages: once they order, the "Build my own" bar on the menu goes away
     try { var s0 = JSON.parse(localStorage.getItem(STORE)); if (s0 && s0.own) { delete s0.own; localStorage.setItem(STORE, JSON.stringify(s0)); } } catch (e) { /* fine */ }
+    if (creatorCode()) { if (st) delete st.own; dropCreator(); }   // the first-order code is used up
     if (!st.pushed || !st.pieces || !st.pieces.some(function (p) { return p.day >= 0; })) return;
     if (st.pushedAt && Date.now() - st.pushedAt > 3 * 864e5) return;   // only right after the planned checkout
     if (!st.orderTracked) { st.orderTracked = true; save(); track("order"); }
@@ -3083,7 +3120,7 @@
     document.body.appendChild(d);
     setTimeout(function () { loadingPanel(false); }, 20000);   // never leave it up if something fails
   }
-  if (onMenu && /[?&]tskopen=1/.test(location.search)) {
+  if (onMenu && !creatorCode() && /[?&]tskopen=1/.test(location.search)) {
     if (document.body) loadingPanel(true); else document.addEventListener("DOMContentLoaded", function () { loadingPanel(true); });
   }
   if (onMenu) boot(); else whenReady(successPage);
