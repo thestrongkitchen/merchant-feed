@@ -157,6 +157,23 @@
   var Q30R = { min: Q30.MIN, pct: Q30.PCT, label: "30% off" };
   Object.defineProperty(Q30R, "code", { get: function () { return q30Code(); }, enumerable: true });
   if (q30()) { OFFER.rungs = [Q30R]; PACK.rungs = [Q30R, Q30R, Q30R]; PACK.levels = [{ n: 1, name: "30% off", label: "30% off" }]; }
+  // ------------------------------------------------------------------ MENU CLOSED (Luke 12/18: "yes sounds good, will this go away
+  // once the menu is back open?"). Weeks with no meals for sale used to stop the planner at question 1. Now the quiz runs to the
+  // email and code, says when ordering opens, and skips anything that needs meals. Nothing to switch on or off: it follows the
+  // site's own "We're on vacation!" notice and whether there are meals for sale.
+  function closedFrom(root) {   // { day: "Thursday, December 24" } while the site shows its closed notice, else null
+    var a = root && [].filter.call(root.querySelectorAll(".sk-alert"), function (x) { return /on vacation|come back on|(menu|ordering|kitchen) is closed|reopen/i.test(x.textContent); })[0];
+    if (!a) return null;
+    var m = /\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})(?:st|nd|rd|th)?\b/i.exec(a.textContent), now = new Date(), d;
+    if (!m) return { day: "" };
+    d = new Date(m[1] + " " + m[2] + ", " + now.getFullYear());
+    if (d < new Date(now.getFullYear(), now.getMonth(), now.getDate() - 60)) d.setFullYear(d.getFullYear() + 1);
+    if (isNaN(d) || d <= now) return { day: "" };   // the day itself has come: never promise a date that has passed
+    return { day: d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }) };
+  }
+  function siteClosed() { return window.TSKP_CLOSED || closedFrom(document); }
+  function noMeals() { return !!(DATA && (siteClosed() || !DATA.items.some(function (m) { return m.kind === "meal"; }))); }
+  function opensLine() { var c = siteClosed(); return c ? (c.day ? "Ordering opens " + c.day + "." : "Ordering opens as soon as the menu is back.") : ""; }
   function tierFor(n) { var t = -1; PACK.levels.forEach(function (l, j) { if (n >= l.n) t = j; }); return t; }
   // signed in on the menu = an existing customer: they keep the membership line and get no first-order ladder
   function signedIn() { return !!document.querySelector('form[action$="/logout"]'); }
@@ -300,7 +317,15 @@
         if (btnBlock) btnBlock.style.display = "none";
         if (prev && /build your first week/i.test(prev.textContent)) prev.style.display = "none";
       }
-      checkKnown().then(function (k) { draw(k); }, function () {});
+      // The card promises "You can order today". These pages don't carry the closed notice, the cart page does: ask it.
+      var fixClosed = function () {
+        if (!card.__closed) return;
+        [].forEach.call(card.querySelectorAll("div"), function (x) { if (!x.children.length && /You can order today\./.test(x.textContent)) x.textContent = x.textContent.replace("You can order today.", card.__closed.day ? "Ordering opens " + card.__closed.day + "." : "Ordering opens as soon as the menu is back."); });
+      };
+      checkKnown().then(function (k) { draw(k); fixClosed(); }, function () {});
+      if (q30()) fetch("/cart", { credentials: "same-origin" }).then(function (r) { return r.text(); }).then(function (t) {
+        card.__closed = closedFrom(new DOMParser().parseFromString(t, "text/html")); fixClosed();
+      }).catch(function () { /* keep the usual wording */ });
       track("topcard_view");
       card.addEventListener("click", function (e) { if (e.target.tagName === "A") track("topcard_click"); });
     };
@@ -524,7 +549,7 @@
     ].filter(function (g) { return g.items.length; });
     DAYS = planWeek(DATA.fulfillment);
     // A plan from an earlier menu week is dropped; the goals are kept
-    if (st.week !== DATA.week) { st = { cal: st.cal, pro: st.pro, view: 0, packs: [], pieces: [], week: DATA.week }; }
+    if (st.week !== DATA.week) { st = { cal: st.cal, pro: st.pro, view: 0, packs: [], pieces: [], week: DATA.week, own: q30() && getOffer() ? st.own : undefined }; }   // own = the bar to $75, so a code picked up while we were closed still shows it when the menu opens
     st.packs = st.packs.filter(function (k) { return info(k); });
     st.pieces = st.pieces.filter(function (p) { return info(p); });
     addFont();
@@ -618,6 +643,7 @@
     if (wantsOffer && !getOffer() && !knownVisitor) setOffer({ email: "", via: "link", at: Date.now() });
     viaReorder = !wantsOffer; if (viaReorder) knownVisitor = true;
     try { if (viaReorder) localStorage.setItem("tskpCustomer", "1"); else localStorage.removeItem("tskpCustomer"); } catch (e) { /* fine */ }
+    if (noMeals()) { dropParams(["tskplan"]); track("link_closed"); setEntry("cartlink"); open(); return true; }   // no meals to put in a cart yet
     var list = m[2].split("_").map(function (x) { return x.split("-").map(Number); }).filter(function (x) { return x.length === 3 && x[2] > 0 && x[2] < 50; });
     var ok = String(m[1]) === String(DATA.week) && list.length && list.every(function (x) { return ITEMS[x[0]] && ITEMS[x[0]].sizes.some(function (z) { return z.option_id === x[1]; }); });
     if (!ok && !wantsOffer && list.length) {
@@ -727,6 +753,7 @@
   function fromLink() {
     var m = /[?&]tskplan=([a-z0-9.\-]+)/i.exec(location.search);
     if (!m) return;
+    if (noMeals()) { dropParams(["tskplan"]); track("link_closed"); setEntry("planlink"); return open(); }
     var p = m[1].toLowerCase().split(".");
     if (p.length < 6 || !GOALS[p[0]]) return;
     var days = p[3] === "wk" || p[3] === "all" ? p[3] : p[3].split("-").map(Number).filter(function (n) { return n >= 0 && n < 7; });
@@ -958,6 +985,12 @@
     $(R, ".in").classList.add("quizzing"); $(R, "#quiz").hidden = false; $(R, "#built").hidden = true;
     drawQuiz();
   }
+  // Menu closed: someone already holding a code sees it again; a new visitor gets the questions; a current customer gets the date.
+  function closedStart() {
+    var held = offerShown() && getOffer();
+    showQuiz();
+    if (held) { if (!qa.who) qa.who = held.who || "pro"; V2.at = "code30"; drawQuizV2(); }
+  }
   function endQuiz() { $(R, ".in").classList.remove("quizzing"); $(R, "#quiz").hidden = true; }
   // ------------------------------------------------------------------ funnel events for GA4 (Luke 11/18: who uses it, where they drop)
   // GTM already forwards every dataLayer event that starts with skf_ to GA4 with its skf_form value (popup chat 11/18).
@@ -1175,6 +1208,7 @@
     return '<ol class="tl">' + rows.map(function (r) { return "<li><b>" + esc(r[0]) + "</b><span>" + esc(r[1]) + "</span></li>"; }).join("") + "</ol>";
   }
   function drawQuizV2() {
+    if (noMeals() && !offerShown()) V2.at = "closed";   // their path ends in a built week, which needs meals
     if (V2.at !== lastStep) { lastStep = V2.at; track("step_" + V2.at); }
     var q = $(R, "#quiz"), s = v2Steps(), i = V2.at === "code" || V2.at === "pick" || V2.at === "how" ? s.length - 1 : Math.max(0, s.indexOf(V2.at));
     var head = '<div class="qdots">' + s.map(function (_, j) { return '<i class="' + (j <= i ? "on" : "") + '"></i>'; }).join("") + "</div>";
@@ -1188,7 +1222,7 @@
     var body = "", at = V2.at, g = GOALS[qa.goal];
     var t30 = $(R, "#sheetTitle"); if (t30 && q30() && offerShown()) t30.textContent = head30();   // Luke 12/1: lead with the offer, like the old popup
     if (persona() && at === "who") body = (q30() && offerShown()
-        ? lukeSays((nyOn() ? "Start the year eating better." : "Start eating better this week.") + " Answer 4 quick questions and your <b>30% off code</b> shows right here.") + '<p class="qnote" style="margin:-4px 0 10px">New customers only · No subscription</p>'
+        ? lukeSays((nyOn() ? "Start the year eating better." : "Start eating better" + (noMeals() ? "." : " this week.")) + " Answer 4 quick questions and your <b>30% off code</b> shows right here.") + '<p class="qnote" style="margin:-4px 0 10px">New customers only · No subscription' + (noMeals() && opensLine() ? " · " + esc(opensLine().replace(/\.$/, "")) : "") + "</p>"
         : lukeSays(esc(PERSONA.welcome))) + "<h3>Which sounds most like you?</h3>" + opts("who", PERSONA.who);
     else if (persona() && at === "people") body = lukeSays(qa.who === "household" ? "When you&rsquo;re feeding a family, your own meals are usually the first thing to slide." : "Just you, or are you feeding two?") +
       "<h3>Who are the meals for?</h3>" + opts("people", [["1", "Just me"], ["2", "The two of us", "I'll double the meals in your plan."]]);
@@ -1212,6 +1246,10 @@
       '<button class="qnext" data-q="v2lead">Show my plan →</button>' +
       '<button class="qlink" data-q="leadskip" style="color:var(--muted);font-size:13px">No thanks, show my plan</button>' +
       '<p class="qnote">New customers only. You&#39;ll get emails from The Strong Kitchen. Unsubscribe anytime.</p>';
+    else if (at === "closed") body = (opensLine()
+        ? "<h3>" + esc(opensLine()) + "</h3><p>We&rsquo;re closed right now. You can look over the next menu on this page, then come back to build your week.</p>"
+        : "<h3>Your week builder is getting this week&rsquo;s menu ready.</h3><p>You can order from the menu on this page in the meantime.</p>") +
+      '<button class="qnext" data-q="seemenu">See the menu</button>';
     else if (at === "lead30") body = q30Lead();
     else if (at === "code30") body = q30Screen();
     else if (at === "outside30") body = q30Outside();
@@ -1390,7 +1428,7 @@
   // (it converted), minus free delivery and the 72-hour limit; the only additions are the 4 questions before it and the gift.
   function q30Lead() {
     if (!V2.gift) V2.gift = "bites";
-    return "<h3>" + esc(head30()) + "</h3><p>Enter your zip and email and your code shows right here. You can order today.</p>" +
+    return "<h3>" + esc(head30()) + "</h3><p>Enter your zip and email and your code shows right here. " + (esc(opensLine()) || "You can order today.") + "</p>" +
       '<label class="sul"><span>Zip code</span><input id="qZip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="5-digit zip" value="' + esc(V2.zip || "") + '"></label>' +
       '<label class="sul"><span>Email</span><input id="qEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" value="' + esc(V2.draft || V2.pending || "") + '"></label>' +
       '<p class="qerr" id="qErr" hidden>That email doesn&#39;t look right.</p>' +
@@ -1412,9 +1450,9 @@
       '<div class="qcode"><b>' + esc(V2.revealed) + '</b><button data-q="copycode">Copy</button></div>' +
       "<p>Enter it at checkout: 30% off your first order of $75 or more." + (o.email ? " We also emailed it to you." : "") +
       (g ? " Your free " + esc(g[1]) + " comes in your bag." : "") + "</p>" +
-      '<p class="qnote">Orders in by Wednesday midnight arrive Sunday or Monday.</p>' +
-      '<button class="qnext" data-q="q30shop">Pick my meals →</button>' +
-      '<div class="opts" style="margin-top:10px"><button class="opt" data-q="q30build">Or let me build your week<small>' + esc(personaLabel()) + ", picked from your answers. Swap anything after.</small></button></div>";
+      (opensLine() ? "<p><b>" + esc(opensLine()) + "</b> Your code will be ready when you are.</p>" : '<p class="qnote">Orders in by Wednesday midnight arrive Sunday or Monday.</p>') +
+      '<button class="qnext" data-q="q30shop">' + (siteClosed() ? "Look over the menu" : "Pick my meals →") + "</button>" +
+      (noMeals() ? "" : '<div class="opts" style="margin-top:10px"><button class="opt" data-q="q30build">Or let me build your week<small>' + esc(personaLabel()) + ", picked from your answers. Swap anything after.</small></button></div>");
   }
   // the one-line "why" under the Recommended badge, from their answers
   function personaWhy() {
@@ -1586,6 +1624,7 @@
       setOffer({ email: l3, at: Date.now(), gift: V2.gift, who: qa.who }); V2.pending = l3; lockIn(l3, V2.name); track("code_shown"); track("code_shown_" + getEntry());
       V2.at = "code30"; drawQuizV2(); var q3 = $(R, "#quiz"); if (q3) q3.scrollIntoView({ block: "start" }); return;
     }
+    if (a === "seemenu") { endQuiz(); return close(); }
     if (a === "q30shop" || a === "q30build") {
       qa.pcol = personaRec(); var p3 = personaPlan(); qa.perDay = p3.perDay; qa.days = p3.days; V2.codeFor = PACK.keys[Math.max(0, p3.tier)];
       V2.own = a === "q30shop"; track(V2.own ? "q30_shop" : "q30_build");
@@ -1671,7 +1710,7 @@
     }
   }
   function ownBar() {
-    if (!pack() || !onMenu || !st || !st.own || !PLAN_INFO[st.own]) return;
+    if (!pack() || !onMenu || !st || !st.own || !PLAN_INFO[st.own] || siteClosed()) return;
     if (!ownEl) {
       if (!document.getElementById("tskp-own-css")) {
         var cs = document.createElement("style"); cs.id = "tskp-own-css";
@@ -2075,6 +2114,7 @@
       tabs.appendChild(b);
     });
     var list = $(R, ".plist"); list.innerHTML = ""; list.scrollTop = 0;
+    if (!GROUPS[ptab]) return;   // menu closed: nothing to pick from
     GROUPS[ptab].items.forEach(function (m) {
       m.sizes.forEach(function (s) {
         var unit = m.kind === "side" ? " · " + m.serv + " servings" : m.serv > 1 ? " · " + m.serv + " pieces" : "";
@@ -2578,9 +2618,10 @@
   function open() {
     loadingPanel(false);
     if (!opened) { opened = true; track("open"); track("open_" + getEntry()); }
-    checkKnown().then(function () { if (R && st.packs) render(); });
+    checkKnown().then(function () { if (R && st.packs) render(); if (noMeals() && !$(R, "#quiz").hidden && V2.at === "closed" && offerShown()) closedStart(); else if (noMeals() && !$(R, "#quiz").hidden && V2.at !== "closed" && !offerShown()) drawQuizV2(); });
     lastFocus = document.activeElement; sheet.hidden = false; $(R, ".scrim").hidden = false; document.documentElement.style.overflow = "hidden";
-    if (!st.quiz && !st.packs.length) showQuiz();   // first visit starts with the quiz
+    if (noMeals()) closedStart();
+    else if (!st.quiz && !st.packs.length) showQuiz();   // first visit starts with the quiz
     if (EARLY.goal && qa && $(R, "#quiz") && !$(R, "#quiz").hidden) {   // they answered question 1 while the menu loaded
       if (persona()) { qa.who = EARLY.goal; track("who_" + qa.who); } else qa.goal = EARLY.goal;
       EARLY.goal = null;
