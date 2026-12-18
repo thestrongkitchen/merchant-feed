@@ -155,6 +155,10 @@
   function head30() { return nyOn() ? NY.HEAD : "30% off your first order"; }
   function q30() { if (!persona()) return false; if (Q30.ON) return true; try { return localStorage.getItem("tskp30") === "1"; } catch (e) { return false; } }
   function q30Code() { if (creatorCode()) return creatorCode(); var o = getOffer(), w = (o && o.who) || (typeof qa !== "undefined" && qa && qa.who) || ""; return Q30.codes[w] || Q30.codes.pro; }
+  // Creator codes have NO order minimum (Luke 12/18: "we didnt set a min for creators, since its $50 min for delivery anyway").
+  // Quiz codes keep their $75.
+  var DELIVERY_MIN = 50;
+  function q30Min() { return creatorCode() ? 0.01 : Q30.MIN; }
   var Q30R = { min: Q30.MIN, pct: Q30.PCT, label: "30% off" };
   Object.defineProperty(Q30R, "code", { get: function () { return q30Code(); }, enumerable: true });
   if (q30()) { OFFER.rungs = [Q30R]; PACK.rungs = [Q30R, Q30R, Q30R]; PACK.levels = [{ n: 1, name: "30% off", label: "30% off" }]; }
@@ -378,7 +382,7 @@
   function cartHi(sub) {
     var HI = [1, 25, 50, 65, 75];   // in here, not outside: /cart and /checkout stop before this line of the file runs
     try {
-      if (!(sub > 0) || !q30() || !getOffer() || !offerShown()) return;
+      if (!(sub > 0) || !q30() || creatorCode() || !getOffer() || !offerShown()) return;
       var was = parseInt(localStorage.getItem("tskpCartHi"), 10) || 0;
       var hit = HI.filter(function (n) { return n > was && sub >= n - 0.005; });
       if (!hit.length) return;
@@ -472,7 +476,7 @@
           fetch("/checkout", { credentials: "same-origin", redirect: "manual" }).catch(function () {}).then(function () { location.href = "/register"; });
         }, true);
       }
-      var sm = "<span style='font-weight:500;color:#4d5340'>", ok = sub >= Q30.MIN - 0.005;
+      var sm = "<span style='font-weight:500;color:#4d5340'>", ok = sub >= q30Min() - 0.005;
       d.innerHTML = (ok
         ? "<b>✓ 30% off your first order</b>, code <b>" + esc(q30Code()) + "</b> (saves $" + (sub * Q30.PCT / 100).toFixed(2) + "). We'll apply it at checkout."
         : "<b>Add $" + (Q30.MIN - sub).toFixed(2) + " more</b> for 30% off your first order (code " + esc(q30Code()) + ", $75 minimum).") +
@@ -493,9 +497,9 @@
       .then(function (t) { return /Order\s*#\s*\d{3,}/i.test(t); }, function () { return true; });   // can't tell = don't apply
     Promise.all([!q30() && pack() ? cartPack() : cartSubtotal(), pastOrders,
       signedIn() ? visitorKind().catch(function () {}) : null]).then(function (a) {   // visitor tag ready first, or the page reloads before the event goes
-      var sub = !q30() && pack() ? a[0].sub : a[0], r = q30() ? (sub >= Q30.MIN - 0.005 ? Q30R : null) : pack() ? (a[0].i >= 0 ? OFFER.rungs[a[0].i] : null) : rungFor(sub);
+      var sub = !q30() && pack() ? a[0].sub : a[0], r = q30() ? (sub >= q30Min() - 0.005 ? Q30R : null) : pack() ? (a[0].i >= 0 ? OFFER.rungs[a[0].i] : null) : rungFor(sub);
       if (a[1]) { note("Preview: this account has past orders, so no first-order code goes on.", 8000); return; }
-      if (q30()) {   // Luke 12/17: did they open checkout short of the minimum? Once per visit.
+      if (q30() && !creatorCode()) {   // Luke 12/17: did they open checkout short of the minimum? Once per visit.
         cartHi(sub);
         try {
           var side = sub >= Q30.MIN - 0.005 ? "checkout_over75" : "checkout_under75";
@@ -577,7 +581,7 @@
     if (st.week !== DATA.week) { st = { cal: st.cal, pro: st.pro, view: 0, packs: [], pieces: [], week: DATA.week, own: q30() && getOffer() ? st.own : undefined }; }   // own = the bar to $75, so a code picked up while we were closed still shows it when the menu opens
     st.packs = st.packs.filter(function (k) { return info(k); });
     st.pieces = st.pieces.filter(function (p) { return info(p); });
-    if (creatorCode() && !st.own) st.own = PACK.keys[0];   // the bar to $75
+    if (creatorCode() && !st.own) st.own = PACK.keys[0];   // shows the cart bar
     addFont();
     mountButton();
     mountSheet();
@@ -1777,6 +1781,15 @@
       if (q30()) {   // Luke 12/1: a dollar bar to the $75 minimum
         var s3 = parseFloat(c && c.subtotal) || 0, ok3 = s3 >= Q30.MIN - 0.005, pc3 = Math.min(100, Math.round(100 * s3 / Q30.MIN));
         cartHi(s3);
+        if (creatorCode()) {   // no minimum on the code; the bar runs to the delivery minimum
+          var okd = s3 >= DELIVERY_MIN - 0.005;
+          ownEl.innerHTML = "<div style='flex:1;min-width:0'><div style='margin-bottom:4px'><b style='color:#d9b46f;font-size:16px'>✓ 30% off your first order</b></div>" +
+            "<span style='font-size:13px'>Cart <b>$" + s3.toFixed(2) + "</b></span>" +
+            "<span style='display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.2);margin-top:3px'><span style='display:block;height:6px;border-radius:3px;width:" + Math.min(100, Math.round(100 * s3 / DELIVERY_MIN)) + "%;background:#d9b46f;transition:width .3s'></span></span>" +
+            "<div style='font-weight:500;font-size:13px;margin-top:5px'>Code <b style='color:#d9b46f'>" + esc(creatorCode()) + "</b> goes on at checkout." + (okd ? "" : " Delivery orders start at $" + DELIVERY_MIN + ".") + "</div></div>" +
+            "<a class='tskp-go' href='/cart' style='background:#d9b46f;color:#2b230f;padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:800;white-space:nowrap;align-self:center'>Cart →</a>";
+          ownEl.classList.toggle("done", okd); ownDone = okd; ownCartRing(okd); return;
+        }
         ownEl.innerHTML = "<div style='flex:1;min-width:0'><div style='margin-bottom:4px'>" +
           (ok3 ? "<b style='color:#d9b46f;font-size:16px'>✓ " + (first ? "30% off unlocked" : "Ready to check out") + "</b>" : "<b>" + (first ? "30% off your first order" : "Your week") + "</b>") + "</div>" +
           "<span style='font-size:13px'>Cart <b>$" + s3.toFixed(2) + (ok3 ? "" : " of $" + Q30.MIN) + "</b></span>" +
