@@ -11,7 +11,8 @@ h1,h2,h3,.big,.btn{font-family:"Plus Jakarta Sans",Inter,Arial,sans-serif;font-w
 img{display:block;width:100%}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 .btn{display:inline-block;background:var(--gold);color:var(--deep);text-decoration:none;font-size:18px;letter-spacing:0;line-height:1.2;padding:17px 28px;border-radius:999px}
 .btn:hover{background:#e4ca9a}.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
-#from{display:none;background:var(--gold);color:var(--deep);text-align:center;font-weight:600;font-size:15px;padding:10px 16px}
+#from{display:none;background:var(--gold);color:var(--deep);padding:16px 20px}
+.code{text-align:center}.code p{font-weight:700;font-size:16px;margin:0 0 8px;color:inherit}.code button{font:800 30px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.06em;color:var(--deep);background:#fff;border:2px dashed var(--deep);border-radius:12px;padding:13px 24px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}.code small{display:block;font-size:14px;margin-top:9px;color:inherit}.end .code{margin:14px 0 22px}
 .hero{background:var(--deep);color:#fff}.hero .wrap{display:grid;padding-top:22px}
 .logo{width:150px;margin-bottom:26px}.hero h1{font-size:clamp(40px,10.6vw,76px)}.hero p{font-size:19px;margin:16px 0 22px;max-width:30em;color:#eef0e6}
 .hero .pic{margin:30px -20px 0;aspect-ratio:1/1;max-height:560px;overflow:hidden}.hero .pic img{height:100%;object-fit:cover}
@@ -41,7 +42,7 @@ img{display:block;width:100%}.wrap{max-width:1120px;margin:0 auto;padding:0 20px
 <h1>Tried other meal services and they stunk?</h1>
 <p>Eat burritos. Be healthy. We make food you love that fits your health goals. No need to compromise.</p>
 <a class="btn go" href="#">See this week's menu</a>
-<div class="sm">30% off your first order of $75 or more. No subscription.</div></div>
+<div class="tiny sm">30% off your first order of $75 or more. No subscription.</div></div>
 <div class="pic"><img src="img/hero-burrito.jpg" alt="Big Chicken Burrito cut in half"></div></div></header>
 <section class="proof"><div class="wrap"><div class="big">300+</div><p>That's how many orders some of our regulars have placed.</p></div></section>
 <section class="quote"><div class="wrap"><div class="big">&ldquo;I WOULD DIE OF HUNGER if it wasn't for Luke and his amazing meals.&rdquo;</div><p>Mary Johnson, eating our meals for 12 years<br>4.9 stars, 148 Google reviews</p></div></section>
@@ -75,8 +76,16 @@ var CREATORS={sample:{name:"Your Creator",code:"THEIRCODE"}};
  var c=Object.prototype.hasOwnProperty.call(CREATORS,k)?CREATORS[k]:null,u=new URL("https://thestrongkitchen.com/menus");
  if(c){ /* creator visit: menu with the creator's tags, no quiz, so the creator keeps the credit */
   u.searchParams.set("utm_source","instagram");u.searchParams.set("utm_medium","partner");u.searchParams.set("utm_campaign",k);
-  var b=document.getElementById("from");b.textContent=c.name+" sent you. Use code "+c.code+" for 30% off your first order of $75 or more.";b.style.display="block";
-  document.querySelector(".offer").textContent="Use code "+c.code+" for 30% off your first order of $75 or more.";
+  /* show the code big, twice, with a copy button, so it still works if they order in another browser */
+  var card=function(){var d=document.createElement("div"),p=document.createElement("p"),b=document.createElement("button"),s=document.createElement("small");
+   d.className="code";p.textContent=c.name+" sent you. Here's your code:";b.type="button";s.textContent="30% off your first order of $75 or more. Tap the code to copy it.";
+   b.textContent=c.code;b.setAttribute("aria-label","Copy code "+c.code);s.setAttribute("aria-live","polite");
+   b.onclick=function(){var ok=function(){s.textContent="Copied. Paste it at checkout for 30% off."},no=function(){s.textContent="Write it down or take a screenshot, then type it in at checkout."};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(c.code).then(ok,no);else no()};
+   d.append(p,b,s);return d};
+  var f=document.getElementById("from");f.append(card());f.style.display="block";
+  document.querySelector(".offer").replaceWith(card());
+  var t=document.querySelector(".hero .tiny");if(t)t.textContent="30% off with code "+c.code+". No subscription.";
  }else{ /* ad visit: opens the quiz, which hands out the 30% code; ad tags pass through */
   u.searchParams.set("tskopen","1");["utm_source","utm_medium","utm_campaign","utm_content","utm_term","gclid","gbraid","wbraid"].forEach(function(n){var v=q.get(n);if(v)u.searchParams.set(n,v)});
  }
