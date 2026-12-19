@@ -42,6 +42,11 @@ LISTS = ["TnEuwQ", "Upt57m"]                  # Account Created, Newsletter
 EXCLUDE_ALWAYS = ["U9cFGd",                   # first order in the last 6 days (welcome emails only)
                   "Vj59k9",                   # bot registrations
                   "X9grHS"]                   # not engaged 30 days
+QUIET = "X9grHS"
+# Luke 12/19: from this send date on, the Wednesday and Thursday emails go to the FULL list again (quiet people
+# included), as before. Reason: the full-list Monday email ended 10/5, so anyone who went 30 days without opening
+# was dropped and never mailed again (2,361 recipients on 10/7 -> 1,834 on 12/16). Bots stay out.
+FULL_LIST_FROM = datetime(2026, 12, 31).date()
 FIRST_MONTH = "Y6NRej"                        # 1-4 orders, ordered in last 35 days: skip Thursday only
 
 # Holiday moves: the run on the key date schedules its email for the value date instead (same time of day).
@@ -63,6 +68,7 @@ SEND_HOUR_MOVES = {
 # because they get an email about their last order and next gift; on 12/26 they come off a closed week (Luke 12/18).
 INCLUDE_FIRST_MONTH_ON = {
     datetime(2026, 12, 26).date(),
+    datetime(2026, 12, 31).date(),     # two new meals announced (Luke 12/19)
 }
 
 # Christmas break (Luke 12/10): the menu is CLOSED for ordering 12/17-12/23, no deliveries 12/27-28.
@@ -186,6 +192,9 @@ def main():
     if send_day in INCLUDE_FIRST_MONTH_ON:
         cfg = dict(cfg, excluded=[x for x in cfg["excluded"] if x != FIRST_MONTH])
         print("Newer customers are included in this send.")
+    if send_day >= FULL_LIST_FROM:
+        cfg = dict(cfg, excluded=[x for x in cfg["excluded"] if x != QUIET])
+        print("Full list: quiet people are included in this send.")
     if send_day != today:
         print("Holiday move: this email goes out %s instead of %s." % (send_day.strftime("%a %m/%d"), today.strftime("%a %m/%d")))
     when = datetime(send_day.year, send_day.month, send_day.day, SEND_HOUR_MOVES.get(send_day, cfg["hour"]), cfg["minute"], tzinfo=ET)
