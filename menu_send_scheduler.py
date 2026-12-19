@@ -74,7 +74,8 @@ INCLUDE_FIRST_MONTH_ON = {
 # One-time extra exclusions: send date -> lists. 12/26 (Luke 12/19): the SK Insider invite recipients already heard
 # "the menu is open again" on 12/24, so they skip Saturday (standard list + Delivery Plus list).
 EXTRA_EXCLUDE = {
-    datetime(2026, 12, 26).date(): ["WMgQcS", "VsBuCe"],
+    # V73sZR = 69 quiet regulars who get their own "A gift for you" email on Sun 12/27 (Luke 12/19).
+    datetime(2026, 12, 26).date(): ["WMgQcS", "VsBuCe", "V73sZR"],
 }
 
 # Christmas break (Luke 12/10): the menu is CLOSED for ordering 12/17-12/23, no deliveries 12/27-28.
