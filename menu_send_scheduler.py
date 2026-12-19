@@ -46,7 +46,7 @@ QUIET = "X9grHS"
 # Luke 12/19: from this send date on, the Wednesday and Thursday emails go to the FULL list again (quiet people
 # included), as before. Reason: the full-list Monday email ended 10/5, so anyone who went 30 days without opening
 # was dropped and never mailed again (2,361 recipients on 10/7 -> 1,834 on 12/16). Bots stay out.
-FULL_LIST_FROM = datetime(2026, 12, 31).date()
+FULL_LIST_FROM = datetime(2026, 12, 20).date()
 FIRST_MONTH = "Y6NRej"                        # 1-4 orders, ordered in last 35 days: skip Thursday only
 
 # Holiday moves: the run on the key date schedules its email for the value date instead (same time of day).
