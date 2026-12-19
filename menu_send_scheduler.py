@@ -38,7 +38,9 @@ API = "https://a.klaviyo.com/api"
 REVISION = "2026-07-15"
 FEED = "https://thestrongkitchen.github.io/merchant-feed/products.json"   # Klaviyo web feed TSK_MENU reads this
 
-LISTS = ["TnEuwQ", "Upt57m"]                  # Account Created, Newsletter
+# RHnbkL added back 12/19 (Luke): it was in the menu emails through 7/3/2026 and got dropped 7/6, so 63 current
+# customers who are on neither list never got a menu email.
+LISTS = ["TnEuwQ", "Upt57m", "RHnbkL"]        # Account Created, Newsletter, Active Purchasers - 90 Days
 EXCLUDE_ALWAYS = ["U9cFGd",                   # first order in the last 6 days (welcome emails only)
                   "Vj59k9",                   # bot registrations
                   "X9grHS"]                   # not engaged 30 days
