@@ -71,6 +71,12 @@ INCLUDE_FIRST_MONTH_ON = {
     datetime(2026, 12, 31).date(),     # two new meals announced (Luke 12/19)
 }
 
+# One-time extra exclusions: send date -> lists. 12/26 (Luke 12/19): the SK Insider invite recipients already heard
+# "the menu is open again" on 12/24, so they skip Saturday (standard list + Delivery Plus list).
+EXTRA_EXCLUDE = {
+    datetime(2026, 12, 26).date(): ["WMgQcS", "VsBuCe"],
+}
+
 # Christmas break (Luke 12/10): the menu is CLOSED for ordering 12/17-12/23, no deliveries 12/27-28.
 # No Thursday menu email on 12/17 and no Wednesday last call on 12/23.
 NO_EMAIL_DAYS = {
@@ -195,6 +201,9 @@ def main():
     if send_day >= FULL_LIST_FROM:
         cfg = dict(cfg, excluded=[x for x in cfg["excluded"] if x != QUIET])
         print("Full list: quiet people are included in this send.")
+    if send_day in EXTRA_EXCLUDE:
+        cfg = dict(cfg, excluded=cfg["excluded"] + EXTRA_EXCLUDE[send_day])
+        print("One-time exclusions for this send: %s" % EXTRA_EXCLUDE[send_day])
     if send_day != today:
         print("Holiday move: this email goes out %s instead of %s." % (send_day.strftime("%a %m/%d"), today.strftime("%a %m/%d")))
     when = datetime(send_day.year, send_day.month, send_day.day, SEND_HOUR_MOVES.get(send_day, cfg["hour"]), cfg["minute"], tzinfo=ET)
