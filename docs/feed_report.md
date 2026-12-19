@@ -1,6 +1,6 @@
 # TSK Merchant Center feed — build report
 
-Built: 2026-12-18 17:49 UTC  ·  Menu week: 6  ·  We're on vacation!
+Built: 2026-12-19 15:24 UTC  ·  Menu week: 6  ·  We're on vacation!
 
 **0 feed rows** from **0 products**; 36 skipped.
 
@@ -23,7 +23,6 @@ New meals this menu (auto-detected): none  ·  In the emails' New block: none
 | [Moroccan Chicken Breast](https://thestrongkitchen.com/products/609) | no purchasable option/price found |
 | [Moroccan Shrimp](https://thestrongkitchen.com/products/610) | no purchasable option/price found |
 | [Firecracker Sauce](https://thestrongkitchen.com/products/558) | no purchasable option/price found |
-| [Big Chicken Burrito](https://thestrongkitchen.com/products/643) | no purchasable option/price found |
 | [Rotisserie Seasoned Green Beans](https://thestrongkitchen.com/products/399) | no real product photo (site shows a generic banner) |
 | [Garlic-Pepper Broccoli](https://thestrongkitchen.com/products/562) | no real product photo (site shows a generic banner) |
 | [Red Pepper Sauce and Spiral Pasta](https://thestrongkitchen.com/products/436) | no real product photo (site shows a generic banner) |
@@ -49,3 +48,4 @@ New meals this menu (auto-detected): none  ·  In the emails' New block: none
 | [Breakfast Burrito](https://thestrongkitchen.com/products/149) | no purchasable option/price found |
 | [Oatmeal Breakfast Cookie](https://thestrongkitchen.com/products/270) | no purchasable option/price found |
 | [Double Chocolate Breakfast Cookie](https://thestrongkitchen.com/products/296) | no purchasable option/price found |
+| [Chicken and Salsa Burritos](https://thestrongkitchen.com/products/368) | no purchasable option/price found |
