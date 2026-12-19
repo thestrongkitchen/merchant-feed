@@ -50,7 +50,7 @@ FIRST_MONTH = "Y6NRej"                        # 1-4 orders, ordered in last 35 d
 SEND_DATE_MOVES = {
     datetime(2026, 11, 26).date(): datetime(2026, 11, 27).date(),
     # Christmas break (Luke 12/10): ordering reopens Thu 12/24, but the menu email goes Sat 12/26.
-    # Luke 12/18: the Big Chicken Burrito email goes Thu 12/24 9 AM instead, and this one moves from noon to 9 AM.
+    # Luke 12/19: the SK Insider invite goes Thu 12/24 9 AM (the burrito moved to 12/31); this one goes Sat 9 AM.
     datetime(2026, 12, 24).date(): datetime(2026, 12, 26).date(),
 }
 
@@ -78,6 +78,8 @@ NO_EMAIL_DAYS = {
 NOT_A_COPY_SOURCE = {
     "01M9F8BFZ3883NS24RFT9KXHRJ",
     "01M9FXM1JX265K03D0SG88TVM1",
+    # 12/31 = one email announcing two new meals (Luke 12/19); pre-made draft with its own subject line.
+    "01MA745F442QX3KR7FSDPHVQQ1",
 }
 
 SENDS = {

@@ -64,6 +64,7 @@ GPC_CEREAL = "Food, Beverages & Tobacco > Food Items > Grains, Rice & Cereal > C
 import datetime as _dtm
 NEW_MEAL_DEBUTS = {
     629: _dtm.date(2027, 1, 10),   # Farmhouse Burger (Week 7)
+    643: _dtm.date(2027, 1, 10),   # Big Chicken Burrito (opens to everyone Week 7, Luke 12/19)
     630: _dtm.date(2027, 1, 17),   # Cheddar Burger (Week 8)
     637: _dtm.date(2027, 1, 17),   # Lomo Saltado Steak (Week 8)
     638: _dtm.date(2027, 1, 17),   # Lomo Saltado Chicken (Week 8)
