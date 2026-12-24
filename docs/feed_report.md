@@ -1,6 +1,6 @@
 # TSK Merchant Center feed — build report
 
-Built: 2026-12-24 11:24 UTC  ·  Menu week: 6  ·  Order now for fulfillment on Sunday, January 3rd, Monday, January 4th
+Built: 2026-12-24 17:05 UTC  ·  Menu week: 6  ·  Order now for fulfillment on Sunday, January 3rd, Monday, January 4th
 
 **28 feed rows** from **18 products**; 18 skipped.
 
