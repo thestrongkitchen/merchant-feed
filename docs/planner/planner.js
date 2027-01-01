@@ -590,7 +590,7 @@
     window.TSKP_API = { paper: paper, close: close, goalsCode: goalsCode, cartLink: cartLink, emailProps: emailProps };
     if (!fromCartLink()) fromLink();
     if (creatorCode()) { dropParams(["tskopen", "tsksrc"]); if (/[?&]tskc=/.test(location.search)) track("creator_link"); }   // they have a code: straight to the menu
-    else if (/[?&]tskopen=1/.test(location.search)) { setEntry(entryFromUrl()); dropParams(["tskopen", "tsksrc"]); if (!EARLY.closed) open(); }
+    else if (/[?&]tskopen=1/.test(location.search)) { setEntry(entryFromUrl()); var mw = /[?&]tskwho=(pro|household)(&|$)/.exec(location.search); if (mw) PRESET_WHO = mw[1]; dropParams(["tskopen", "tsksrc", "tskwho"]); if (!EARLY.closed) open(); }
     else autoOpen();
     ownBar();
   }
@@ -778,7 +778,7 @@
       planner_gift: (getOffer() || {}).gift || "",
       planner_pack: persona() && st.quiz && st.quiz.who ? (function () { var k = qa; qa = st.quiz; var l = personaLabel(); qa = k; return l; })() : (getOffer() || {}).pack && PLAN_INFO[(getOffer() || {}).pack] ? PLAN_INFO[(getOffer() || {}).pack].name : "",
       // Luke 11/29 persona quiz: who they are, who it's for, which meals are hardest (for persona emails later)
-      planner_persona: (st.quiz && st.quiz.who) || "", planner_for: st.quiz && st.quiz.who ? (st.quiz.people === "2" ? "two" : "me") : "", planner_hardest: (st.quiz && st.quiz.meals) || "", planner_choice: (st.quiz && st.quiz.choice) || ""
+      planner_persona: (st.quiz && st.quiz.who) || "", planner_entry: getEntry(), planner_for: st.quiz && st.quiz.who ? (st.quiz.people === "2" ? "two" : "me") : "", planner_hardest: (st.quiz && st.quiz.meals) || "", planner_choice: (st.quiz && st.quiz.choice) || ""
     };
   }
   function fromLink() {
@@ -1004,6 +1004,10 @@
   function lowerFirst(t) { return t.charAt(0).toLowerCase() + t.slice(1); }
   function joinList(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
   var qa = null, qstep = 0, plansOpen = false;
+  // Luke 1/1/2027 (ad landing page): a card button that already says "I'm a busy professional" / "I'm a parent" sends
+  // ?tskwho=pro|household, so question 1 is answered and the quiz opens on "Who are the meals for?". Back still reaches it.
+  // Plain "Build my week" links send no tskwho and get the full quiz.
+  var PRESET_WHO = null;
   function showQuiz() {
     qa = st.quiz ? JSON.parse(JSON.stringify(st.quiz)) : { goal: null, block: null, want: null, avoid: [], perDay: null, days: null, weight: "", own: false, cal: "", pro: "" };
     if (!qa.good) qa.good = [];
@@ -1012,6 +1016,8 @@
     if (persona()) qa.avoid = (qa.avoid || []).filter(function (a) { return a === "gluten"; });
     qa.picks = null; V2.picks = {}; V2.picksFor = null;
     qa.handleDone = false; qa.handle = null; qa.pcol = null; V2.at = persona() ? "who" : "goal"; V2.email = null;
+    V2.skipWho = false;
+    if (persona() && PRESET_WHO) { qa.who = PRESET_WHO; V2.at = "people"; V2.skipWho = true; track("preset_who_" + PRESET_WHO); PRESET_WHO = null; }
     qstep = 0; plansOpen = false;
     $(R, ".in").classList.add("quizzing"); $(R, "#quiz").hidden = false; $(R, "#built").hidden = true;
     drawQuiz();
@@ -1252,10 +1258,13 @@
     }
     var body = "", at = V2.at, g = GOALS[qa.goal];
     var t30 = $(R, "#sheetTitle"); if (t30 && q30() && offerShown()) t30.textContent = head30();   // Luke 12/1: lead with the offer, like the old popup
+    if (at === "who") V2.skipWho = false;
     if (persona() && at === "who") body = (q30() && offerShown()
         ? lukeSays((nyOn() ? "Start the year eating better." : "Start eating better" + (noMeals() ? "." : " this week.")) + " Answer 4 quick questions and your <b>30% off code</b> shows right here.") + '<p class="qnote" style="margin:-4px 0 10px">New customers only · No subscription' + (noMeals() && opensLine() ? " · " + esc(opensLine().replace(/\.$/, "")) : "") + "</p>"
         : lukeSays(esc(PERSONA.welcome))) + "<h3>Which sounds most like you?</h3>" + opts("who", PERSONA.who);
-    else if (persona() && at === "people") body = lukeSays(qa.who === "household" ? "When you&rsquo;re feeding a family, your own meals are usually the first thing to slide." : "Just you, or are you feeding two?") +
+    else if (persona() && at === "people") body = (V2.skipWho && q30() && offerShown()
+        ? lukeSays((nyOn() ? "Start the year eating better. " : "") + (qa.who === "household" ? "When you&rsquo;re feeding a family, your own meals are usually the first thing to slide." : "Long days make lunch and dinner the first things to slide.") + " Answer 3 quick questions and your <b>30% off code</b> shows right here.") + '<p class="qnote" style="margin:-4px 0 10px">New customers only · No subscription' + (noMeals() && opensLine() ? " · " + esc(opensLine().replace(/\.$/, "")) : "") + "</p>"
+        : lukeSays(qa.who === "household" ? "When you&rsquo;re feeding a family, your own meals are usually the first thing to slide." : "Just you, or are you feeding two?")) +
       "<h3>Who are the meals for?</h3>" + opts("people", [["1", "Just me"], ["2", "The two of us", "I'll double the meals in your plan."]]);
     else if (persona() && at === "meals") body = lukeSays(esc(PERSONA.mealsIntro[qa.who] || "")) + "<h3>Which meals are hardest for you?</h3>" + opts("meals", PERSONA.meals);
     else if (persona() && at === "goal") body = lukeSays("Got it, <mark>" + esc(qa.meals === "both" ? "lunch and dinner" : qa.meals || "the week") + "</mark> " + (qa.meals === "both" ? "are" : "is") + " the hard part. Last question about you: what should the food do for you?") +
