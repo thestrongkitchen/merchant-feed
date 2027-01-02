@@ -22,8 +22,8 @@
    "img": "https://thestrongkitchen.com/uploads/media/products/643/featured-image/1613/Big-Chicken-Burrito-Plated.jpg",
    "link": "https://thestrongkitchen.com/products/643",
    "price": "15.15",
-   "cal": 780,
-   "protein": 44
+   "cal": 702,
+   "protein": 40
   }
  ],
  "items": [
@@ -904,7 +904,7 @@
   "fulfillment": "Order now for fulfillment on Sunday, January 10th, Monday, January 11th",
   "delivery": "Sunday, January 10th or Monday, January 11th",
   "deadline": "Wednesday, January 6th",
-  "built": "2027-01-01T20:19:02+00:00",
+  "built": "2027-01-02T16:49:28+00:00",
   "items": [
    {
     "id": 34,
@@ -1180,8 +1180,8 @@
       "option_id": 1050,
       "name": "Single Serving",
       "price": 15.15,
-      "cal": 780,
-      "protein": 44
+      "cal": 702,
+      "protein": 40
      }
     ]
    },
@@ -1228,7 +1228,7 @@
    },
    {
     "id": 74,
-    "name": "Tender Coconut Rice and Mix Veggie Stiry Fry",
+    "name": "Tender Coconut Rice and Mix Veggie Stir Fry",
     "kind": "side",
     "serv": 3,
     "with": "Three one cup Servings per Container",

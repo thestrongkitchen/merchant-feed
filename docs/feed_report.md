@@ -1,6 +1,6 @@
 # TSK Merchant Center feed — build report
 
-Built: 2027-01-01 20:19 UTC  ·  Menu week: 7  ·  Order now for fulfillment on Sunday, January 10th, Monday, January 11th
+Built: 2027-01-02 16:49 UTC  ·  Menu week: 7  ·  Order now for fulfillment on Sunday, January 10th, Monday, January 11th
 
 **29 feed rows** from **18 products**; 15 skipped.
 
@@ -33,7 +33,7 @@ New meals this menu (auto-detected): Farmhouse Burger, Big Chicken Burrito  ·  
 |---|---|
 | [Fajita Shrimp and Tomatillo Cream](https://thestrongkitchen.com/products/374) | no real product photo (site shows a generic banner) |
 | [Fajita Turkey and Tomatillo Cream](https://thestrongkitchen.com/products/71) | no real product photo (site shows a generic banner) |
-| [Tender Coconut Rice and Mix Veggie Stiry Fry](https://thestrongkitchen.com/products/74) | no real product photo (site shows a generic banner) |
+| [Tender Coconut Rice and Mix Veggie Stir Fry](https://thestrongkitchen.com/products/74) | no real product photo (site shows a generic banner) |
 | [Roasted Paprika Broccoli](https://thestrongkitchen.com/products/375) | no real product photo (site shows a generic banner) |
 | [Smoked BBQ Turkey](https://thestrongkitchen.com/products/566) | no real product photo (site shows a generic banner) |
 | [Citrus Marinated Chicken](https://thestrongkitchen.com/products/213) | no real product photo (site shows a generic banner) |
